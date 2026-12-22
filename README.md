@@ -1,6 +1,6 @@
 # followsuit
 
-Show it one, it does the rest.
+Show it one, it does the rest. **[Try it in your browser](https://square-diff.github.io/followsuit/)**
 
 You have a list of anything: names, dates, log lines, prices, file names, spreadsheet rows. Type what **one** row should become. followsuit works out the rule, does every other row, and asks you about the rows that could go two ways.
 
@@ -27,7 +27,7 @@ No AI model, no network and no account. The rule is a small program, so the same
 
 ## Use it in the browser
 
-Open `docs/index.html`. It is one file and works offline. Paste a list, copy cells from a spreadsheet, or drop in a CSV. Your data stays on the page: its security policy blocks every network request.
+Open **[square-diff.github.io/followsuit](https://square-diff.github.io/followsuit/)**, or download `docs/index.html`: it is one file and works offline. Paste a list, copy cells from a spreadsheet, or drop in a CSV. Your data stays on the page: its security policy blocks every network request.
 
 ## Use it in the terminal
 
