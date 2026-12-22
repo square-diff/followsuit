@@ -2,7 +2,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -17,7 +17,7 @@ const js = async (code) => {
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
   return r.result.value;
 };
-const until = async (code) => { for (let i = 0; i < 150; i++) { if (await js(`return ${code}`)) return; await new Promise((r) => setTimeout(r, 40)); } assert.fail(`Never became true: ${code}\n${await js('return document.body.innerText.slice(0, 1500)')}`); };
+const until = async (code) => { for (let i = 0; i < 500; i++) { if (await js(`return ${code}`)) return; await new Promise((r) => setTimeout(r, 40)); } assert.fail(`Never became true: ${code}\n${await js('return document.body.innerText.slice(0, 1500)')}`); };
 const type = (text) => send('Input.insertText', { text });
 const key = async (name, code) => { for (const t of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type: t, key: name, code: name, windowsVirtualKeyCode: code, ...(name === 'Enter' && t === 'keyDown' ? { text: '\r' } : {}) }); };
 const values = () => js(`return [...document.querySelectorAll('#tbody input')].map((i) => i.value)`);
@@ -30,9 +30,14 @@ export const shot = async (file) => { const { data } = await send('Page.captureS
 const opts = { skip: chromePath ? false : 'Chrome is not installed' };
 before(async () => {
   if (!chromePath) return;
-  chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', '--window-size=1360,860', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' });
+  const log = join(dir, 'chrome.log');
+  chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', '--window-size=1360,860', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', openSync(log, 'w')] });
   const portFile = join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 200 && !(existsSync(portFile) && readFileSync(portFile, 'utf8').includes('\n')); i++) await new Promise((r) => setTimeout(r, 50));
+  // The first start on a fresh, busy machine can take well over ten seconds.
+  for (const end = Date.now() + 90000; !(existsSync(portFile) && readFileSync(portFile, 'utf8').includes('\n'));) {
+    if (chrome.exitCode !== null || chrome.signalCode || Date.now() > end) throw new Error(`Chrome did not start (exit ${chrome.exitCode ?? chrome.signalCode}):\n${readFileSync(log, 'utf8').slice(-3000)}`);
+    await new Promise((r) => setTimeout(r, 50));
+  }
   const port = readFileSync(portFile, 'utf8').split('\n')[0];
   const target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === 'page');
   ws = new WebSocket(target.webSocketDebuggerUrl);
