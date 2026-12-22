@@ -34,7 +34,7 @@ Open `docs/index.html`. It is one file and works offline. Paste a list, copy cel
 You need Node.js 22 or newer. There are no other dependencies.
 
 ```bash
-npm install -g github:square-diff/followsuit
+npm install -g https://github.com/square-diff/followsuit/archive/refs/heads/main.tar.gz
 ```
 
 | To do this | Run |
