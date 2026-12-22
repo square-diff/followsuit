@@ -1,0 +1,2268 @@
+[
+ {
+  "name": "file extension lowercase",
+  "category": "file names and paths",
+  "rows": [
+   "Budget.XLSX",
+   "notes.txt",
+   "IMG_2041.JPG",
+   "archive.backup.Zip",
+   "thesis_v2.DocX",
+   "main.py",
+   "Song.MP3",
+   "data.2024.csv"
+  ],
+  "out": [
+   "xlsx",
+   "txt",
+   "jpg",
+   "zip",
+   "docx",
+   "py",
+   "mp3",
+   "csv"
+  ]
+ },
+ {
+  "name": "overtime pay",
+  "category": "rules with cases",
+  "rows": [
+   [
+    "38",
+    "20"
+   ],
+   [
+    "45",
+    "20"
+   ],
+   [
+    "40",
+    "18"
+   ],
+   [
+    "50",
+    "30"
+   ],
+   [
+    "12",
+    "15"
+   ],
+   [
+    "41",
+    "22"
+   ],
+   [
+    "60",
+    "16"
+   ]
+  ],
+  "out": [
+   "$760.00",
+   "$950.00",
+   "$720.00",
+   "$1,650.00",
+   "$180.00",
+   "$913.00",
+   "$1,120.00"
+  ]
+ },
+ {
+  "name": "hashtags joined",
+  "category": "free-form text and notes",
+  "rows": [
+   "Loved the keynote #devconf #ai",
+   "#mondaymood coffee first",
+   "Shipping day! #release #v2 #teamwork",
+   "New blog post about caching #webperf",
+   "#hiring Backend engineers wanted #remote",
+   "Sunset run #fitness then dinner",
+   "Big thanks all #grateful #2024"
+  ],
+  "out": [
+   "devconf, ai",
+   "mondaymood",
+   "release, v2, teamwork",
+   "webperf",
+   "hiring, remote",
+   "fitness",
+   "grateful, 2024"
+  ]
+ },
+ {
+  "name": "backup copy name",
+  "category": "file names and paths",
+  "rows": [
+   [
+    "/etc/hosts",
+    "2024-03-01"
+   ],
+   [
+    "/etc/nginx/nginx.conf",
+    "2024-03-01"
+   ],
+   [
+    "/home/a/.bashrc",
+    "2024-04-15"
+   ],
+   [
+    "/var/lib/app/state.db",
+    "2024-05-20"
+   ],
+   [
+    "/etc/ssh/sshd_config",
+    "2024-06-02"
+   ],
+   [
+    "/opt/app/.env",
+    "2024-07-09"
+   ],
+   [
+    "/etc/fstab",
+    "2024-08-30"
+   ]
+  ],
+  "out": [
+   "hosts.20240301.bak",
+   "nginx.conf.20240301.bak",
+   ".bashrc.20240415.bak",
+   "state.db.20240520.bak",
+   "sshd_config.20240602.bak",
+   ".env.20240709.bak",
+   "fstab.20240830.bak"
+  ]
+ },
+ {
+  "name": "optional middle initial",
+  "category": "rules with cases",
+  "rows": [
+   [
+    "John",
+    "Quincy",
+    "Adams"
+   ],
+   [
+    "Maria",
+    "",
+    "Lopez"
+   ],
+   [
+    "Peter",
+    "Benjamin",
+    "Parker"
+   ],
+   [
+    "Sana",
+    "",
+    "Khan"
+   ],
+   [
+    "Lucy",
+    "May",
+    "Heart"
+   ],
+   [
+    "Omar",
+    "",
+    "Faruk"
+   ],
+   [
+    "Ida",
+    "Bell",
+    "Wells"
+   ]
+  ],
+  "out": [
+   "John Q. Adams",
+   "Maria Lopez",
+   "Peter B. Parker",
+   "Sana Khan",
+   "Lucy M. Heart",
+   "Omar Faruk",
+   "Ida B. Wells"
+  ]
+ },
+ {
+  "name": "meeting date and time from invite",
+  "category": "free-form text and notes",
+  "rows": [
+   "Kickoff on Monday at 10:00 in Room 2",
+   "Demo moved to Friday at 15:30, sorry!",
+   "Let's do lunch Tuesday at 12:15",
+   "Retro is Thursday at 16:00 (remote)",
+   "Interview set for Wednesday at 9:45",
+   "All-hands Friday at 11:00 on Zoom",
+   "Call the bank Monday at 8:30"
+  ],
+  "out": [
+   "Mon 10:00",
+   "Fri 15:30",
+   "Tue 12:15",
+   "Thu 16:00",
+   "Wed 9:45",
+   "Fri 11:00",
+   "Mon 8:30"
+  ]
+ },
+ {
+  "name": "round up to nearest five",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   "12",
+   "47",
+   "50",
+   "101",
+   "3",
+   "998",
+   "66",
+   "25"
+  ],
+  "out": [
+   "15",
+   "50",
+   "50",
+   "105",
+   "5",
+   "1000",
+   "70",
+   "25"
+  ]
+ },
+ {
+  "name": "import from require",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "const fs = require('fs')",
+   "const path = require('path')",
+   "const express = require('express')",
+   "const _ = require('lodash')",
+   "const db = require('./db')",
+   "const userRoutes = require('../routes/users')",
+   "const yaml = require('js-yaml');"
+  ],
+  "out": [
+   "import fs from 'fs';",
+   "import path from 'path';",
+   "import express from 'express';",
+   "import _ from 'lodash';",
+   "import db from './db';",
+   "import userRoutes from '../routes/users';",
+   "import yaml from 'js-yaml';"
+  ]
+ },
+ {
+  "name": "parent directory",
+  "category": "file names and paths",
+  "rows": [
+   "/home/lee/projects/api/server.js",
+   "/var/www/html/index.php",
+   "/usr/local/bin/backup.sh",
+   "/data/2024/03/sales.csv",
+   "/etc/nginx/nginx.conf",
+   "/Users/kim/Music/track.flac",
+   "/opt/tools/README"
+  ],
+  "out": [
+   "/home/lee/projects/api",
+   "/var/www/html",
+   "/usr/local/bin",
+   "/data/2024/03",
+   "/etc/nginx",
+   "/Users/kim/Music",
+   "/opt/tools"
+  ]
+ },
+ {
+  "name": "hostname from url",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "https://www.example.com/products/12",
+   "http://blog.acme.io/2024/post?ref=x",
+   "https://github.com/org/repo",
+   "https://api.service.net:8443/v1/users",
+   "http://localhost:3000/health",
+   "https://docs.python.org/3/library/re.html",
+   "https://shop.example.co.uk"
+  ],
+  "out": [
+   "www.example.com",
+   "blog.acme.io",
+   "github.com",
+   "api.service.net",
+   "localhost",
+   "docs.python.org",
+   "shop.example.co.uk"
+  ]
+ },
+ {
+  "name": "connection string",
+  "category": "several columns combined into one",
+  "rows": [
+   [
+    "app",
+    "db1.internal",
+    "5432",
+    "shop"
+   ],
+   [
+    "report",
+    "db2.internal",
+    "5433",
+    "analytics"
+   ],
+   [
+    "etl",
+    "10.0.0.8",
+    "5432",
+    "warehouse"
+   ],
+   [
+    "web",
+    "localhost",
+    "6543",
+    "dev"
+   ],
+   [
+    "audit",
+    "db3.internal",
+    "5432",
+    "audit_log"
+   ],
+   [
+    "bi",
+    "replica.internal",
+    "5439",
+    "sales"
+   ],
+   [
+    "cron",
+    "db1.internal",
+    "5432",
+    "jobs"
+   ]
+  ],
+  "out": [
+   "postgres://app@db1.internal:5432/shop",
+   "postgres://report@db2.internal:5433/analytics",
+   "postgres://etl@10.0.0.8:5432/warehouse",
+   "postgres://web@localhost:6543/dev",
+   "postgres://audit@db3.internal:5432/audit_log",
+   "postgres://bi@replica.internal:5439/sales",
+   "postgres://cron@db1.internal:5432/jobs"
+  ]
+ },
+ {
+  "name": "strip honorifics and suffixes",
+  "category": "names and contacts",
+  "rows": [
+   "Dr. Susan Hale",
+   "Mr. Kevin Brandt Jr.",
+   "Prof. Amara Okafor",
+   "Mrs. Linda Cho, PhD",
+   "Samuel Ortiz III",
+   "Ms. Julia Ann Frost",
+   "Dr. Victor Huang, MD",
+   "Elena Sokolova"
+  ],
+  "out": [
+   "Susan Hale",
+   "Kevin Brandt",
+   "Amara Okafor",
+   "Linda Cho",
+   "Samuel Ortiz",
+   "Julia Ann Frost",
+   "Victor Huang",
+   "Elena Sokolova"
+  ]
+ },
+ {
+  "name": "failed login user at ip",
+  "category": "log lines and command output",
+  "rows": [
+   "Failed password for root from 203.0.113.5 port 52311 ssh2",
+   "Failed password for invalid user admin from 198.51.100.23 port 40022 ssh2",
+   "Failed password for deploy from 10.0.0.44 port 61000 ssh2",
+   "Failed password for invalid user test from 192.0.2.9 port 1023 ssh2",
+   "Failed password for ana from 172.16.0.3 port 49999 ssh2",
+   "Failed password for invalid user oracle from 203.0.113.200 port 33812 ssh2",
+   "Failed password for git from 198.51.100.7 port 22222 ssh2"
+  ],
+  "out": [
+   "root@203.0.113.5",
+   "admin@198.51.100.23",
+   "deploy@10.0.0.44",
+   "test@192.0.2.9",
+   "ana@172.16.0.3",
+   "oracle@203.0.113.200",
+   "git@198.51.100.7"
+  ]
+ },
+ {
+  "name": "python traceback file and line",
+  "category": "log lines and command output",
+  "rows": [
+   "File \"/app/main.py\", line 12, in <module>",
+   "File \"/app/api/routes.py\", line 88, in get_user",
+   "File \"/usr/lib/python3.9/json/decoder.py\", line 355, in raw_decode",
+   "File \"/app/db.py\", line 4, in connect",
+   "File \"/app/jobs/sync.py\", line 1032, in run",
+   "File \"/home/j/x.py\", line 7, in main",
+   "File \"/app/util/dates.py\", line 56, in parse"
+  ],
+  "out": [
+   "main.py:12",
+   "routes.py:88",
+   "decoder.py:355",
+   "db.py:4",
+   "sync.py:1032",
+   "x.py:7",
+   "dates.py:56"
+  ]
+ },
+ {
+  "name": "dimensions string",
+  "category": "several columns combined into one",
+  "rows": [
+   [
+    "120",
+    "60",
+    "75"
+   ],
+   [
+    "200",
+    "90",
+    "40"
+   ],
+   [
+    "45.5",
+    "45.5",
+    "90"
+   ],
+   [
+    "30",
+    "20",
+    "10"
+   ],
+   [
+    "180",
+    "80",
+    "72"
+   ],
+   [
+    "15",
+    "15",
+    "3.5"
+   ],
+   [
+    "100",
+    "50",
+    "200"
+   ]
+  ],
+  "out": [
+   "120W x 60D x 75H cm",
+   "200W x 90D x 40H cm",
+   "45.5W x 45.5D x 90H cm",
+   "30W x 20D x 10H cm",
+   "180W x 80D x 72H cm",
+   "15W x 15D x 3.5H cm",
+   "100W x 50D x 200H cm"
+  ]
+ },
+ {
+  "name": "normalize yes no values",
+  "category": "rules with cases",
+  "rows": [
+   "Y",
+   "no",
+   "TRUE",
+   "0",
+   "yes",
+   "N",
+   "1",
+   "false",
+   "Yes",
+   "NO"
+  ],
+  "out": [
+   "yes",
+   "no",
+   "yes",
+   "no",
+   "yes",
+   "no",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ]
+ },
+ {
+  "name": "word count of comment",
+  "category": "free-form text and notes",
+  "rows": [
+   "Looks good to me",
+   "Ship it",
+   "Please add tests for the empty case",
+   "Why is this not cached?",
+   "Nit: rename this variable",
+   "LGTM",
+   "This breaks the build on Windows machines, revert"
+  ],
+  "out": [
+   "4",
+   "2",
+   "7",
+   "5",
+   "4",
+   "1",
+   "8"
+  ]
+ },
+ {
+  "name": "sum of expression list",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   "4+8+15",
+   "16+23",
+   "42",
+   "100+250+5+5",
+   "7+7+7",
+   "1200+34",
+   "9+90+900"
+  ],
+  "out": [
+   "27",
+   "39",
+   "42",
+   "360",
+   "21",
+   "1234",
+   "999"
+  ]
+ },
+ {
+  "name": "normalize mac address",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   "00:1A:2B:3C:4D:5E",
+   "A4-5E-60-C2-19-FF",
+   "f0.18.98.aa.01.02",
+   "3C:22:FB:9E:77:10",
+   "DC-A6-32-0B-4D-E1",
+   "b8:27:eb:45:12:9c",
+   "70-85-C2-FD-00-3A"
+  ],
+  "out": [
+   "00:1a:2b:3c:4d:5e",
+   "a4:5e:60:c2:19:ff",
+   "f0:18:98:aa:01:02",
+   "3c:22:fb:9e:77:10",
+   "dc:a6:32:0b:4d:e1",
+   "b8:27:eb:45:12:9c",
+   "70:85:c2:fd:00:3a"
+  ]
+ },
+ {
+  "name": "seat label",
+  "category": "several columns combined into one",
+  "rows": [
+   [
+    "A",
+    "12",
+    "3"
+   ],
+   [
+    "B",
+    "1",
+    "14"
+   ],
+   [
+    "C",
+    "7",
+    "1"
+   ],
+   [
+    "A",
+    "22",
+    "9"
+   ],
+   [
+    "D",
+    "3",
+    "18"
+   ],
+   [
+    "E",
+    "10",
+    "10"
+   ],
+   [
+    "F",
+    "2",
+    "5"
+   ]
+  ],
+  "out": [
+   "Sec A / Row 12 / Seat 3",
+   "Sec B / Row 1 / Seat 14",
+   "Sec C / Row 7 / Seat 1",
+   "Sec A / Row 22 / Seat 9",
+   "Sec D / Row 3 / Seat 18",
+   "Sec E / Row 10 / Seat 10",
+   "Sec F / Row 2 / Seat 5"
+  ]
+ },
+ {
+  "name": "isbn hyphens removed with prefix",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   "978-0-306-40615-7",
+   "978 1 4028 9462 6",
+   "979-10-90636-07-1",
+   "978-3-16-148410-0",
+   "978 0 13 110362 7",
+   "978-1-59327-950-9",
+   "978-0-596-52068-7"
+  ],
+  "out": [
+   "ISBN:9780306406157",
+   "ISBN:9781402894626",
+   "ISBN:9791090636071",
+   "ISBN:9783161484100",
+   "ISBN:9780131103627",
+   "ISBN:9781593279509",
+   "ISBN:9780596520687"
+  ]
+ },
+ {
+  "name": "fahrenheit to celsius",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   "212F",
+   "32F",
+   "98.6F",
+   "72F",
+   "-40F",
+   "451F",
+   "100F",
+   "65F"
+  ],
+  "out": [
+   "100.0C",
+   "0.0C",
+   "37.0C",
+   "22.2C",
+   "-40.0C",
+   "232.8C",
+   "37.8C",
+   "18.3C"
+  ]
+ },
+ {
+  "name": "html link to markdown",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "<a href=\"https://example.com\">Home</a>",
+   "<a href=\"/docs\">Read the docs</a>",
+   "<a href=\"https://github.com/a/b\" target=\"_blank\">Source code</a>",
+   "<a class=\"btn\" href=\"/signup\">Sign up free</a>",
+   "<a href=\"mailto:help@acme.com\">Email support</a>",
+   "<a href=\"#pricing\">Pricing</a>",
+   "<a href=\"/blog?page=2\">Older posts</a>"
+  ],
+  "out": [
+   "[Home](https://example.com)",
+   "[Read the docs](/docs)",
+   "[Source code](https://github.com/a/b)",
+   "[Sign up free](/signup)",
+   "[Email support](mailto:help@acme.com)",
+   "[Pricing](#pricing)",
+   "[Older posts](/blog?page=2)"
+  ]
+ },
+ {
+  "name": "assignee mention from note",
+  "category": "free-form text and notes",
+  "rows": [
+   "@maria please review the draft by Tuesday",
+   "Blocked until @devon ships the API",
+   "Can you take this one, @li_wei?",
+   "Follow up with vendor - @sam",
+   "@priya owns the migration plan",
+   "Notes are in the wiki (ask @tomk)",
+   "@ana to book the room"
+  ],
+  "out": [
+   "maria",
+   "devon",
+   "li_wei",
+   "sam",
+   "priya",
+   "tomk",
+   "ana"
+  ]
+ },
+ {
+  "name": "windows path to unix",
+  "category": "file names and paths",
+  "rows": [
+   "C:\\Users\\Dana\\Documents\\plan.docx",
+   "D:\\Projects\\web\\src\\app.ts",
+   "C:\\Temp\\log.txt",
+   "E:\\Media\\Photos\\2023\\beach.jpg",
+   "C:\\Program Files\\Tool\\tool.exe",
+   "F:\\backup\\db.bak",
+   "D:\\notes.md"
+  ],
+  "out": [
+   "/mnt/c/Users/Dana/Documents/plan.docx",
+   "/mnt/d/Projects/web/src/app.ts",
+   "/mnt/c/Temp/log.txt",
+   "/mnt/e/Media/Photos/2023/beach.jpg",
+   "/mnt/c/Program Files/Tool/tool.exe",
+   "/mnt/f/backup/db.bak",
+   "/mnt/d/notes.md"
+  ]
+ },
+ {
+  "name": "shipping label abbreviation",
+  "category": "several columns combined into one",
+  "rows": [
+   [
+    "Keller",
+    "Anna",
+    "12",
+    "Berlin"
+   ],
+   [
+    "Rossi",
+    "Marco",
+    "4",
+    "Milan"
+   ],
+   [
+    "Dubois",
+    "Lea",
+    "27",
+    "Lyon"
+   ],
+   [
+    "Novak",
+    "Petra",
+    "8",
+    "Prague"
+   ],
+   [
+    "Silva",
+    "Joao",
+    "103",
+    "Porto"
+   ],
+   [
+    "Jensen",
+    "Mads",
+    "61",
+    "Aarhus"
+   ],
+   [
+    "Kowalski",
+    "Ola",
+    "5",
+    "Gdansk"
+   ]
+  ],
+  "out": [
+   "A. KELLER - #12 - BERLIN",
+   "M. ROSSI - #4 - MILAN",
+   "L. DUBOIS - #27 - LYON",
+   "P. NOVAK - #8 - PRAGUE",
+   "J. SILVA - #103 - PORTO",
+   "M. JENSEN - #61 - AARHUS",
+   "O. KOWALSKI - #5 - GDANSK"
+  ]
+ },
+ {
+  "name": "version bump patch",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   "1.4.2",
+   "0.9.9",
+   "2.0.0",
+   "10.3.15",
+   "3.12.4",
+   "0.1.0",
+   "4.7.99"
+  ],
+  "out": [
+   "1.4.3",
+   "0.9.10",
+   "2.0.1",
+   "10.3.16",
+   "3.12.5",
+   "0.1.1",
+   "4.7.100"
+  ]
+ },
+ {
+  "name": "due date thirty days later",
+  "category": "dates and times",
+  "rows": [
+   "2024-01-15",
+   "2024-02-10",
+   "2023-12-20",
+   "2025-03-31",
+   "2024-06-05",
+   "2025-11-28",
+   "2023-02-14",
+   "2024-09-01"
+  ],
+  "out": [
+   "2024-02-14",
+   "2024-03-11",
+   "2024-01-19",
+   "2025-04-30",
+   "2024-07-05",
+   "2025-12-28",
+   "2023-03-16",
+   "2024-10-01"
+  ]
+ },
+ {
+  "name": "image thumbnail path",
+  "category": "file names and paths",
+  "rows": [
+   "uploads/cat.jpg",
+   "uploads/2024/dog.png",
+   "uploads/team/offsite.jpeg",
+   "uploads/banner.v2.webp",
+   "uploads/users/17/avatar.gif",
+   "uploads/map.png",
+   "uploads/products/sku-9/front.jpg"
+  ],
+  "out": [
+   "uploads/thumbs/cat_200x200.jpg",
+   "uploads/2024/thumbs/dog_200x200.png",
+   "uploads/team/thumbs/offsite_200x200.jpeg",
+   "uploads/thumbs/banner.v2_200x200.webp",
+   "uploads/users/17/thumbs/avatar_200x200.gif",
+   "uploads/thumbs/map_200x200.png",
+   "uploads/products/sku-9/thumbs/front_200x200.jpg"
+  ]
+ },
+ {
+  "name": "mask phone keep last four",
+  "category": "names and contacts",
+  "rows": [
+   "415-555-0132",
+   "212-555-9087",
+   "646-555-3341",
+   "+1 303-555-7720",
+   "718-555-0045",
+   "503-555-6612",
+   "312-555-1209"
+  ],
+  "out": [
+   "***-***-0132",
+   "***-***-9087",
+   "***-***-3341",
+   "***-***-7720",
+   "***-***-0045",
+   "***-***-6612",
+   "***-***-1209"
+  ]
+ },
+ {
+  "name": "top level folder",
+  "category": "file names and paths",
+  "rows": [
+   "marketing/2024/campaign/brief.docx",
+   "engineering/specs/api.md",
+   "finance/invoices/inv-22.pdf",
+   "hr/onboarding/checklist.xlsx",
+   "legal/nda.pdf",
+   "design/assets/icons/star.svg",
+   "ops/runbooks/db/failover.md"
+  ],
+  "out": [
+   "marketing",
+   "engineering",
+   "finance",
+   "hr",
+   "legal",
+   "design",
+   "ops"
+  ]
+ },
+ {
+  "name": "city from address",
+  "category": "names and contacts",
+  "rows": [
+   "12 Oak Street, Springfield, IL 62704",
+   "480 Pine Ave Apt 3B, Portland, OR 97205",
+   "9 Elm Rd, Cedar Falls, IA 50613",
+   "1700 Market Blvd, Suite 200, San Jose, CA 95113",
+   "33 King St, Boston, MA 02109",
+   "5 Lakeview Ct, Fort Worth, TX 76102",
+   "210 W 4th St, New Haven, CT 06510"
+  ],
+  "out": [
+   "Springfield",
+   "Portland",
+   "Cedar Falls",
+   "San Jose",
+   "Boston",
+   "Fort Worth",
+   "New Haven"
+  ]
+ },
+ {
+  "name": "disk usage over threshold flag",
+  "category": "log lines and command output",
+  "rows": [
+   "/dev/sda1       50G   47G  3.0G  94% /",
+   "/dev/sda2      100G   20G   80G  20% /home",
+   "tmpfs          7.8G  1.2M  7.8G   1% /run",
+   "/dev/sdb1      1.8T  1.5T  300G  84% /data",
+   "/dev/sdc1      500G  455G   45G  91% /var",
+   "/dev/nvme0n1p1 512M   36M  476M   7% /boot/efi",
+   "/dev/sdd1      200G  179G   21G  90% /srv"
+  ],
+  "out": [
+   "/ ALERT",
+   "/home ok",
+   "/run ok",
+   "/data ok",
+   "/var ALERT",
+   "/boot/efi ok",
+   "/srv ALERT"
+  ]
+ },
+ {
+  "name": "clean download filename",
+  "category": "file names and paths",
+  "rows": [
+   "Annual Report (Final).pdf",
+   "Team Photo (2).JPG",
+   "Q1 Sales Data.xlsx",
+   "my resume - updated.docx",
+   "Invoice #4471.pdf",
+   "Project Plan v2.pptx",
+   "Read Me First.txt"
+  ],
+  "out": [
+   "annual_report_final.pdf",
+   "team_photo_2.jpg",
+   "q1_sales_data.xlsx",
+   "my_resume_updated.docx",
+   "invoice_4471.pdf",
+   "project_plan_v2.pptx",
+   "read_me_first.txt"
+  ]
+ },
+ {
+  "name": "stock status from quantity",
+  "category": "rules with cases",
+  "rows": [
+   [
+    "Widget",
+    "0"
+   ],
+   [
+    "Gasket",
+    "4"
+   ],
+   [
+    "Bolt",
+    "500"
+   ],
+   [
+    "Nut",
+    "9"
+   ],
+   [
+    "Screw",
+    "10"
+   ],
+   [
+    "Washer",
+    "0"
+   ],
+   [
+    "Hinge",
+    "37"
+   ],
+   [
+    "Latch",
+    "1"
+   ]
+  ],
+  "out": [
+   "Widget: out of stock",
+   "Gasket: low (4 left)",
+   "Bolt: in stock",
+   "Nut: low (9 left)",
+   "Screw: in stock",
+   "Washer: out of stock",
+   "Hinge: in stock",
+   "Latch: low (1 left)"
+  ]
+ },
+ {
+  "name": "gross margin from revenue cost",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   [
+    "$500",
+    "$350"
+   ],
+   [
+    "$1,200",
+    "$900"
+   ],
+   [
+    "$80",
+    "$20"
+   ],
+   [
+    "$2,500",
+    "$2,600"
+   ],
+   [
+    "$999",
+    "$333"
+   ],
+   [
+    "$10,000",
+    "$7,250"
+   ],
+   [
+    "$64",
+    "$48"
+   ]
+  ],
+  "out": [
+   "30%",
+   "25%",
+   "75%",
+   "-4%",
+   "67%",
+   "28%",
+   "25%"
+  ]
+ },
+ {
+  "name": "name and quantity from grocery note",
+  "category": "free-form text and notes",
+  "rows": [
+   "need 3 boxes of staples",
+   "order 12 packs of sticky notes",
+   "buy 2 reams of printer paper",
+   "get 24 bottles of sparkling water",
+   "restock 5 rolls of packing tape",
+   "need 1 box of blue pens",
+   "order 10 bags of coffee beans"
+  ],
+  "out": [
+   "staples x3",
+   "sticky notes x12",
+   "printer paper x2",
+   "sparkling water x24",
+   "packing tape x5",
+   "blue pens x1",
+   "coffee beans x10"
+  ]
+ },
+ {
+  "name": "status and path from access log",
+  "category": "log lines and command output",
+  "rows": [
+   "1.2.3.4 \"GET /home HTTP/1.1\" 200 5320 12ms",
+   "5.6.7.8 \"POST /api/orders HTTP/1.1\" 201 88 140ms",
+   "9.9.9.9 \"GET /missing.png HTTP/1.1\" 404 0 3ms",
+   "2.2.2.2 \"PUT /api/cart/19 HTTP/2\" 500 41 2003ms",
+   "3.3.3.3 \"GET /search?q=tv HTTP/1.1\" 200 9001 87ms",
+   "4.4.4.4 \"DELETE /session HTTP/1.1\" 204 0 9ms",
+   "7.7.7.7 \"GET /docs/setup HTTP/1.1\" 301 0 1ms"
+  ],
+  "out": [
+   "200 /home",
+   "201 /api/orders",
+   "404 /missing.png",
+   "500 /api/cart/19",
+   "200 /search?q=tv",
+   "204 /session",
+   "301 /docs/setup"
+  ]
+ },
+ {
+  "name": "html img tag",
+  "category": "several columns combined into one",
+  "rows": [
+   [
+    "/img/a.png",
+    "Company logo",
+    "120"
+   ],
+   [
+    "/img/team.jpg",
+    "Our team at the offsite",
+    "800"
+   ],
+   [
+    "/img/map.svg",
+    "Office map",
+    "400"
+   ],
+   [
+    "/img/p1.webp",
+    "Product front view",
+    "600"
+   ],
+   [
+    "/img/ceo.jpg",
+    "Portrait",
+    "200"
+   ],
+   [
+    "/img/chart.png",
+    "Revenue chart",
+    "640"
+   ],
+   [
+    "/img/icon.gif",
+    "Loading spinner",
+    "32"
+   ]
+  ],
+  "out": [
+   "<img src=\"/img/a.png\" alt=\"Company logo\" width=\"120\">",
+   "<img src=\"/img/team.jpg\" alt=\"Our team at the offsite\" width=\"800\">",
+   "<img src=\"/img/map.svg\" alt=\"Office map\" width=\"400\">",
+   "<img src=\"/img/p1.webp\" alt=\"Product front view\" width=\"600\">",
+   "<img src=\"/img/ceo.jpg\" alt=\"Portrait\" width=\"200\">",
+   "<img src=\"/img/chart.png\" alt=\"Revenue chart\" width=\"640\">",
+   "<img src=\"/img/icon.gif\" alt=\"Loading spinner\" width=\"32\">"
+  ]
+ },
+ {
+  "name": "letter grade",
+  "category": "rules with cases",
+  "rows": [
+   "95",
+   "83",
+   "71",
+   "64",
+   "40",
+   "90",
+   "89",
+   "80",
+   "70",
+   "59",
+   "60"
+  ],
+  "out": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "F",
+   "A",
+   "B",
+   "B",
+   "C",
+   "F",
+   "D"
+  ]
+ },
+ {
+  "name": "mask email local part",
+  "category": "names and contacts",
+  "rows": [
+   "jonathan@example.com",
+   "kim@mail.org",
+   "priscilla.w@acme.io",
+   "raul77@globex.com",
+   "a.turner@initech.com",
+   "noor@hooli.net",
+   "wolfgang@uni.edu"
+  ],
+  "out": [
+   "j***@example.com",
+   "k***@mail.org",
+   "p***@acme.io",
+   "r***@globex.com",
+   "a***@initech.com",
+   "n***@hooli.net",
+   "w***@uni.edu"
+  ]
+ },
+ {
+  "name": "truncate long titles",
+  "category": "rules with cases",
+  "rows": [
+   "Weekly sync",
+   "Quarterly planning and budget review for all teams",
+   "Lunch",
+   "Onboarding walkthrough for the new data platform",
+   "1:1 with manager",
+   "Incident postmortem: checkout outage on Friday",
+   "Design review"
+  ],
+  "out": [
+   "Weekly sync",
+   "Quarterly planning a...",
+   "Lunch",
+   "Onboarding walkthrou...",
+   "1:1 with manager",
+   "Incident postmortem:...",
+   "Design review"
+  ]
+ },
+ {
+  "name": "size and name from ls -l",
+  "category": "log lines and command output",
+  "rows": [
+   "-rw-r--r--  1 ana  staff    4096 Mar 12 10:15 notes.txt",
+   "-rwxr-xr-x  1 ana  staff     812 Jan  3 09:00 deploy.sh",
+   "-rw-------  1 root wheel 1048576 Nov 21  2023 core.dump",
+   "-rw-r--r--  1 bo   dev     23 Feb  9 17:45 .env",
+   "-rw-rw-r--  2 bo   dev  77120 Jul 30 08:12 report.pdf",
+   "-rw-r--r--  1 cy   staff       0 Aug  1 00:00 empty.log",
+   "-rw-r--r--  1 cy   staff  5500210 Sep 15 13:37 video.mp4"
+  ],
+  "out": [
+   "notes.txt 4096",
+   "deploy.sh 812",
+   "core.dump 1048576",
+   ".env 23",
+   "report.pdf 77120",
+   "empty.log 0",
+   "video.mp4 5500210"
+  ]
+ },
+ {
+  "name": "print to logger call",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "print(\"starting up\")",
+   "    print(f\"user {uid} logged in\")",
+   "    print(\"done\")",
+   "        print(result)",
+   "print(\"retrying\", attempt)",
+   "    print(f\"total={total:.2f}\")",
+   "        print(\"cache miss for\", key)"
+  ],
+  "out": [
+   "logger.info(\"starting up\")",
+   "    logger.info(f\"user {uid} logged in\")",
+   "    logger.info(\"done\")",
+   "        logger.info(result)",
+   "logger.info(\"retrying\", attempt)",
+   "    logger.info(f\"total={total:.2f}\")",
+   "        logger.info(\"cache miss for\", key)"
+  ]
+ },
+ {
+  "name": "source file to test file",
+  "category": "file names and paths",
+  "rows": [
+   "src/utils/format.py",
+   "src/api/client.py",
+   "src/models/user.py",
+   "src/cli.py",
+   "src/core/db/pool.py",
+   "src/services/email_sender.py",
+   "src/auth/tokens.py"
+  ],
+  "out": [
+   "tests/utils/test_format.py",
+   "tests/api/test_client.py",
+   "tests/models/test_user.py",
+   "tests/test_cli.py",
+   "tests/core/db/test_pool.py",
+   "tests/services/test_email_sender.py",
+   "tests/auth/test_tokens.py"
+  ]
+ },
+ {
+  "name": "add 8 percent tax",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   "10.00",
+   "25.50",
+   "199.99",
+   "3.75",
+   "1200",
+   "0.50",
+   "47.30",
+   "86.10"
+  ],
+  "out": [
+   "10.80",
+   "27.54",
+   "215.99",
+   "4.05",
+   "1296.00",
+   "0.54",
+   "51.08",
+   "92.99"
+  ]
+ },
+ {
+  "name": "mv command to archive",
+  "category": "file names and paths",
+  "rows": [
+   "january.csv",
+   "february.csv",
+   "march report.csv",
+   "april.csv",
+   "may-final.csv",
+   "june.csv",
+   "july v2.csv"
+  ],
+  "out": [
+   "mv \"january.csv\" \"archive/january.csv\"",
+   "mv \"february.csv\" \"archive/february.csv\"",
+   "mv \"march report.csv\" \"archive/march report.csv\"",
+   "mv \"april.csv\" \"archive/april.csv\"",
+   "mv \"may-final.csv\" \"archive/may-final.csv\"",
+   "mv \"june.csv\" \"archive/june.csv\"",
+   "mv \"july v2.csv\" \"archive/july v2.csv\""
+  ]
+ },
+ {
+  "name": "age in whole years at date",
+  "category": "dates and times",
+  "rows": [
+   [
+    "1990-06-15",
+    "2024-06-14"
+   ],
+   [
+    "1985-01-02",
+    "2024-01-02"
+   ],
+   [
+    "2000-11-30",
+    "2025-03-01"
+   ],
+   [
+    "1978-09-09",
+    "2023-12-25"
+   ],
+   [
+    "1996-03-20",
+    "2024-03-19"
+   ],
+   [
+    "2005-07-01",
+    "2025-07-02"
+   ],
+   [
+    "1969-12-31",
+    "2025-01-01"
+   ]
+  ],
+  "out": [
+   "33",
+   "39",
+   "24",
+   "45",
+   "27",
+   "20",
+   "55"
+  ]
+ },
+ {
+  "name": "line total quantity times price",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   [
+    "3",
+    "4.50"
+   ],
+   [
+    "12",
+    "0.99"
+   ],
+   [
+    "1",
+    "249.00"
+   ],
+   [
+    "7",
+    "13.25"
+   ],
+   [
+    "100",
+    "1.15"
+   ],
+   [
+    "2",
+    "1999.99"
+   ],
+   [
+    "5",
+    "8.00"
+   ]
+  ],
+  "out": [
+   "$13.50",
+   "$11.88",
+   "$249.00",
+   "$92.75",
+   "$115.00",
+   "$3,999.98",
+   "$40.00"
+  ]
+ },
+ {
+  "name": "order number from message",
+  "category": "free-form text and notes",
+  "rows": [
+   "Hi, my order #48213 never arrived.",
+   "Please cancel order #90017, thanks!",
+   "Order #5521 was charged twice on my card",
+   "where is #730044?? it's been 2 weeks",
+   "Refund for #1189 please (bought 2 items)",
+   "The box for #66102 was damaged",
+   "Re: #24680 - wrong size sent"
+  ],
+  "out": [
+   "48213",
+   "90017",
+   "5521",
+   "730044",
+   "1189",
+   "66102",
+   "24680"
+  ]
+ },
+ {
+  "name": "show name episode label",
+  "category": "file names and paths",
+  "rows": [
+   "the.office.s02e05.720p.mkv",
+   "breaking.bad.s01e01.1080p.mkv",
+   "dark.s03e08.480p.mp4",
+   "the.wire.s04e12.1080p.mkv",
+   "better.call.saul.s06e13.720p.mkv",
+   "severance.s01e09.2160p.mkv",
+   "lost.s05e16.720p.avi"
+  ],
+  "out": [
+   "The Office S02E05",
+   "Breaking Bad S01E01",
+   "Dark S03E08",
+   "The Wire S04E12",
+   "Better Call Saul S06E13",
+   "Severance S01E09",
+   "Lost S05E16"
+  ]
+ },
+ {
+  "name": "parse currency string",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   "$1,234.50",
+   "$99.00",
+   "$12,000.75",
+   "$0.99",
+   "$350.10",
+   "$1,000,000.00",
+   "$45.05"
+  ],
+  "out": [
+   "1234.50",
+   "99.00",
+   "12000.75",
+   "0.99",
+   "350.10",
+   "1000000.00",
+   "45.05"
+  ]
+ },
+ {
+  "name": "fix shouting names",
+  "category": "names and contacts",
+  "rows": [
+   "JENNIFER LOPEZ",
+   "michael brown",
+   "sTEVEN wRIGHT",
+   "MARY ANN EVANS",
+   "dIana PRINCE",
+   "george  harrison",
+   "NOAH  WILLIAMS"
+  ],
+  "out": [
+   "Jennifer Lopez",
+   "Michael Brown",
+   "Steven Wright",
+   "Mary Ann Evans",
+   "Diana Prince",
+   "George Harrison",
+   "Noah Williams"
+  ]
+ },
+ {
+  "name": "strip leading zeros from codes",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   "EMP-00042",
+   "EMP-01007",
+   "EMP-00001",
+   "EMP-12000",
+   "EMP-00350",
+   "EMP-09999",
+   "EMP-00800"
+  ],
+  "out": [
+   "42",
+   "1007",
+   "1",
+   "12000",
+   "350",
+   "9999",
+   "800"
+  ]
+ },
+ {
+  "name": "redact long digit runs",
+  "category": "free-form text and notes",
+  "rows": [
+   "Card 4111111111111111 was declined",
+   "Account 00123456789 is closed",
+   "Call 5550100 and quote case 12",
+   "SSN on file 123456789 needs review",
+   "Wire ref 998877665544 sent 2 days ago",
+   "Member 20240001 renewed for 3 years",
+   "PIN reset for badge 7766554"
+  ],
+  "out": [
+   "Card ############1111 was declined",
+   "Account #######6789 is closed",
+   "Call ###0100 and quote case 12",
+   "SSN on file #####6789 needs review",
+   "Wire ref ########5544 sent 2 days ago",
+   "Member ####0001 renewed for 3 years",
+   "PIN reset for badge ###6554"
+  ]
+ },
+ {
+  "name": "subject without reply prefixes",
+  "category": "free-form text and notes",
+  "rows": [
+   "Re: Q3 budget",
+   "Fwd: Re: Holiday schedule",
+   "RE: RE: Server downtime",
+   "FW: Contract draft v4",
+   "Lunch on Friday?",
+   "re: fwd: Offsite agenda",
+   "Fwd: Invoice 2210 overdue"
+  ],
+  "out": [
+   "Q3 budget",
+   "Holiday schedule",
+   "Server downtime",
+   "Contract draft v4",
+   "Lunch on Friday?",
+   "Offsite agenda",
+   "Invoice 2210 overdue"
+  ]
+ },
+ {
+  "name": "escalate overdue high priority",
+  "category": "rules with cases",
+  "rows": [
+   [
+    "high",
+    "3"
+   ],
+   [
+    "low",
+    "10"
+   ],
+   [
+    "high",
+    "0"
+   ],
+   [
+    "medium",
+    "7"
+   ],
+   [
+    "high",
+    "12"
+   ],
+   [
+    "medium",
+    "1"
+   ],
+   [
+    "low",
+    "0"
+   ],
+   [
+    "high",
+    "1"
+   ],
+   [
+    "medium",
+    "15"
+   ]
+  ],
+  "out": [
+   "ESCALATE",
+   "follow up",
+   "on track",
+   "follow up",
+   "ESCALATE",
+   "follow up",
+   "on track",
+   "ESCALATE",
+   "follow up"
+  ]
+ },
+ {
+  "name": "short git hash",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   "9fceb02d0ae598e95dc970b74767f19372d61af8",
+   "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3",
+   "3b18e512dba79e4c8300dd08aeb37f8e728b8dad",
+   "e83c5163316f89bfbde7d9ab23ca2e25604af290",
+   "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+   "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12",
+   "de9f2c7fd25e1b3afad3e85a0bd17d9b100db4b3"
+  ],
+  "out": [
+   "9fceb02",
+   "a94a8fe",
+   "3b18e51",
+   "e83c516",
+   "da39a3e",
+   "2fd4e1c",
+   "de9f2c7"
+  ]
+ },
+ {
+  "name": "short month-year label",
+  "category": "dates and times",
+  "rows": [
+   "2024-01-31",
+   "2023-06-07",
+   "2025-10-18",
+   "2022-03-03",
+   "2024-12-12",
+   "2025-05-25",
+   "2023-09-01"
+  ],
+  "out": [
+   "Jan-24",
+   "Jun-23",
+   "Oct-25",
+   "Mar-22",
+   "Dec-24",
+   "May-25",
+   "Sep-23"
+  ]
+ },
+ {
+  "name": "international phone digits",
+  "category": "names and contacts",
+  "rows": [
+   "+44 (0)20 7946 0958",
+   "+49 (0)30 901820",
+   "+33 (0)1 23 45 67 89",
+   "+61 (0)2 9374 4000",
+   "+81 (0)3 1234 5678",
+   "+31 (0)20 555 0100",
+   "+353 (0)1 679 9000"
+  ],
+  "out": [
+   "+442079460958",
+   "+4930901820",
+   "+33123456789",
+   "+61293744000",
+   "+81312345678",
+   "+31205550100",
+   "+35316799000"
+  ]
+ },
+ {
+  "name": "route param to template",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "/users/:id",
+   "/orders/:orderId/items",
+   "/posts/:postId/comments/:commentId",
+   "/teams/:team",
+   "/files/:fileId/download",
+   "/a/:b/c/:d",
+   "/org/:orgId/members"
+  ],
+  "out": [
+   "/users/{id}",
+   "/orders/{orderId}/items",
+   "/posts/{postId}/comments/{commentId}",
+   "/teams/{team}",
+   "/files/{fileId}/download",
+   "/a/{b}/c/{d}",
+   "/org/{orgId}/members"
+  ]
+ },
+ {
+  "name": "duration hms to seconds",
+  "category": "dates and times",
+  "rows": [
+   "00:02:30",
+   "01:00:00",
+   "00:00:45",
+   "02:15:09",
+   "00:59:59",
+   "10:00:01",
+   "00:12:00"
+  ],
+  "out": [
+   "150",
+   "3600",
+   "45",
+   "8109",
+   "3599",
+   "36001",
+   "720"
+  ]
+ },
+ {
+  "name": "username from name and id",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   [
+    "Olivia Brown",
+    "4821"
+   ],
+   [
+    "Ethan Wright",
+    "0093"
+   ],
+   [
+    "Ava Mitchell",
+    "5510"
+   ],
+   [
+    "Noah Van Dyke",
+    "7302"
+   ],
+   [
+    "Mia Chen",
+    "1188"
+   ],
+   [
+    "Lucas Ferreira",
+    "2045"
+   ],
+   [
+    "Zoe Ali",
+    "6677"
+   ]
+  ],
+  "out": [
+   "browno21",
+   "wrighe93",
+   "mitcha10",
+   "dyken02",
+   "chenm88",
+   "ferrel45",
+   "aliz77"
+  ]
+ },
+ {
+  "name": "US date to iso",
+  "category": "dates and times",
+  "rows": [
+   "3/7/2024",
+   "12/1/2023",
+   "1/15/2025",
+   "10/31/2024",
+   "6/5/2022",
+   "11/20/2025",
+   "8/9/2023"
+  ],
+  "out": [
+   "2024-03-07",
+   "2023-12-01",
+   "2025-01-15",
+   "2024-10-31",
+   "2022-06-05",
+   "2025-11-20",
+   "2023-08-09"
+  ]
+ },
+ {
+  "name": "json value for name key",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "{\"id\":1,\"name\":\"Desk\",\"price\":120}",
+   "{\"name\":\"Office Chair\",\"id\":2}",
+   "{\"id\":3,\"tags\":[\"a\"],\"name\":\"Lamp\"}",
+   "{\"id\":4,\"name\":\"Monitor 27 in\",\"stock\":0}",
+   "{\"sku\":\"K-1\",\"name\":\"Keyboard, wireless\"}",
+   "{\"name\":\"Mouse Pad\",\"price\":9.5,\"id\":6}",
+   "{\"id\":7,\"active\":false,\"name\":\"USB-C Hub\"}"
+  ],
+  "out": [
+   "Desk",
+   "Office Chair",
+   "Lamp",
+   "Monitor 27 in",
+   "Keyboard, wireless",
+   "Mouse Pad",
+   "USB-C Hub"
+  ]
+ },
+ {
+  "name": "function signature to name and arity",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   "def add(a, b):",
+   "def get_user(user_id):",
+   "def main():",
+   "def send_email(to, subject, body, cc=None):",
+   "def area(width, height=1):",
+   "async def fetch(url, timeout, retries=3):",
+   "def reset():"
+  ],
+  "out": [
+   "add/2",
+   "get_user/1",
+   "main/0",
+   "send_email/4",
+   "area/2",
+   "fetch/3",
+   "reset/0"
+  ]
+ },
+ {
+  "name": "minutes to hours and minutes",
+  "category": "dates and times",
+  "rows": [
+   "135",
+   "45",
+   "60",
+   "200",
+   "7",
+   "1439",
+   "90",
+   "361"
+  ],
+  "out": [
+   "2h 15m",
+   "0h 45m",
+   "1h 00m",
+   "3h 20m",
+   "0h 07m",
+   "23h 59m",
+   "1h 30m",
+   "6h 01m"
+  ]
+ },
+ {
+  "name": "state and zip from address",
+  "category": "names and contacts",
+  "rows": [
+   "88 Birch Lane, Austin, TX 78701",
+   "4 Harbor Way, Unit 12, Seattle, WA 98101",
+   "650 5th Ave, New York, NY 10019",
+   "77 Sunset Dr, Santa Fe, NM 87501",
+   "1 College Rd, Ann Arbor, MI 48104-1120",
+   "302 Hill St, Reno, NV 89501",
+   "19 Orchard Pl, Dover, DE 19901"
+  ],
+  "out": [
+   "TX 78701",
+   "WA 98101",
+   "NY 10019",
+   "NM 87501",
+   "MI 48104-1120",
+   "NV 89501",
+   "DE 19901"
+  ]
+ },
+ {
+  "name": "sku from product fields",
+  "category": "identifiers, codes and case styles",
+  "rows": [
+   [
+    "Shirt",
+    "Blue",
+    "M"
+   ],
+   [
+    "Hoodie",
+    "Black",
+    "XL"
+   ],
+   [
+    "Jacket",
+    "Green",
+    "S"
+   ],
+   [
+    "Socks",
+    "White",
+    "L"
+   ],
+   [
+    "Sweater",
+    "Maroon",
+    "XXL"
+   ],
+   [
+    "Shorts",
+    "Navy",
+    "M"
+   ],
+   [
+    "Beanie",
+    "Grey",
+    "OS"
+   ]
+  ],
+  "out": [
+   "SHI-BLU-M",
+   "HOO-BLA-XL",
+   "JAC-GRE-S",
+   "SOC-WHI-L",
+   "SWE-MAR-XXL",
+   "SHO-NAV-M",
+   "BEA-GRE-OS"
+  ]
+ },
+ {
+  "name": "pass or fail by score",
+  "category": "rules with cases",
+  "rows": [
+   "78",
+   "45",
+   "60",
+   "59",
+   "92",
+   "33",
+   "61",
+   "100",
+   "12"
+  ],
+  "out": [
+   "Pass",
+   "Fail",
+   "Pass",
+   "Fail",
+   "Pass",
+   "Fail",
+   "Pass",
+   "Pass",
+   "Fail"
+  ]
+ },
+ {
+  "name": "vcard style semicolon name",
+  "category": "names and contacts",
+  "rows": [
+   "Alice Walker",
+   "Bruno K. Mendes",
+   "Chloe Dubois",
+   "Deepak Sharma",
+   "Erin Jane Novak",
+   "Felix Braun",
+   "Gloria Estevez"
+  ],
+  "out": [
+   "N:Walker;Alice;",
+   "N:Mendes;Bruno;K.",
+   "N:Dubois;Chloe;",
+   "N:Sharma;Deepak;",
+   "N:Novak;Erin;Jane",
+   "N:Braun;Felix;",
+   "N:Estevez;Gloria;"
+  ]
+ },
+ {
+  "name": "action item from minutes",
+  "category": "free-form text and notes",
+  "rows": [
+   "Discussed pricing. ACTION: update the deck.",
+   "Budget is tight. ACTION: freeze new hires.",
+   "ACTION: send recap email.",
+   "Long debate on logos, no decision. ACTION: get 2 more options.",
+   "QA found 3 bugs. ACTION: triage them today.",
+   "Vendor slipped a week. ACTION: revise the timeline.",
+   "All good. ACTION: close the ticket."
+  ],
+  "out": [
+   "update the deck",
+   "freeze new hires",
+   "send recap email",
+   "get 2 more options",
+   "triage them today",
+   "revise the timeline",
+   "close the ticket"
+  ]
+ },
+ {
+  "name": "git log oneline ticket",
+  "category": "log lines and command output",
+  "rows": [
+   "a1b2c3d fix(auth): handle expired token PROJ-142",
+   "9f8e7d6 feat: add CSV export (PROJ-98)",
+   "0badc0d PROJ-7 chore: bump deps",
+   "deadbee docs: clarify setup, refs OPS-2201",
+   "c0ffee1 refactor(db): pool reuse [DATA-15]",
+   "1234abc hotfix PROJ-300 crash on load",
+   "feedf00 test: cover dates, closes WEB-4"
+  ],
+  "out": [
+   "PROJ-142",
+   "PROJ-98",
+   "PROJ-7",
+   "OPS-2201",
+   "DATA-15",
+   "PROJ-300",
+   "WEB-4"
+  ]
+ },
+ {
+  "name": "quarter and year",
+  "category": "dates and times",
+  "rows": [
+   "2024-02-14",
+   "2024-05-30",
+   "2023-08-01",
+   "2023-12-31",
+   "2025-04-01",
+   "2025-03-31",
+   "2022-10-10",
+   "2024-07-22"
+  ],
+  "out": [
+   "Q1 2024",
+   "Q2 2024",
+   "Q3 2023",
+   "Q4 2023",
+   "Q2 2025",
+   "Q1 2025",
+   "Q4 2022",
+   "Q3 2024"
+  ]
+ },
+ {
+  "name": "categorize transaction sign",
+  "category": "rules with cases",
+  "rows": [
+   "-45.00",
+   "1200.00",
+   "-3.50",
+   "0.00",
+   "250.75",
+   "-980.10",
+   "15.00",
+   "0.00"
+  ],
+  "out": [
+   "debit 45.00",
+   "credit 1200.00",
+   "debit 3.50",
+   "zero",
+   "credit 250.75",
+   "debit 980.10",
+   "credit 15.00",
+   "zero"
+  ]
+ },
+ {
+  "name": "long date spelled out",
+  "category": "dates and times",
+  "rows": [
+   "2024-08-21",
+   "2023-01-05",
+   "2025-12-14",
+   "2022-04-02",
+   "2024-10-30",
+   "2025-06-09",
+   "2023-09-17",
+   "2024-05-01"
+  ],
+  "out": [
+   "August 21, 2024",
+   "January 5, 2023",
+   "December 14, 2025",
+   "April 2, 2022",
+   "October 30, 2024",
+   "June 9, 2025",
+   "September 17, 2023",
+   "May 1, 2024"
+  ]
+ },
+ {
+  "name": "mailto link for contact",
+  "category": "names and contacts",
+  "rows": [
+   [
+    "Tara Singh",
+    "tara@lumen.dev"
+   ],
+   [
+    "Ben Ode",
+    "b.ode@lumen.dev"
+   ],
+   [
+    "Carla M. Reyes",
+    "carla.reyes@lumen.dev"
+   ],
+   [
+    "Dmitri Orlov",
+    "dorlov@lumen.dev"
+   ],
+   [
+    "Eve Lin",
+    "eve@lumen.dev"
+   ],
+   [
+    "Frank Moss",
+    "fmoss@lumen.dev"
+   ],
+   [
+    "Gina Park",
+    "gina.park@lumen.dev"
+   ]
+  ],
+  "out": [
+   "Tara Singh <tara@lumen.dev>",
+   "Ben Ode <b.ode@lumen.dev>",
+   "Carla M. Reyes <carla.reyes@lumen.dev>",
+   "Dmitri Orlov <dorlov@lumen.dev>",
+   "Eve Lin <eve@lumen.dev>",
+   "Frank Moss <fmoss@lumen.dev>",
+   "Gina Park <gina.park@lumen.dev>"
+  ]
+ },
+ {
+  "name": "list to sql insert",
+  "category": "URLs, HTML, JSON, SQL or code snippets",
+  "rows": [
+   [
+    "1",
+    "Alice",
+    "admin"
+   ],
+   [
+    "2",
+    "Bob",
+    "editor"
+   ],
+   [
+    "3",
+    "Carmen O'Neil",
+    "viewer"
+   ],
+   [
+    "4",
+    "Dev",
+    "admin"
+   ],
+   [
+    "5",
+    "Ezra D'Souza",
+    "editor"
+   ],
+   [
+    "6",
+    "Farah",
+    "viewer"
+   ],
+   [
+    "7",
+    "Gus",
+    "viewer"
+   ]
+  ],
+  "out": [
+   "INSERT INTO users (id, name, role) VALUES (1, 'Alice', 'admin');",
+   "INSERT INTO users (id, name, role) VALUES (2, 'Bob', 'editor');",
+   "INSERT INTO users (id, name, role) VALUES (3, 'Carmen O''Neil', 'viewer');",
+   "INSERT INTO users (id, name, role) VALUES (4, 'Dev', 'admin');",
+   "INSERT INTO users (id, name, role) VALUES (5, 'Ezra D''Souza', 'editor');",
+   "INSERT INTO users (id, name, role) VALUES (6, 'Farah', 'viewer');",
+   "INSERT INTO users (id, name, role) VALUES (7, 'Gus', 'viewer');"
+  ]
+ },
+ {
+  "name": "percent change",
+  "category": "numbers, money, units, arithmetic",
+  "rows": [
+   [
+    "100",
+    "125"
+   ],
+   [
+    "80",
+    "60"
+   ],
+   [
+    "200",
+    "201"
+   ],
+   [
+    "45",
+    "90"
+   ],
+   [
+    "1500",
+    "1275"
+   ],
+   [
+    "64",
+    "72"
+   ],
+   [
+    "30",
+    "30"
+   ],
+   [
+    "250",
+    "243"
+   ]
+  ],
+  "out": [
+   "+25.0%",
+   "-25.0%",
+   "+0.5%",
+   "+100.0%",
+   "-15.0%",
+   "+12.5%",
+   "+0.0%",
+   "-2.8%"
+  ]
+ },
+ {
+  "name": "log level extraction",
+  "category": "log lines and command output",
+  "rows": [
+   "2024-03-12 10:15:32 INFO  Server started on port 8080",
+   "2024-03-12 10:16:02 ERROR Database connection refused",
+   "2024-03-12 10:16:05 WARN  Retrying in 5s",
+   "2024-03-12 10:16:11 DEBUG pool size=10",
+   "2024-03-12 10:17:00 INFO  User 41 logged in",
+   "2024-03-12 10:18:43 FATAL Out of memory",
+   "2024-03-12 10:19:01 ERROR Timeout calling billing"
+  ],
+  "out": [
+   "INFO",
+   "ERROR",
+   "WARN",
+   "DEBUG",
+   "INFO",
+   "FATAL",
+   "ERROR"
+  ]
+ }
+]

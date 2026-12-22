@@ -1,0 +1,3394 @@
+[
+ {
+  "name": "student surname first",
+  "category": "school administrator",
+  "rows": [
+   "Maria Gonzalez",
+   "James Okafor",
+   "Priya Anne Sharma",
+   "Liam O'Brien",
+   "Chen Wei",
+   "Sofia Maria Rossi",
+   "Noah Kim",
+   "Ava Thompson-Reed"
+  ],
+  "out": [
+   "Gonzalez, Maria",
+   "Okafor, James",
+   "Sharma, Priya Anne",
+   "O'Brien, Liam",
+   "Wei, Chen",
+   "Rossi, Sofia Maria",
+   "Kim, Noah",
+   "Thompson-Reed, Ava"
+  ]
+ },
+ {
+  "name": "student email",
+  "category": "school administrator",
+  "rows": [
+   "Emma Watkins",
+   "Daniel Reyes",
+   "Aisha Noor Bello",
+   "Tom Li",
+   "Grace O'Malley",
+   "Ravi Kumar Iyer",
+   "Hannah Berg",
+   "Lucas Smith-Jones"
+  ],
+  "out": [
+   "ewatkins@school.edu",
+   "dreyes@school.edu",
+   "abello@school.edu",
+   "tli@school.edu",
+   "gomalley@school.edu",
+   "riyer@school.edu",
+   "hberg@school.edu",
+   "lsmithjones@school.edu"
+  ]
+ },
+ {
+  "name": "class code from description",
+  "category": "school administrator",
+  "rows": [
+   "Year 7 Blue",
+   "Year 10 Green",
+   "Year 8 Red",
+   "Year 12 Yellow",
+   "Year 9 Blue",
+   "Year 11 Red",
+   "Year 7 Green",
+   "Year 13 Purple"
+  ],
+  "out": [
+   "7B",
+   "10G",
+   "8R",
+   "12Y",
+   "9B",
+   "11R",
+   "7G",
+   "13P"
+  ]
+ },
+ {
+  "name": "attendance percentage",
+  "category": "school administrator",
+  "rows": [
+   [
+    "Ben Carter",
+    "172",
+    "190"
+   ],
+   [
+    "Mia Lopez",
+    "188",
+    "190"
+   ],
+   [
+    "Omar Haddad",
+    "151",
+    "190"
+   ],
+   [
+    "Zoe Park",
+    "190",
+    "190"
+   ],
+   [
+    "Ethan Ward",
+    "97",
+    "120"
+   ],
+   [
+    "Lily Chen",
+    "63",
+    "95"
+   ],
+   [
+    "Jack Murphy",
+    "140",
+    "185"
+   ],
+   [
+    "Nina Patel",
+    "45",
+    "60"
+   ]
+  ],
+  "out": [
+   "Ben: 91%",
+   "Mia: 99%",
+   "Omar: 79%",
+   "Zoe: 100%",
+   "Ethan: 81%",
+   "Lily: 66%",
+   "Jack: 76%",
+   "Nina: 75%"
+  ]
+ },
+ {
+  "name": "pass or resit letter",
+  "category": "school administrator",
+  "rows": [
+   [
+    "Amy Fox",
+    "72"
+   ],
+   [
+    "Raj Mehta",
+    "38"
+   ],
+   [
+    "Sara Lind",
+    "50"
+   ],
+   [
+    "Kofi Mensah",
+    "49"
+   ],
+   [
+    "Ella Grant",
+    "91"
+   ],
+   [
+    "Max Weber",
+    "12"
+   ],
+   [
+    "Iris Tan",
+    "66"
+   ],
+   [
+    "Leo Duarte",
+    "44"
+   ],
+   [
+    "Ana Silva",
+    "55"
+   ]
+  ],
+  "out": [
+   "Amy Fox - PASS (72)",
+   "Raj Mehta - RESIT, needs 12 more",
+   "Sara Lind - PASS (50)",
+   "Kofi Mensah - RESIT, needs 1 more",
+   "Ella Grant - PASS (91)",
+   "Max Weber - RESIT, needs 38 more",
+   "Iris Tan - PASS (66)",
+   "Leo Duarte - RESIT, needs 6 more",
+   "Ana Silva - PASS (55)"
+  ]
+ },
+ {
+  "name": "timetable slot to 12 hour",
+  "category": "school administrator",
+  "rows": [
+   "Mon 08:45 Maths Rm 12",
+   "Tue 13:10 English Rm 4",
+   "Wed 12:00 Art Studio",
+   "Thu 15:30 Chemistry Lab 2",
+   "Fri 09:05 History Rm 21",
+   "Mon 14:00 PE Gym",
+   "Tue 11:55 Music Rm 3",
+   "Fri 16:15 Drama Hall"
+  ],
+  "out": [
+   "Maths Rm 12 - Monday at 8:45 am",
+   "English Rm 4 - Tuesday at 1:10 pm",
+   "Art Studio - Wednesday at 12:00 pm",
+   "Chemistry Lab 2 - Thursday at 3:30 pm",
+   "History Rm 21 - Friday at 9:05 am",
+   "PE Gym - Monday at 2:00 pm",
+   "Music Rm 3 - Tuesday at 11:55 am",
+   "Drama Hall - Friday at 4:15 pm"
+  ]
+ },
+ {
+  "name": "age on 1 September",
+  "category": "school administrator",
+  "rows": [
+   "14/03/2012",
+   "02/09/2011",
+   "31/08/2013",
+   "01/09/2010",
+   "25/12/2014",
+   "07/07/2012",
+   "19/10/2009",
+   "30/01/2015"
+  ],
+  "out": [
+   "14",
+   "14",
+   "13",
+   "16",
+   "11",
+   "14",
+   "16",
+   "11"
+  ]
+ },
+ {
+  "name": "guardian contact line",
+  "category": "school administrator",
+  "rows": [
+   [
+    "Okafor",
+    "Mrs",
+    "Ngozi",
+    "07700 900123"
+   ],
+   [
+    "Reyes",
+    "Mr",
+    "Carlos",
+    "07700900456"
+   ],
+   [
+    "Berg",
+    "Dr",
+    "Ingrid",
+    "07700-900-789"
+   ],
+   [
+    "Li",
+    "Ms",
+    "Fang",
+    "07700 900 321"
+   ],
+   [
+    "Bello",
+    "Mr",
+    "Ibrahim",
+    "(07700) 900654"
+   ],
+   [
+    "Grant",
+    "Mrs",
+    "Helen",
+    "07700 900987"
+   ],
+   [
+    "Tan",
+    "Dr",
+    "Wei Ling",
+    "07700.900.246"
+   ]
+  ],
+  "out": [
+   "Mrs N. Okafor: 07700 900123",
+   "Mr C. Reyes: 07700 900456",
+   "Dr I. Berg: 07700 900789",
+   "Ms F. Li: 07700 900321",
+   "Mr I. Bello: 07700 900654",
+   "Mrs H. Grant: 07700 900987",
+   "Dr W. Tan: 07700 900246"
+  ]
+ },
+ {
+  "name": "locker label",
+  "category": "school administrator",
+  "rows": [
+   "locker 7 - floor 1 - Adams",
+   "locker 112 - floor 3 - Brown",
+   "Locker 45 - floor 2 - de Souza",
+   "locker 3 - floor 1 - Nguyen",
+   "locker 89 - floor 2 - Ali",
+   "Locker 230 - floor 4 - Kowalski",
+   "locker 16 - floor 1 - Ortiz"
+  ],
+  "out": [
+   "F1-007 ADAMS",
+   "F3-112 BROWN",
+   "F2-045 DE SOUZA",
+   "F1-003 NGUYEN",
+   "F2-089 ALI",
+   "F4-230 KOWALSKI",
+   "F1-016 ORTIZ"
+  ]
+ },
+ {
+  "name": "term report grade",
+  "category": "school administrator",
+  "rows": [
+   [
+    "Alice Moore",
+    "81",
+    "77",
+    "90"
+   ],
+   [
+    "Bilal Khan",
+    "55",
+    "62",
+    "48"
+   ],
+   [
+    "Clara Novak",
+    "70",
+    "70",
+    "69"
+   ],
+   [
+    "Dev Rao",
+    "39",
+    "42",
+    "35"
+   ],
+   [
+    "Eva Stone",
+    "88",
+    "93",
+    "86"
+   ],
+   [
+    "Finn Doyle",
+    "60",
+    "58",
+    "61"
+   ],
+   [
+    "Gita Shah",
+    "45",
+    "52",
+    "44"
+   ],
+   [
+    "Hugo Blanc",
+    "74",
+    "66",
+    "71"
+   ]
+  ],
+  "out": [
+   "A. Moore A",
+   "B. Khan C",
+   "C. Novak B",
+   "D. Rao D",
+   "E. Stone A",
+   "F. Doyle C",
+   "G. Shah D",
+   "H. Blanc B"
+  ]
+ },
+ {
+  "name": "format amounts with commas",
+  "category": "accountant",
+  "rows": [
+   "12500",
+   "980",
+   "1234567.5",
+   "45.1",
+   "100000",
+   "7",
+   "30250.75",
+   "8999.9"
+  ],
+  "out": [
+   "£12,500.00",
+   "£980.00",
+   "£1,234,567.50",
+   "£45.10",
+   "£100,000.00",
+   "£7.00",
+   "£30,250.75",
+   "£8,999.90"
+  ]
+ },
+ {
+  "name": "parentheses negatives",
+  "category": "accountant",
+  "rows": [
+   "(1,250.00)",
+   "3,400.50",
+   "(75.25)",
+   "12.00",
+   "(10,000.00)",
+   "999.99",
+   "(0.50)",
+   "250,000.00"
+  ],
+  "out": [
+   "-1250.00",
+   "3400.50",
+   "-75.25",
+   "12.00",
+   "-10000.00",
+   "999.99",
+   "-0.50",
+   "250000.00"
+  ]
+ },
+ {
+  "name": "invoice reference",
+  "category": "accountant",
+  "rows": [
+   [
+    "Acme Supplies Ltd",
+    "2026-03-14",
+    "87"
+   ],
+   [
+    "Blue River Foods",
+    "2026-11-02",
+    "1203"
+   ],
+   [
+    "Crown Office",
+    "2025-07-30",
+    "9"
+   ],
+   [
+    "Delta Print Works",
+    "2026-01-05",
+    "456"
+   ],
+   [
+    "Evergreen",
+    "2026-09-19",
+    "72"
+   ],
+   [
+    "Falcon Logistics UK",
+    "2025-12-01",
+    "3310"
+   ],
+   [
+    "Harbour & Sons",
+    "2026-04-22",
+    "15"
+   ]
+  ],
+  "out": [
+   "ACM-2603-00087",
+   "BLU-2611-01203",
+   "CRO-2507-00009",
+   "DEL-2601-00456",
+   "EVE-2609-00072",
+   "FAL-2512-03310",
+   "HAR-2604-00015"
+  ]
+ },
+ {
+  "name": "add VAT",
+  "category": "accountant",
+  "rows": [
+   [
+    "Toner",
+    "40.00"
+   ],
+   [
+    "Desk chair",
+    "129.99"
+   ],
+   [
+    "A4 paper box",
+    "18.50"
+   ],
+   [
+    "Monitor",
+    "210"
+   ],
+   [
+    "Stapler",
+    "6.75"
+   ],
+   [
+    "Projector",
+    "499.00"
+   ],
+   [
+    "Courier fee",
+    "12.40"
+   ],
+   [
+    "Whiteboard",
+    "85.25"
+   ]
+  ],
+  "out": [
+   "Toner: 48.00",
+   "Desk chair: 155.99",
+   "A4 paper box: 22.20",
+   "Monitor: 252.00",
+   "Stapler: 8.10",
+   "Projector: 598.80",
+   "Courier fee: 14.88",
+   "Whiteboard: 102.30"
+  ]
+ },
+ {
+  "name": "due date 30 days",
+  "category": "accountant",
+  "rows": [
+   "05/01/2026",
+   "20/02/2026",
+   "31/03/2026",
+   "15/06/2026",
+   "02/12/2026",
+   "29/07/2026",
+   "11/09/2026",
+   "28/11/2026"
+  ],
+  "out": [
+   "4 Feb 2026",
+   "22 Mar 2026",
+   "30 Apr 2026",
+   "15 Jul 2026",
+   "1 Jan 2027",
+   "28 Aug 2026",
+   "11 Oct 2026",
+   "28 Dec 2026"
+  ]
+ },
+ {
+  "name": "fiscal quarter April start",
+  "category": "accountant",
+  "rows": [
+   "2026-05-14",
+   "2026-01-20",
+   "2026-10-03",
+   "2025-07-01",
+   "2026-03-31",
+   "2025-04-01",
+   "2026-12-25",
+   "2025-09-30"
+  ],
+  "out": [
+   "FY27 Q1",
+   "FY26 Q4",
+   "FY27 Q3",
+   "FY26 Q2",
+   "FY26 Q4",
+   "FY26 Q1",
+   "FY27 Q3",
+   "FY26 Q2"
+  ]
+ },
+ {
+  "name": "debit or credit entry",
+  "category": "accountant",
+  "rows": [
+   [
+    "Sales",
+    "-4200.00"
+   ],
+   [
+    "Rent",
+    "1500"
+   ],
+   [
+    "Bank charges",
+    "12.5"
+   ],
+   [
+    "Interest received",
+    "-33.18"
+   ],
+   [
+    "Stationery",
+    "64.2"
+   ],
+   [
+    "Refund from supplier",
+    "-250"
+   ],
+   [
+    "Travel",
+    "389.99"
+   ],
+   [
+    "Loan drawdown",
+    "-10000"
+   ]
+  ],
+  "out": [
+   "CR 4,200.00 SALES",
+   "DR 1,500.00 RENT",
+   "DR 12.50 BANK CHARGES",
+   "CR 33.18 INTEREST RECEIVED",
+   "DR 64.20 STATIONERY",
+   "CR 250.00 REFUND FROM SUPPLIER",
+   "DR 389.99 TRAVEL",
+   "CR 10,000.00 LOAN DRAWDOWN"
+  ]
+ },
+ {
+  "name": "overdue aging bucket",
+  "category": "accountant",
+  "rows": [
+   [
+    "INV-1043",
+    "12"
+   ],
+   [
+    "INV-0998",
+    "45"
+   ],
+   [
+    "INV-1102",
+    "0"
+   ],
+   [
+    "INV-0771",
+    "131"
+   ],
+   [
+    "INV-0880",
+    "90"
+   ],
+   [
+    "INV-1011",
+    "31"
+   ],
+   [
+    "INV-0932",
+    "61"
+   ],
+   [
+    "INV-1120",
+    "30"
+   ],
+   [
+    "INV-0655",
+    "204"
+   ]
+  ],
+  "out": [
+   "1043 current",
+   "998 31-60",
+   "1102 current",
+   "771 90+ CHASE",
+   "880 61-90",
+   "1011 31-60",
+   "932 61-90",
+   "1120 current",
+   "655 90+ CHASE"
+  ]
+ },
+ {
+  "name": "mask account numbers",
+  "category": "accountant",
+  "rows": [
+   "12-34-56 12345678",
+   "20-00-11 87654321",
+   "40-47-58 00129934",
+   "60-83-71 55500012",
+   "09-01-28 33819276",
+   "11-02-33 70045061",
+   "23-05-80 91827364"
+  ],
+  "out": [
+   "**-**-56 ****5678",
+   "**-**-11 ****4321",
+   "**-**-58 ****9934",
+   "**-**-71 ****0012",
+   "**-**-28 ****9276",
+   "**-**-33 ****5061",
+   "**-**-80 ****7364"
+  ]
+ },
+ {
+  "name": "abbreviate large figures",
+  "category": "accountant",
+  "rows": [
+   "1250000",
+   "48300",
+   "3400000",
+   "950",
+   "725500",
+   "12050000",
+   "2000",
+   "640",
+   "99950000"
+  ],
+  "out": [
+   "1.3M",
+   "48.3K",
+   "3.4M",
+   "950",
+   "725.5K",
+   "12.1M",
+   "2.0K",
+   "640",
+   "100.0M"
+  ]
+ },
+ {
+  "name": "snake to camel",
+  "category": "backend developer",
+  "rows": [
+   "user_first_name",
+   "order_id",
+   "created_at",
+   "is_active",
+   "total_price_usd",
+   "last_login_ip_address",
+   "api_key",
+   "max_retry_count"
+  ],
+  "out": [
+   "userFirstName",
+   "orderId",
+   "createdAt",
+   "isActive",
+   "totalPriceUsd",
+   "lastLoginIpAddress",
+   "apiKey",
+   "maxRetryCount"
+  ]
+ },
+ {
+  "name": "class name to table",
+  "category": "backend developer",
+  "rows": [
+   "UserProfile",
+   "Order",
+   "PaymentMethod",
+   "AuditLogEntry",
+   "Invoice",
+   "ShippingAddress",
+   "ApiToken",
+   "Session"
+  ],
+  "out": [
+   "user_profiles",
+   "orders",
+   "payment_methods",
+   "audit_log_entrys",
+   "invoices",
+   "shipping_addresss",
+   "api_tokens",
+   "sessions"
+  ]
+ },
+ {
+  "name": "endpoint from handler",
+  "category": "backend developer",
+  "rows": [
+   "GET getUserById",
+   "POST createOrder",
+   "DELETE deleteSessionById",
+   "PUT updateInvoiceById",
+   "GET getProductById",
+   "PATCH updateProfile",
+   "POST createApiKey",
+   "DELETE removeTeamMemberById"
+  ],
+  "out": [
+   "GET /users/:id",
+   "POST /orders",
+   "DELETE /sessions/:id",
+   "PUT /invoices/:id",
+   "GET /products/:id",
+   "PATCH /profiles",
+   "POST /api-keys",
+   "DELETE /team-members/:id"
+  ]
+ },
+ {
+  "name": "column to SQL definition",
+  "category": "backend developer",
+  "rows": [
+   [
+    "email",
+    "string",
+    "no"
+   ],
+   [
+    "age",
+    "int",
+    "yes"
+   ],
+   [
+    "is_admin",
+    "bool",
+    "no"
+   ],
+   [
+    "bio",
+    "string",
+    "yes"
+   ],
+   [
+    "login_count",
+    "int",
+    "no"
+   ],
+   [
+    "deleted_at",
+    "datetime",
+    "yes"
+   ],
+   [
+    "created_at",
+    "datetime",
+    "no"
+   ],
+   [
+    "verified",
+    "bool",
+    "yes"
+   ]
+  ],
+  "out": [
+   "email VARCHAR(255) NOT NULL,",
+   "age INTEGER,",
+   "is_admin BOOLEAN NOT NULL,",
+   "bio VARCHAR(255),",
+   "login_count INTEGER NOT NULL,",
+   "deleted_at TIMESTAMP,",
+   "created_at TIMESTAMP NOT NULL,",
+   "verified BOOLEAN,"
+  ]
+ },
+ {
+  "name": "env var from config path",
+  "category": "backend developer",
+  "rows": [
+   "database.host",
+   "redis.cache.ttl",
+   "auth.jwtSecret",
+   "server.port",
+   "mail.smtp.userName",
+   "logging.level",
+   "payments.webhookUrl",
+   "search.index.maxSize"
+  ],
+  "out": [
+   "APP_DATABASE_HOST",
+   "APP_REDIS_CACHE_TTL",
+   "APP_AUTH_JWT_SECRET",
+   "APP_SERVER_PORT",
+   "APP_MAIL_SMTP_USER_NAME",
+   "APP_LOGGING_LEVEL",
+   "APP_PAYMENTS_WEBHOOK_URL",
+   "APP_SEARCH_INDEX_MAX_SIZE"
+  ]
+ },
+ {
+  "name": "semver patch bump",
+  "category": "backend developer",
+  "rows": [
+   "auth-service@1.4.2",
+   "billing@0.9.9",
+   "gateway@2.0.0",
+   "search-api@3.12.19",
+   "worker@1.0.99",
+   "mailer@10.2.7",
+   "cdn-proxy@0.1.0"
+  ],
+  "out": [
+   "auth-service v1.4.3",
+   "billing v0.9.10",
+   "gateway v2.0.1",
+   "search-api v3.12.20",
+   "worker v1.0.100",
+   "mailer v10.2.8",
+   "cdn-proxy v0.1.1"
+  ]
+ },
+ {
+  "name": "status code log line",
+  "category": "backend developer",
+  "rows": [
+   [
+    "/api/users",
+    "200"
+   ],
+   [
+    "/api/orders",
+    "404"
+   ],
+   [
+    "/api/login",
+    "401"
+   ],
+   [
+    "/health",
+    "204"
+   ],
+   [
+    "/api/pay",
+    "502"
+   ],
+   [
+    "/old/docs",
+    "301"
+   ],
+   [
+    "/api/search",
+    "500"
+   ],
+   [
+    "/api/items",
+    "201"
+   ],
+   [
+    "/assets/app.js",
+    "304"
+   ]
+  ],
+  "out": [
+   "200 /api/users (2xx)",
+   "404 /api/orders (4xx) !",
+   "401 /api/login (4xx) !",
+   "204 /health (2xx)",
+   "502 /api/pay (5xx) !",
+   "301 /old/docs (3xx)",
+   "500 /api/search (5xx) !",
+   "201 /api/items (2xx)",
+   "304 /assets/app.js (3xx)"
+  ]
+ },
+ {
+  "name": "url to host and params",
+  "category": "backend developer",
+  "rows": [
+   "https://api.example.com/v1/users?page=2&limit=50",
+   "https://shop.test.io/v2/cart?id=991",
+   "http://cdn.acme.net/v1/img?w=300&h=200&fmt=webp",
+   "https://auth.example.org/v3/token",
+   "https://data.corp.dev/v1/export?from=2026-01-01&to=2026-02-01",
+   "http://localhost:8080/v2/ping?verbose=1",
+   "https://pay.example.com/v4/charges?currency=gbp&expand=true"
+  ],
+  "out": [
+   "api.example.com v1 [page,limit]",
+   "shop.test.io v2 [id]",
+   "cdn.acme.net v1 [w,h,fmt]",
+   "auth.example.org v3 []",
+   "data.corp.dev v1 [from,to]",
+   "localhost:8080 v2 [verbose]",
+   "pay.example.com v4 [currency,expand]"
+  ]
+ },
+ {
+  "name": "typescript field",
+  "category": "backend developer",
+  "rows": [
+   [
+    "user id",
+    "number",
+    "required"
+   ],
+   [
+    "display name",
+    "string",
+    "optional"
+   ],
+   [
+    "avatar url",
+    "string",
+    "optional"
+   ],
+   [
+    "is verified",
+    "boolean",
+    "required"
+   ],
+   [
+    "signup date",
+    "Date",
+    "required"
+   ],
+   [
+    "referral code",
+    "string",
+    "optional"
+   ],
+   [
+    "failed attempts",
+    "number",
+    "required"
+   ]
+  ],
+  "out": [
+   "userId: number;",
+   "displayName?: string;",
+   "avatarUrl?: string;",
+   "isVerified: boolean;",
+   "signupDate: Date;",
+   "referralCode?: string;",
+   "failedAttempts: number;"
+  ]
+ },
+ {
+  "name": "milliseconds readable",
+  "category": "backend developer",
+  "rows": [
+   "1532",
+   "85",
+   "62000",
+   "999",
+   "3725000",
+   "45000",
+   "1000",
+   "120500",
+   "7"
+  ],
+  "out": [
+   "1.5s",
+   "85ms",
+   "1m 02s",
+   "999ms",
+   "1h 02m",
+   "45.0s",
+   "1.0s",
+   "2m 00s",
+   "7ms"
+  ]
+ },
+ {
+  "name": "extract IP",
+  "category": "system administrator",
+  "rows": [
+   "Failed password for root from 203.0.113.45 port 52211 ssh2",
+   "Accepted publickey for deploy from 10.0.4.17 port 40022",
+   "Connection closed by 198.51.100.7 port 6000 [preauth]",
+   "Invalid user admin from 192.0.2.200",
+   "Failed password for invalid user test from 172.16.254.3 port 9 ssh2",
+   "Disconnected from 10.12.0.1 port 33190",
+   "error: maximum authentication attempts exceeded for git from 203.0.113.9 port 1022"
+  ],
+  "out": [
+   "203.0.113.45",
+   "10.0.4.17",
+   "198.51.100.7",
+   "192.0.2.200",
+   "172.16.254.3",
+   "10.12.0.1",
+   "203.0.113.9"
+  ]
+ },
+ {
+  "name": "level and message",
+  "category": "system administrator",
+  "rows": [
+   "2026-12-01 10:15:22 ERROR disk full on /var",
+   "2026-12-01 10:16:03 WARN high memory usage",
+   "2026-12-02 00:00:01 INFO backup started",
+   "2026-12-02 03:44:59 ERROR nginx failed to reload",
+   "2026-12-03 12:01:00 DEBUG cache miss for key user:42",
+   "2026-12-03 18:30:12 WARN certificate expires in 7 days",
+   "2026-12-04 07:07:07 INFO service sshd restarted"
+  ],
+  "out": [
+   "[ERROR] disk full on /var",
+   "[WARN] high memory usage",
+   "[INFO] backup started",
+   "[ERROR] nginx failed to reload",
+   "[DEBUG] cache miss for key user:42",
+   "[WARN] certificate expires in 7 days",
+   "[INFO] service sshd restarted"
+  ]
+ },
+ {
+  "name": "disk usage alert",
+  "category": "system administrator",
+  "rows": [
+   [
+    "web01",
+    "/",
+    "45"
+   ],
+   [
+    "web02",
+    "/var",
+    "91"
+   ],
+   [
+    "db01",
+    "/data",
+    "87"
+   ],
+   [
+    "db02",
+    "/",
+    "79"
+   ],
+   [
+    "cache01",
+    "/tmp",
+    "95"
+   ],
+   [
+    "log01",
+    "/var/log",
+    "80"
+   ],
+   [
+    "build01",
+    "/home",
+    "12"
+   ],
+   [
+    "mail01",
+    "/var/spool",
+    "99"
+   ]
+  ],
+  "out": [
+   "web01:/ 45% ok",
+   "web02:/var 91% CRITICAL",
+   "db01:/data 87% WARNING",
+   "db02:/ 79% ok",
+   "cache01:/tmp 95% CRITICAL",
+   "log01:/var/log 80% WARNING",
+   "build01:/home 12% ok",
+   "mail01:/var/spool 99% CRITICAL"
+  ]
+ },
+ {
+  "name": "bytes to human",
+  "category": "system administrator",
+  "rows": [
+   "5242880",
+   "1536",
+   "734003200",
+   "800",
+   "2147483648",
+   "10240",
+   "3221225472",
+   "1048576",
+   "52428"
+  ],
+  "out": [
+   "5.0 MB",
+   "1.5 KB",
+   "700.0 MB",
+   "800 B",
+   "2.0 GB",
+   "10.0 KB",
+   "3.0 GB",
+   "1.0 MB",
+   "51.2 KB"
+  ]
+ },
+ {
+  "name": "syslog process and pid",
+  "category": "system administrator",
+  "rows": [
+   "Dec  3 04:12:09 web01 sshd[2231]: session opened",
+   "Dec  3 04:13:44 web01 cron[882]: (root) CMD run-parts",
+   "Dec 14 11:02:00 db01 postgres[15320]: checkpoint complete",
+   "Dec 14 23:59:59 db01 systemd[1]: Started Daily Cleanup",
+   "Jan  9 08:00:17 mail01 postfix/smtpd[40412]: connect from unknown",
+   "Jan 10 16:45:30 lb02 haproxy[77]: Server api/a1 is DOWN",
+   "Feb 22 05:05:05 cache01 redis-server[903]: Background saving started"
+  ],
+  "out": [
+   "sshd pid=2231 on web01",
+   "cron pid=882 on web01",
+   "postgres pid=15320 on db01",
+   "systemd pid=1 on db01",
+   "postfix/smtpd pid=40412 on mail01",
+   "haproxy pid=77 on lb02",
+   "redis-server pid=903 on cache01"
+  ]
+ },
+ {
+  "name": "uptime seconds",
+  "category": "system administrator",
+  "rows": [
+   "93784",
+   "3600",
+   "172800",
+   "86399",
+   "1209723",
+   "60",
+   "604800",
+   "45296"
+  ],
+  "out": [
+   "1d 02h 03m",
+   "0d 01h 00m",
+   "2d 00h 00m",
+   "0d 23h 59m",
+   "14d 00h 02m",
+   "0d 00h 01m",
+   "7d 00h 00m",
+   "0d 12h 34m"
+  ]
+ },
+ {
+  "name": "archive log filename",
+  "category": "system administrator",
+  "rows": [
+   "/var/log/nginx/access.log 2026-03-04",
+   "/var/log/syslog 2026-11-30",
+   "/opt/app/logs/worker.log 2026-01-15",
+   "/var/log/mysql/error.log 2025-12-31",
+   "/var/log/auth.log 2026-07-09",
+   "/srv/api/logs/debug.log 2026-10-01",
+   "/var/log/kern.log 2026-05-22"
+  ],
+  "out": [
+   "access_20260304.gz",
+   "syslog_20261130.gz",
+   "worker_20260115.gz",
+   "error_20251231.gz",
+   "auth_20260709.gz",
+   "debug_20261001.gz",
+   "kern_20260522.gz"
+  ]
+ },
+ {
+  "name": "cidr hosts",
+  "category": "system administrator",
+  "rows": [
+   "10.0.0.0/24",
+   "192.168.1.0/28",
+   "172.16.0.0/16",
+   "10.20.30.0/30",
+   "192.168.100.0/22",
+   "10.1.0.0/20",
+   "203.0.113.64/26"
+  ],
+  "out": [
+   "10.0.0.0: 254 usable",
+   "192.168.1.0: 14 usable",
+   "172.16.0.0: 65534 usable",
+   "10.20.30.0: 2 usable",
+   "192.168.100.0: 1022 usable",
+   "10.1.0.0: 4094 usable",
+   "203.0.113.64: 62 usable"
+  ]
+ },
+ {
+  "name": "chmod to symbolic",
+  "category": "system administrator",
+  "rows": [
+   [
+    "deploy.sh",
+    "755"
+   ],
+   [
+    "id_rsa",
+    "600"
+   ],
+   [
+    "index.html",
+    "644"
+   ],
+   [
+    "shared",
+    "775"
+   ],
+   [
+    "secrets.env",
+    "400"
+   ],
+   [
+    "backup.tar",
+    "640"
+   ],
+   [
+    "run",
+    "711"
+   ],
+   [
+    "notes.txt",
+    "664"
+   ]
+  ],
+  "out": [
+   "rwxr-xr-x deploy.sh",
+   "rw------- id_rsa",
+   "rw-r--r-- index.html",
+   "rwxrwxr-x shared",
+   "r-------- secrets.env",
+   "rw-r----- backup.tar",
+   "rwx--x--x run",
+   "rw-rw-r-- notes.txt"
+  ]
+ },
+ {
+  "name": "process state summary",
+  "category": "system administrator",
+  "rows": [
+   "nginx.service active running since 2026-12-01",
+   "postgresql.service failed exit-code since 2026-12-18",
+   "cron.service active running since 2026-11-03",
+   "docker.service inactive dead since 2026-12-20",
+   "redis.service active running since 2026-10-10",
+   "smbd.service failed timeout since 2026-12-21",
+   "fail2ban.service active running since 2026-09-27"
+  ],
+  "out": [
+   "nginx: UP since 2026-12-01",
+   "postgresql: DOWN (exit-code) since 2026-12-18",
+   "cron: UP since 2026-11-03",
+   "docker: DOWN (dead) since 2026-12-20",
+   "redis: UP since 2026-10-10",
+   "smbd: DOWN (timeout) since 2026-12-21",
+   "fail2ban: UP since 2026-09-27"
+  ]
+ },
+ {
+  "name": "trim and title case",
+  "category": "data analyst",
+  "rows": [
+   "  new york ",
+   "LOS ANGELES",
+   "san   francisco",
+   "  Chicago",
+   "HOUSTON  ",
+   "phoenix",
+   "san Antonio",
+   "  fort  WORTH "
+  ],
+  "out": [
+   "New York",
+   "Los Angeles",
+   "San Francisco",
+   "Chicago",
+   "Houston",
+   "Phoenix",
+   "San Antonio",
+   "Fort Worth"
+  ]
+ },
+ {
+  "name": "normalise yes no",
+  "category": "data analyst",
+  "rows": [
+   "Yes",
+   "y",
+   "N",
+   "TRUE",
+   "no",
+   "false",
+   "1",
+   "0",
+   "  YES ",
+   "n"
+  ],
+  "out": [
+   "1",
+   "1",
+   "0",
+   "1",
+   "0",
+   "0",
+   "1",
+   "0",
+   "1",
+   "0"
+  ]
+ },
+ {
+  "name": "normalise mixed dates",
+  "category": "data analyst",
+  "rows": [
+   "2026-03-07",
+   "7 Mar 2026",
+   "15 October 2025",
+   "2025-12-01",
+   "1 Jan 2026",
+   "23 February 2026",
+   "2026-08-19",
+   "30 Sep 2025"
+  ],
+  "out": [
+   "2026-03-07",
+   "2026-03-07",
+   "2025-10-15",
+   "2025-12-01",
+   "2026-01-01",
+   "2026-02-23",
+   "2026-08-19",
+   "2025-09-30"
+  ]
+ },
+ {
+  "name": "csv line pick columns",
+  "category": "data analyst",
+  "rows": [
+   "1001,Jane Doe,London,42.50,active",
+   "1002,\"Smith, John\",Leeds,7.00,inactive",
+   "1003,Ali Raza,Bristol,130.25,active",
+   "1004,\"Brown, Sue\",York,0.99,active",
+   "1005,Kim Lee,Bath,58.00,inactive",
+   "1006,\"Diaz, Ana\",Hull,12.10,active",
+   "1007,Pat Roy,Derby,301.75,active"
+  ],
+  "out": [
+   "1001;London;42.50",
+   "1002;Leeds;7.00",
+   "1003;Bristol;130.25",
+   "1004;York;0.99",
+   "1005;Bath;58.00",
+   "1006;Hull;12.10",
+   "1007;Derby;301.75"
+  ]
+ },
+ {
+  "name": "strip currency and units",
+  "category": "data analyst",
+  "rows": [
+   "$1,200",
+   "£450.50",
+   "EUR 3,000",
+   "1,050,000 USD",
+   "¥980",
+   "$ 75.25",
+   "GBP 12",
+   "€8,400.75"
+  ],
+  "out": [
+   "1200",
+   "450.50",
+   "3000",
+   "1050000",
+   "980",
+   "75.25",
+   "12",
+   "8400.75"
+  ]
+ },
+ {
+  "name": "fill category key",
+  "category": "data analyst",
+  "rows": [
+   [
+    "North",
+    "Widgets",
+    "2026-01"
+   ],
+   [
+    "South East",
+    "Gadgets",
+    "2026-02"
+   ],
+   [
+    "West",
+    "Spare Parts",
+    "2025-11"
+   ],
+   [
+    "North West",
+    "Widgets",
+    "2026-03"
+   ],
+   [
+    "East",
+    "Office Supplies",
+    "2026-12"
+   ],
+   [
+    "Central",
+    "Gadgets",
+    "2025-07"
+   ],
+   [
+    "South",
+    "Garden Tools",
+    "2026-10"
+   ]
+  ],
+  "out": [
+   "north|widgets|Jan 2026",
+   "south-east|gadgets|Feb 2026",
+   "west|spare-parts|Nov 2025",
+   "north-west|widgets|Mar 2026",
+   "east|office-supplies|Dec 2026",
+   "central|gadgets|Jul 2025",
+   "south|garden-tools|Oct 2026"
+  ]
+ },
+ {
+  "name": "percent change",
+  "category": "data analyst",
+  "rows": [
+   [
+    "Jan",
+    "200",
+    "250"
+   ],
+   [
+    "Feb",
+    "400",
+    "380"
+   ],
+   [
+    "Mar",
+    "150",
+    "150"
+   ],
+   [
+    "Apr",
+    "80",
+    "100"
+   ],
+   [
+    "May",
+    "1200",
+    "900"
+   ],
+   [
+    "Jun",
+    "64",
+    "96"
+   ],
+   [
+    "Jul",
+    "500",
+    "525"
+   ],
+   [
+    "Aug",
+    "90",
+    "45"
+   ]
+  ],
+  "out": [
+   "Jan +25.0%",
+   "Feb -5.0%",
+   "Mar 0.0%",
+   "Apr +25.0%",
+   "May -25.0%",
+   "Jun +50.0%",
+   "Jul +5.0%",
+   "Aug -50.0%"
+  ]
+ },
+ {
+  "name": "null placeholders",
+  "category": "data analyst",
+  "rows": [
+   "42",
+   "N/A",
+   "17.5",
+   "",
+   "-",
+   "null",
+   "-3",
+   "NULL",
+   "n/a",
+   "0"
+  ],
+  "out": [
+   "42.00",
+   "NaN",
+   "17.50",
+   "NaN",
+   "NaN",
+   "NaN",
+   "-3.00",
+   "NaN",
+   "NaN",
+   "0.00"
+  ]
+ },
+ {
+  "name": "age band",
+  "category": "data analyst",
+  "rows": [
+   [
+    "R001",
+    "23"
+   ],
+   [
+    "R002",
+    "35"
+   ],
+   [
+    "R003",
+    "17"
+   ],
+   [
+    "R004",
+    "64"
+   ],
+   [
+    "R005",
+    "45"
+   ],
+   [
+    "R006",
+    "18"
+   ],
+   [
+    "R007",
+    "71"
+   ],
+   [
+    "R008",
+    "54"
+   ],
+   [
+    "R009",
+    "25"
+   ],
+   [
+    "R010",
+    "65"
+   ]
+  ],
+  "out": [
+   "18-24",
+   "35-44",
+   "under 18",
+   "55-64",
+   "45-54",
+   "18-24",
+   "65+",
+   "45-54",
+   "25-34",
+   "65+"
+  ]
+ },
+ {
+  "name": "filename to metadata",
+  "category": "data analyst",
+  "rows": [
+   "sales_uk_2026-03_v2.csv",
+   "returns_de_2025-11_v10.csv",
+   "inventory_fr_2026-01_v1.csv",
+   "web_traffic_us_2026-06_v3.csv",
+   "sales_es_2025-08_v4.csv",
+   "customer_churn_nl_2026-09_v7.csv",
+   "leads_ie_2026-02_v12.csv"
+  ],
+  "out": [
+   "UK sales (2026-03, rev 2)",
+   "DE returns (2025-11, rev 10)",
+   "FR inventory (2026-01, rev 1)",
+   "US web traffic (2026-06, rev 3)",
+   "ES sales (2025-08, rev 4)",
+   "NL customer churn (2026-09, rev 7)",
+   "IE leads (2026-02, rev 12)"
+  ]
+ },
+ {
+  "name": "uppercase extension to lowercase",
+  "category": "photographer",
+  "rows": [
+   "IMG_0042.JPG",
+   "IMG_0043.CR2",
+   "DSC01987.ARW",
+   "beach sunset.JPEG",
+   "IMG_1200.HEIC",
+   "P1010023.RW2",
+   "wedding-final.TIF"
+  ],
+  "out": [
+   "IMG_0042.jpg",
+   "IMG_0043.cr2",
+   "DSC01987.arw",
+   "beach sunset.jpeg",
+   "IMG_1200.heic",
+   "P1010023.rw2",
+   "wedding-final.tif"
+  ]
+ },
+ {
+  "name": "rename with shoot and counter",
+  "category": "photographer",
+  "rows": [
+   [
+    "Harper wedding",
+    "2026-06-13",
+    "7"
+   ],
+   [
+    "Lopez newborn",
+    "2026-02-02",
+    "112"
+   ],
+   [
+    "City marathon",
+    "2026-04-26",
+    "1045"
+   ],
+   [
+    "Kim graduation",
+    "2025-07-15",
+    "3"
+   ],
+   [
+    "Autumn portraits",
+    "2026-10-18",
+    "58"
+   ],
+   [
+    "Gala dinner",
+    "2026-11-27",
+    "230"
+   ],
+   [
+    "Studio test",
+    "2026-01-09",
+    "19"
+   ]
+  ],
+  "out": [
+   "20260613_harper-wedding_0007.jpg",
+   "20260202_lopez-newborn_0112.jpg",
+   "20260426_city-marathon_1045.jpg",
+   "20250715_kim-graduation_0003.jpg",
+   "20261018_autumn-portraits_0058.jpg",
+   "20261127_gala-dinner_0230.jpg",
+   "20260109_studio-test_0019.jpg"
+  ]
+ },
+ {
+  "name": "orientation from dimensions",
+  "category": "photographer",
+  "rows": [
+   [
+    "IMG_2001",
+    "6000",
+    "4000"
+   ],
+   [
+    "IMG_2002",
+    "4000",
+    "6000"
+   ],
+   [
+    "IMG_2003",
+    "3000",
+    "3000"
+   ],
+   [
+    "IMG_2004",
+    "8256",
+    "5504"
+   ],
+   [
+    "IMG_2005",
+    "2160",
+    "3840"
+   ],
+   [
+    "IMG_2006",
+    "1080",
+    "1080"
+   ],
+   [
+    "IMG_2007",
+    "5472",
+    "3648"
+   ]
+  ],
+  "out": [
+   "IMG_2001_L",
+   "IMG_2002_P",
+   "IMG_2003_SQ",
+   "IMG_2004_L",
+   "IMG_2005_P",
+   "IMG_2006_SQ",
+   "IMG_2007_L"
+  ]
+ },
+ {
+  "name": "megapixels",
+  "category": "photographer",
+  "rows": [
+   "6000x4000",
+   "8256x5504",
+   "4032x3024",
+   "5472x3648",
+   "3840x2160",
+   "9504x6336",
+   "1920x1080"
+  ],
+  "out": [
+   "24.0 MP",
+   "45.4 MP",
+   "12.2 MP",
+   "20.0 MP",
+   "8.3 MP",
+   "60.2 MP",
+   "2.1 MP"
+  ]
+ },
+ {
+  "name": "exposure caption",
+  "category": "photographer",
+  "rows": [
+   [
+    "1/250",
+    "2.8",
+    "100",
+    "85"
+   ],
+   [
+    "1/1000",
+    "4",
+    "400",
+    "200"
+   ],
+   [
+    "1/60",
+    "1.4",
+    "3200",
+    "35"
+   ],
+   [
+    "2",
+    "11",
+    "100",
+    "16"
+   ],
+   [
+    "1/8000",
+    "1.8",
+    "50",
+    "50"
+   ],
+   [
+    "1/125",
+    "5.6",
+    "800",
+    "24"
+   ],
+   [
+    "30",
+    "8",
+    "200",
+    "14"
+   ]
+  ],
+  "out": [
+   "85mm f/2.8 1/250s ISO 100",
+   "200mm f/4 1/1000s ISO 400",
+   "35mm f/1.4 1/60s ISO 3200",
+   "16mm f/11 2s ISO 100",
+   "50mm f/1.8 1/8000s ISO 50",
+   "24mm f/5.6 1/125s ISO 800",
+   "14mm f/8 30s ISO 200"
+  ]
+ },
+ {
+  "name": "folder path by date and rating",
+  "category": "photographer",
+  "rows": [
+   "2026-03-14 IMG_551.CR3 *****",
+   "2026-03-14 IMG_552.CR3 **",
+   "2025-12-31 DSC_010.NEF ****",
+   "2026-07-04 IMG_9.CR3 *",
+   "2026-01-22 DSC_877.NEF ***",
+   "2025-08-09 IMG_1203.CR3 *****",
+   "2026-10-30 DSC_42.NEF ****"
+  ],
+  "out": [
+   "2026/March/selects/IMG_551.CR3",
+   "2026/March/archive/IMG_552.CR3",
+   "2025/December/selects/DSC_010.NEF",
+   "2026/July/archive/IMG_9.CR3",
+   "2026/January/archive/DSC_877.NEF",
+   "2025/August/selects/IMG_1203.CR3",
+   "2026/October/selects/DSC_42.NEF"
+  ]
+ },
+ {
+  "name": "client gallery slug",
+  "category": "photographer",
+  "rows": [
+   "Sarah & Tom's Wedding",
+   "The Nguyen Family Portraits",
+   "Baby Oliver: First Year",
+   "Acme Corp. Headshots 2026",
+   "Maya's 30th Birthday!",
+   "Riverside School Prom",
+   "Dr. Patel & Partners Open Day"
+  ],
+  "out": [
+   "sarah-toms-wedding",
+   "the-nguyen-family-portraits",
+   "baby-oliver-first-year",
+   "acme-corp-headshots-2026",
+   "mayas-30th-birthday",
+   "riverside-school-prom",
+   "dr-patel-partners-open-day"
+  ]
+ },
+ {
+  "name": "raw sidecar name",
+  "category": "photographer",
+  "rows": [
+   "/cards/A/DCIM/100CANON/IMG_0007.CR3",
+   "/cards/A/DCIM/101CANON/IMG_0450.CR3",
+   "/cards/B/DCIM/100MSDCF/DSC00012.ARW",
+   "/cards/B/DCIM/102MSDCF/DSC03321.ARW",
+   "/cards/C/DCIM/100NIKON/DSC_1999.NEF",
+   "/cards/A/DCIM/103CANON/IMG_8812.CR3",
+   "/cards/C/DCIM/101NIKON/DSC_0004.NEF"
+  ],
+  "out": [
+   "A-IMG_0007.xmp",
+   "A-IMG_0450.xmp",
+   "B-DSC00012.xmp",
+   "B-DSC03321.xmp",
+   "C-DSC_1999.xmp",
+   "A-IMG_8812.xmp",
+   "C-DSC_0004.xmp"
+  ]
+ },
+ {
+  "name": "golden hour shift camera clock",
+  "category": "photographer",
+  "rows": [
+   [
+    "IMG_01",
+    "14:05:10"
+   ],
+   [
+    "IMG_02",
+    "23:30:00"
+   ],
+   [
+    "IMG_03",
+    "09:59:59"
+   ],
+   [
+    "IMG_04",
+    "22:00:45"
+   ],
+   [
+    "IMG_05",
+    "00:12:07"
+   ],
+   [
+    "IMG_06",
+    "17:45:30"
+   ],
+   [
+    "IMG_07",
+    "23:00:01"
+   ]
+  ],
+  "out": [
+   "IMG_01 15:05:10",
+   "IMG_02 00:30:00",
+   "IMG_03 10:59:59",
+   "IMG_04 23:00:45",
+   "IMG_05 01:12:07",
+   "IMG_06 18:45:30",
+   "IMG_07 00:00:01"
+  ]
+ },
+ {
+  "name": "print order line",
+  "category": "photographer",
+  "rows": [
+   [
+    "Ortega",
+    "8x10",
+    "3",
+    "4.00"
+   ],
+   [
+    "Walsh",
+    "4x6",
+    "25",
+    "0.50"
+   ],
+   [
+    "Ibrahim",
+    "16x20",
+    "1",
+    "18.00"
+   ],
+   [
+    "Chen",
+    "5x7",
+    "12",
+    "1.50"
+   ],
+   [
+    "Novak",
+    "4x6",
+    "8",
+    "0.45"
+   ],
+   [
+    "Silva",
+    "8x10",
+    "10",
+    "3.75"
+   ],
+   [
+    "Fraser",
+    "16x20",
+    "2",
+    "17.50"
+   ],
+   [
+    "Moss",
+    "5x7",
+    "1",
+    "1.60"
+   ]
+  ],
+  "out": [
+   "Ortega: 3 × 8x10 = $12.00",
+   "Walsh: 25 × 4x6 = $12.50",
+   "Ibrahim: 1 × 16x20 = $18.00",
+   "Chen: 12 × 5x7 = $18.00",
+   "Novak: 8 × 4x6 = $3.60",
+   "Silva: 10 × 8x10 = $37.50",
+   "Fraser: 2 × 16x20 = $35.00",
+   "Moss: 1 × 5x7 = $1.60"
+  ]
+ },
+ {
+  "name": "SKU from product",
+  "category": "online shop owner",
+  "rows": [
+   [
+    "Mug",
+    "Blue",
+    "Large"
+   ],
+   [
+    "T-shirt",
+    "Black",
+    "Small"
+   ],
+   [
+    "Hoodie",
+    "Green",
+    "Medium"
+   ],
+   [
+    "Cap",
+    "Red",
+    "Small"
+   ],
+   [
+    "Poster",
+    "White",
+    "Large"
+   ],
+   [
+    "Tote bag",
+    "Natural",
+    "Medium"
+   ],
+   [
+    "Socks",
+    "Grey",
+    "Large"
+   ]
+  ],
+  "out": [
+   "MUG-BLU-L",
+   "TSH-BLA-S",
+   "HOO-GRE-M",
+   "CAP-RED-S",
+   "POS-WHI-L",
+   "TOT-NAT-M",
+   "SOC-GRE-L"
+  ]
+ },
+ {
+  "name": "product url handle",
+  "category": "online shop owner",
+  "rows": [
+   "Hand-Poured Soy Candle (Lavender)",
+   "Ceramic Plant Pot - 12cm",
+   "Organic Cotton Baby Blanket",
+   "Walnut Chopping Board, Large",
+   "Set of 4 Linen Napkins",
+   "Brass Key Ring (Engraved)",
+   "Wool Scarf - Forest Green"
+  ],
+  "out": [
+   "hand-poured-soy-candle-lavender",
+   "ceramic-plant-pot-12cm",
+   "organic-cotton-baby-blanket",
+   "walnut-chopping-board-large",
+   "set-of-4-linen-napkins",
+   "brass-key-ring-engraved",
+   "wool-scarf-forest-green"
+  ]
+ },
+ {
+  "name": "price ending 99",
+  "category": "online shop owner",
+  "rows": [
+   "12.40",
+   "7.05",
+   "120.00",
+   "33.75",
+   "0.80",
+   "54.01",
+   "18.99",
+   "249.50"
+  ],
+  "out": [
+   "$12.99",
+   "$7.99",
+   "$120.99",
+   "$33.99",
+   "$0.99",
+   "$54.99",
+   "$18.99",
+   "$249.99"
+  ]
+ },
+ {
+  "name": "stock status",
+  "category": "online shop owner",
+  "rows": [
+   [
+    "Lavender candle",
+    "24"
+   ],
+   [
+    "Oak coaster",
+    "0"
+   ],
+   [
+    "Linen apron",
+    "3"
+   ],
+   [
+    "Brass hook",
+    "5"
+   ],
+   [
+    "Clay vase",
+    "1"
+   ],
+   [
+    "Wool throw",
+    "6"
+   ],
+   [
+    "Soap bar",
+    "140"
+   ],
+   [
+    "Gift card box",
+    "0"
+   ]
+  ],
+  "out": [
+   "Lavender candle — In stock",
+   "Oak coaster — Sold out",
+   "Linen apron — Only 3 left!",
+   "Brass hook — Only 5 left!",
+   "Clay vase — Only 1 left!",
+   "Wool throw — In stock",
+   "Soap bar — In stock",
+   "Gift card box — Sold out"
+  ]
+ },
+ {
+  "name": "order summary from notes",
+  "category": "online shop owner",
+  "rows": [
+   "Order #5521: 2 x Candle, ship to Leeds",
+   "order #5522 : 1 x Plant Pot, gift wrap please, ship to Cardiff",
+   "Order #5530: 12 x Napkin Set, ship to Glasgow",
+   "Order #5531: 3 x Scarf, leave with neighbour, ship to Belfast",
+   "order #5544: 1 x Chopping Board, ship to York",
+   "Order #5550 : 6 x Soap, fragile, ship to Oxford",
+   "Order #5561: 2 x Key Ring, ship to Bath"
+  ],
+  "out": [
+   "5521 | Leeds | 2",
+   "5522 | Cardiff | 1",
+   "5530 | Glasgow | 12",
+   "5531 | Belfast | 3",
+   "5544 | York | 1",
+   "5550 | Oxford | 6",
+   "5561 | Bath | 2"
+  ]
+ },
+ {
+  "name": "shipping band",
+  "category": "online shop owner",
+  "rows": [
+   [
+    "A1001",
+    "0.35"
+   ],
+   [
+    "A1002",
+    "1.8"
+   ],
+   [
+    "A1003",
+    "2"
+   ],
+   [
+    "A1004",
+    "5.4"
+   ],
+   [
+    "A1005",
+    "0.5"
+   ],
+   [
+    "A1006",
+    "12.0"
+   ],
+   [
+    "A1007",
+    "10"
+   ],
+   [
+    "A1008",
+    "0.09"
+   ]
+  ],
+  "out": [
+   "A1001: Letter",
+   "A1002: Small parcel",
+   "A1003: Small parcel",
+   "A1004: Medium parcel",
+   "A1005: Letter",
+   "A1006: Courier (12.0 kg)",
+   "A1007: Medium parcel",
+   "A1008: Letter"
+  ]
+ },
+ {
+  "name": "review stars",
+  "category": "online shop owner",
+  "rows": [
+   [
+    "Jenna R.",
+    "5"
+   ],
+   [
+    "Mark T.",
+    "3"
+   ],
+   [
+    "Priya S.",
+    "4"
+   ],
+   [
+    "Luis G.",
+    "1"
+   ],
+   [
+    "Anna K.",
+    "2"
+   ],
+   [
+    "Sam P.",
+    "5"
+   ],
+   [
+    "Olu A.",
+    "4"
+   ]
+  ],
+  "out": [
+   "★★★★★ Jenna",
+   "★★★☆☆ Mark",
+   "★★★★☆ Priya",
+   "★☆☆☆☆ Luis",
+   "★★☆☆☆ Anna",
+   "★★★★★ Sam",
+   "★★★★☆ Olu"
+  ]
+ },
+ {
+  "name": "discounted price tag",
+  "category": "online shop owner",
+  "rows": [
+   [
+    "Candle",
+    "18.00",
+    "25"
+   ],
+   [
+    "Blanket",
+    "45.00",
+    "10"
+   ],
+   [
+    "Scarf",
+    "29.99",
+    "50"
+   ],
+   [
+    "Vase",
+    "60",
+    "15"
+   ],
+   [
+    "Board",
+    "34.50",
+    "20"
+   ],
+   [
+    "Apron",
+    "22.00",
+    "5"
+   ],
+   [
+    "Pot",
+    "14.75",
+    "30"
+   ]
+  ],
+  "out": [
+   "Candle: was $18.00, now $13.50",
+   "Blanket: was $45.00, now $40.50",
+   "Scarf: was $29.99, now $15.00",
+   "Vase: was $60.00, now $51.00",
+   "Board: was $34.50, now $27.60",
+   "Apron: was $22.00, now $20.90",
+   "Pot: was $14.75, now $10.33"
+  ]
+ },
+ {
+  "name": "customer first name greeting",
+  "category": "online shop owner",
+  "rows": [
+   "JENNIFER ADAMS",
+   "mr. david OKORO",
+   "Mrs Fiona Mary Clarke",
+   "dr ahmed saleh",
+   "lucy WONG",
+   "Ms. Rosa Delgado",
+   "Peter van Dijk"
+  ],
+  "out": [
+   "Hi Jennifer,",
+   "Hi David,",
+   "Hi Fiona,",
+   "Hi Ahmed,",
+   "Hi Lucy,",
+   "Hi Rosa,",
+   "Hi Peter,"
+  ]
+ },
+ {
+  "name": "pack quantity unit price",
+  "category": "online shop owner",
+  "rows": [
+   "Tea lights 24 pack - $9.60",
+   "Beeswax wraps 3 pack - $12.00",
+   "Gift tags 50 pack - $7.50",
+   "Dish cloths 5 pack - $11.25",
+   "Wax melts 8 pack - $10.00",
+   "Seed envelopes 100 pack - $14.00",
+   "Clothes pegs 36 pack - $8.28"
+  ],
+  "out": [
+   "Tea lights: $0.40 each",
+   "Beeswax wraps: $4.00 each",
+   "Gift tags: $0.15 each",
+   "Dish cloths: $2.25 each",
+   "Wax melts: $1.25 each",
+   "Seed envelopes: $0.14 each",
+   "Clothes pegs: $0.23 each"
+  ]
+ },
+ {
+  "name": "employee initials",
+  "category": "HR coordinator",
+  "rows": [
+   "John Michael Smith",
+   "Ana Perez",
+   "Kwame Asante",
+   "Mary Jane Watson Parker",
+   "li na",
+   "Robert O'Neill",
+   "Jean-Luc Picard",
+   "Fatima Al Sayed"
+  ],
+  "out": [
+   "JMS",
+   "AP",
+   "KA",
+   "MJWP",
+   "LN",
+   "RO",
+   "JP",
+   "FAS"
+  ]
+ },
+ {
+  "name": "employee ID padding",
+  "category": "HR coordinator",
+  "rows": [
+   [
+    "Sales",
+    "47"
+   ],
+   [
+    "Engineering",
+    "1203"
+   ],
+   [
+    "Finance",
+    "8"
+   ],
+   [
+    "Marketing",
+    "356"
+   ],
+   [
+    "Operations",
+    "91"
+   ],
+   [
+    "Legal",
+    "5"
+   ],
+   [
+    "Support",
+    "2040"
+   ]
+  ],
+  "out": [
+   "SAL-00047",
+   "ENG-01203",
+   "FIN-00008",
+   "MAR-00356",
+   "OPE-00091",
+   "LEG-00005",
+   "SUP-02040"
+  ]
+ },
+ {
+  "name": "probation end six months",
+  "category": "HR coordinator",
+  "rows": [
+   "2026-01-15",
+   "2026-03-01",
+   "2026-08-20",
+   "2026-11-05",
+   "2025-12-10",
+   "2026-06-28",
+   "2026-09-17"
+  ],
+  "out": [
+   "15 July 2026",
+   "1 September 2026",
+   "20 February 2027",
+   "5 May 2027",
+   "10 June 2026",
+   "28 December 2026",
+   "17 March 2027"
+  ]
+ },
+ {
+  "name": "years of service award",
+  "category": "HR coordinator",
+  "rows": [
+   [
+    "D. Hughes",
+    "2016"
+   ],
+   [
+    "M. Ferreira",
+    "2021"
+   ],
+   [
+    "S. Ahmed",
+    "2025"
+   ],
+   [
+    "K. Larsson",
+    "2001"
+   ],
+   [
+    "J. Mbeki",
+    "2011"
+   ],
+   [
+    "P. Costa",
+    "2019"
+   ],
+   [
+    "R. Young",
+    "2006"
+   ],
+   [
+    "T. Sato",
+    "2024"
+   ]
+  ],
+  "out": [
+   "D. Hughes: 10 yrs - SILVER",
+   "M. Ferreira: 5 yrs - BRONZE",
+   "S. Ahmed: 1 yr",
+   "K. Larsson: 25 yrs - GOLD",
+   "J. Mbeki: 15 yrs - SILVER",
+   "P. Costa: 7 yrs - BRONZE",
+   "R. Young: 20 yrs - GOLD",
+   "T. Sato: 2 yrs"
+  ]
+ },
+ {
+  "name": "work email with collision style",
+  "category": "HR coordinator",
+  "rows": [
+   "Katherine Johnson",
+   "Miguel Ángel Torres",
+   "Sean O'Connor",
+   "Emily Van Der Berg",
+   "Raj Patel",
+   "Mei Ling Zhou",
+   "Anne-Marie Dubois"
+  ],
+  "out": [
+   "katherine.johnson@company.com",
+   "miguel.torres@company.com",
+   "sean.oconnor@company.com",
+   "emily.berg@company.com",
+   "raj.patel@company.com",
+   "mei.zhou@company.com",
+   "annemarie.dubois@company.com"
+  ]
+ },
+ {
+  "name": "leave request days",
+  "category": "HR coordinator",
+  "rows": [
+   [
+    "Nora Field",
+    "2026-03-02",
+    "2026-03-06"
+   ],
+   [
+    "Ian Cole",
+    "2026-04-13",
+    "2026-04-13"
+   ],
+   [
+    "Rui Alves",
+    "2026-07-20",
+    "2026-07-31"
+   ],
+   [
+    "Tess Wood",
+    "2026-05-28",
+    "2026-06-02"
+   ],
+   [
+    "Abe Stern",
+    "2026-12-21",
+    "2026-12-23"
+   ],
+   [
+    "Lena Wolf",
+    "2026-09-04",
+    "2026-09-07"
+   ],
+   [
+    "Vik Nair",
+    "2026-10-05",
+    "2026-10-16"
+   ]
+  ],
+  "out": [
+   "Nora Field: 5 working days",
+   "Ian Cole: 1 working day",
+   "Rui Alves: 10 working days",
+   "Tess Wood: 4 working days",
+   "Abe Stern: 3 working days",
+   "Lena Wolf: 2 working days",
+   "Vik Nair: 10 working days"
+  ]
+ },
+ {
+  "name": "salary band",
+  "category": "HR coordinator",
+  "rows": [
+   [
+    "Analyst",
+    "38500"
+   ],
+   [
+    "Manager",
+    "72000"
+   ],
+   [
+    "Intern",
+    "19000"
+   ],
+   [
+    "Director",
+    "125000"
+   ],
+   [
+    "Developer",
+    "55000"
+   ],
+   [
+    "Designer",
+    "49999"
+   ],
+   [
+    "Lead",
+    "90000"
+   ],
+   [
+    "Coordinator",
+    "31250"
+   ]
+  ],
+  "out": [
+   "Analyst (Band B, 38.5k)",
+   "Manager (Band C, 72.0k)",
+   "Intern (Band A, 19.0k)",
+   "Director (Band D, 125.0k)",
+   "Developer (Band C, 55.0k)",
+   "Designer (Band B, 50.0k)",
+   "Lead (Band D, 90.0k)",
+   "Coordinator (Band A, 31.3k)"
+  ]
+ },
+ {
+  "name": "phone to international",
+  "category": "HR coordinator",
+  "rows": [
+   "07911 123456",
+   "07400123987",
+   "0161 496 0321",
+   "020 7946 0958",
+   "(0113) 496-0202",
+   "07700-900555",
+   "0131 496 0042"
+  ],
+  "out": [
+   "+447911123456",
+   "+447400123987",
+   "+441614960321",
+   "+442079460958",
+   "+441134960202",
+   "+447700900555",
+   "+441314960042"
+  ]
+ },
+ {
+  "name": "manager display from org string",
+  "category": "HR coordinator",
+  "rows": [
+   "Engineering / Platform / Dana Kim (manager)",
+   "Sales / EMEA / Omar Farouk (manager)",
+   "HR / Grace Liu (manager)",
+   "Finance / Payroll / UK / Ben Adler (manager)",
+   "Marketing / Brand / Chloe Martin (manager)",
+   "Operations / Sita Rao (manager)",
+   "Engineering / Data / Pavel Ivanov (manager)"
+  ],
+  "out": [
+   "Dana Kim - Platform",
+   "Omar Farouk - EMEA",
+   "Grace Liu - HR",
+   "Ben Adler - UK",
+   "Chloe Martin - Brand",
+   "Sita Rao - Operations",
+   "Pavel Ivanov - Data"
+  ]
+ },
+ {
+  "name": "start date weekday announcement",
+  "category": "HR coordinator",
+  "rows": [
+   [
+    "Jordan Blake",
+    "Designer",
+    "2026-01-05"
+   ],
+   [
+    "Amira Said",
+    "Analyst",
+    "2026-02-17"
+   ],
+   [
+    "Owen Price",
+    "Developer",
+    "2026-04-01"
+   ],
+   [
+    "Hana Mori",
+    "Recruiter",
+    "2026-06-11"
+   ],
+   [
+    "Carl Jensen",
+    "Accountant",
+    "2026-09-21"
+   ],
+   [
+    "Bea Santos",
+    "Writer",
+    "2026-11-13"
+   ],
+   [
+    "Yusuf Demir",
+    "Engineer",
+    "2026-08-30"
+   ]
+  ],
+  "out": [
+   "Welcome Jordan, our new designer, starting Monday 5 January!",
+   "Welcome Amira, our new analyst, starting Tuesday 17 February!",
+   "Welcome Owen, our new developer, starting Wednesday 1 April!",
+   "Welcome Hana, our new recruiter, starting Thursday 11 June!",
+   "Welcome Carl, our new accountant, starting Monday 21 September!",
+   "Welcome Bea, our new writer, starting Friday 13 November!",
+   "Welcome Yusuf, our new engineer, starting Sunday 30 August!"
+  ]
+ },
+ {
+  "name": "author year citation",
+  "category": "researcher",
+  "rows": [
+   [
+    "Smith, John",
+    "2019"
+   ],
+   [
+    "Nakamura, Yuki",
+    "2021"
+   ],
+   [
+    "de la Cruz, Maria",
+    "2008"
+   ],
+   [
+    "O'Neil, Patrick",
+    "2015"
+   ],
+   [
+    "Zhang, Wei",
+    "2023"
+   ],
+   [
+    "Müller, Hans Peter",
+    "1998"
+   ],
+   [
+    "Osei, Kwabena",
+    "2020"
+   ]
+  ],
+  "out": [
+   "(Smith, 2019)",
+   "(Nakamura, 2021)",
+   "(de la Cruz, 2008)",
+   "(O'Neil, 2015)",
+   "(Zhang, 2023)",
+   "(Müller, 1998)",
+   "(Osei, 2020)"
+  ]
+ },
+ {
+  "name": "APA author initials",
+  "category": "researcher",
+  "rows": [
+   "John Ronald Tolkien",
+   "Marie Curie",
+   "Rosalind Elsie Franklin",
+   "Alan Mathison Turing",
+   "Barbara McClintock",
+   "Subrahmanyan Chandrasekhar",
+   "Dorothy Mary Crowfoot Hodgkin"
+  ],
+  "out": [
+   "Tolkien, J. R.",
+   "Curie, M.",
+   "Franklin, R. E.",
+   "Turing, A. M.",
+   "McClintock, B.",
+   "Chandrasekhar, S.",
+   "Hodgkin, D. M. C."
+  ]
+ },
+ {
+  "name": "extract DOI",
+  "category": "researcher",
+  "rows": [
+   "Lee et al. (2020). Soil carbon. doi:10.1038/s41586-020-1234-5",
+   "See https://doi.org/10.1126/science.abc1234 for the dataset",
+   "Brown, T. 2018. Ocean heat. DOI: 10.1002/2018GL077000.",
+   "Preprint available, doi 10.48550/arXiv.2101.00001",
+   "[14] Garcia M. https://doi.org/10.1093/nar/gkz100 (accessed May)",
+   "Kim H (2022) Protein folding, doi:10.7554/eLife.71234.",
+   "Retracted: 10.1016/j.cell.2019.05.001 (old version)"
+  ],
+  "out": [
+   "10.1038/s41586-020-1234-5",
+   "10.1126/science.abc1234",
+   "10.1002/2018GL077000",
+   "10.48550/arXiv.2101.00001",
+   "10.1093/nar/gkz100",
+   "10.7554/eLife.71234",
+   "10.1016/j.cell.2019.05.001"
+  ]
+ },
+ {
+  "name": "cm to m and unit normalise",
+  "category": "researcher",
+  "rows": [
+   "152 cm",
+   "1.8 m",
+   "2050 mm",
+   "98cm",
+   "0.5 m",
+   "1750mm",
+   "7 cm",
+   "12 m"
+  ],
+  "out": [
+   "1.520 m",
+   "1.800 m",
+   "2.050 m",
+   "0.980 m",
+   "0.500 m",
+   "1.750 m",
+   "0.070 m",
+   "12.000 m"
+  ]
+ },
+ {
+  "name": "celsius to kelvin",
+  "category": "researcher",
+  "rows": [
+   [
+    "S-01",
+    "25.0"
+   ],
+   [
+    "S-02",
+    "-40"
+   ],
+   [
+    "S-03",
+    "100"
+   ],
+   [
+    "S-04",
+    "4.5"
+   ],
+   [
+    "S-05",
+    "-196"
+   ],
+   [
+    "S-06",
+    "37.2"
+   ],
+   [
+    "S-07",
+    "0"
+   ]
+  ],
+  "out": [
+   "S-01: 298.15 K",
+   "S-02: 233.15 K",
+   "S-03: 373.15 K",
+   "S-04: 277.65 K",
+   "S-05: 77.15 K",
+   "S-06: 310.35 K",
+   "S-07: 273.15 K"
+  ]
+ },
+ {
+  "name": "sample id parse",
+  "category": "researcher",
+  "rows": [
+   "PLT03-A07-rep1",
+   "PLT12-H11-rep3",
+   "PLT01-C02-rep2",
+   "PLT07-B12-rep1",
+   "PLT10-F05-rep4",
+   "PLT02-D09-rep2",
+   "PLT15-E01-rep1"
+  ],
+  "out": [
+   "plate 3, well A7, replicate 1",
+   "plate 12, well H11, replicate 3",
+   "plate 1, well C2, replicate 2",
+   "plate 7, well B12, replicate 1",
+   "plate 10, well F5, replicate 4",
+   "plate 2, well D9, replicate 2",
+   "plate 15, well E1, replicate 1"
+  ]
+ },
+ {
+  "name": "mean and range of replicates",
+  "category": "researcher",
+  "rows": [
+   [
+    "WT",
+    "4.1",
+    "4.5",
+    "4.3"
+   ],
+   [
+    "KO1",
+    "2.0",
+    "2.2",
+    "2.7"
+   ],
+   [
+    "KO2",
+    "10.4",
+    "9.8",
+    "10.1"
+   ],
+   [
+    "Ctrl",
+    "0.9",
+    "1.1",
+    "1.0"
+   ],
+   [
+    "Drug A",
+    "7.25",
+    "6.75",
+    "7.00"
+   ],
+   [
+    "Drug B",
+    "15",
+    "18",
+    "16"
+   ],
+   [
+    "Mock",
+    "3.3",
+    "3.3",
+    "3.9"
+   ]
+  ],
+  "out": [
+   "WT 4.30 (4.1-4.5)",
+   "KO1 2.30 (2.0-2.7)",
+   "KO2 10.10 (9.8-10.4)",
+   "Ctrl 1.00 (0.9-1.1)",
+   "Drug A 7.00 (6.75-7.25)",
+   "Drug B 16.33 (15-18)",
+   "Mock 3.50 (3.3-3.9)"
+  ]
+ },
+ {
+  "name": "p value significance",
+  "category": "researcher",
+  "rows": [
+   [
+    "height",
+    "0.034"
+   ],
+   [
+    "weight",
+    "0.0004"
+   ],
+   [
+    "age",
+    "0.21"
+   ],
+   [
+    "dose",
+    "0.008"
+   ],
+   [
+    "sex",
+    "0.62"
+   ],
+   [
+    "time",
+    "0.00002"
+   ],
+   [
+    "site",
+    "0.049"
+   ],
+   [
+    "batch",
+    "0.05"
+   ]
+  ],
+  "out": [
+   "height: p=0.034 *",
+   "weight: p<0.001 ***",
+   "age: p=0.210 ns",
+   "dose: p=0.008 **",
+   "sex: p=0.620 ns",
+   "time: p<0.001 ***",
+   "site: p=0.049 *",
+   "batch: p=0.050 ns"
+  ]
+ },
+ {
+  "name": "scientific notation",
+  "category": "researcher",
+  "rows": [
+   "602000",
+   "0.00035",
+   "12500000",
+   "0.0000078",
+   "4800",
+   "299800000",
+   "0.042",
+   "91"
+  ],
+  "out": [
+   "6.02 × 10^5",
+   "3.5 × 10^-4",
+   "1.25 × 10^7",
+   "7.8 × 10^-6",
+   "4.8 × 10^3",
+   "2.998 × 10^8",
+   "4.2 × 10^-2",
+   "9.1 × 10^1"
+  ]
+ },
+ {
+  "name": "reference to short journal line",
+  "category": "researcher",
+  "rows": [
+   "Watson, J.; Crick, F. | Molecular structure of nucleic acids | Nature | 171 | 737-738 | 1953",
+   "Hopfield, J. | Neural networks and physical systems | PNAS | 79 | 2554-2558 | 1982",
+   "Shannon, C. | A mathematical theory of communication | Bell Syst Tech J | 27 | 379-423 | 1948",
+   "Vaswani, A.; Shazeer, N.; Parmar, N. | Attention is all you need | NeurIPS | 30 | 5998-6008 | 2017",
+   "Jinek, M.; Chylinski, K. | A programmable endonuclease | Science | 337 | 816-821 | 2012",
+   "Turing, A. | Computing machinery and intelligence | Mind | 59 | 433-460 | 1950",
+   "Ioannidis, J. | Why most research findings are false | PLoS Med | 2 | 696-701 | 2005"
+  ],
+  "out": [
+   "Watson et al. (1953) Nature 171:737",
+   "Hopfield (1982) PNAS 79:2554",
+   "Shannon (1948) Bell Syst Tech J 27:379",
+   "Vaswani et al. (2017) NeurIPS 30:5998",
+   "Jinek et al. (2012) Science 337:816",
+   "Turing (1950) Mind 59:433",
+   "Ioannidis (2005) PLoS Med 2:696"
+  ]
+ },
+ {
+  "name": "name badge first name",
+  "category": "event volunteer",
+  "rows": [
+   "Sam Okoye",
+   "Priya Desai (vegetarian)",
+   "tom harris",
+   "Ola Nowak +1",
+   "Marcus Lee - first aider",
+   "Jo Bell",
+   "Dimitri Petrov (late)"
+  ],
+  "out": [
+   "SAM",
+   "PRIYA",
+   "TOM",
+   "OLA",
+   "MARCUS",
+   "JO",
+   "DIMITRI"
+  ]
+ },
+ {
+  "name": "remove signup notes",
+  "category": "event volunteer",
+  "rows": [
+   "Helen Ford (bringing cake)",
+   "Raj Singh",
+   "Maria Costa - can do morning only",
+   "Ben Ito (needs parking)",
+   "Lucy Gray",
+   "Ahmed Noor - will be late",
+   "Carol Day (x2 chairs)"
+  ],
+  "out": [
+   "Helen Ford",
+   "Raj Singh",
+   "Maria Costa",
+   "Ben Ito",
+   "Lucy Gray",
+   "Ahmed Noor",
+   "Carol Day"
+  ]
+ },
+ {
+  "name": "headcount from signup",
+  "category": "event volunteer",
+  "rows": [
+   "Patel family - 4 adults, 2 kids",
+   "Johnson - 2 adults, 0 kids",
+   "The Reids - 1 adult, 3 kids",
+   "Nguyen - 2 adults, 1 kid",
+   "Okafor household - 5 adults, 4 kids",
+   "Silva - 1 adult, 0 kids",
+   "Meyer - 2 adults, 6 kids"
+  ],
+  "out": [
+   "Patel family: 6",
+   "Johnson: 2",
+   "The Reids: 4",
+   "Nguyen: 3",
+   "Okafor household: 9",
+   "Silva: 1",
+   "Meyer: 8"
+  ]
+ },
+ {
+  "name": "shift slot label",
+  "category": "event volunteer",
+  "rows": [
+   [
+    "Gate",
+    "9",
+    "11"
+   ],
+   [
+    "Cake stall",
+    "11",
+    "13"
+   ],
+   [
+    "Raffle",
+    "13",
+    "15"
+   ],
+   [
+    "Car park",
+    "8",
+    "10"
+   ],
+   [
+    "Bouncy castle",
+    "12",
+    "14"
+   ],
+   [
+    "BBQ",
+    "15",
+    "18"
+   ],
+   [
+    "Clean up",
+    "17",
+    "19"
+   ]
+  ],
+  "out": [
+   "9am-11am Gate",
+   "11am-1pm Cake stall",
+   "1pm-3pm Raffle",
+   "8am-10am Car park",
+   "12pm-2pm Bouncy castle",
+   "3pm-6pm BBQ",
+   "5pm-7pm Clean up"
+  ]
+ },
+ {
+  "name": "RSVP status",
+  "category": "event volunteer",
+  "rows": [
+   "Alice - yes",
+   "Bob - no",
+   "Cara - yes +2",
+   "Dan - maybe",
+   "Ede - yes +1",
+   "Fay - no",
+   "Gus - maybe",
+   "Hal - yes"
+  ],
+  "out": [
+   "Alice: coming (1)",
+   "Bob: declined",
+   "Cara: coming (3)",
+   "Dan: unconfirmed",
+   "Ede: coming (2)",
+   "Fay: declined",
+   "Gus: unconfirmed",
+   "Hal: coming (1)"
+  ]
+ },
+ {
+  "name": "raffle ticket range",
+  "category": "event volunteer",
+  "rows": [
+   [
+    "K. Moss",
+    "101",
+    "5"
+   ],
+   [
+    "T. Ray",
+    "106",
+    "1"
+   ],
+   [
+    "P. Shah",
+    "107",
+    "10"
+   ],
+   [
+    "L. Fox",
+    "117",
+    "3"
+   ],
+   [
+    "M. Diaz",
+    "120",
+    "20"
+   ],
+   [
+    "J. Cho",
+    "140",
+    "1"
+   ],
+   [
+    "R. Ames",
+    "141",
+    "2"
+   ]
+  ],
+  "out": [
+   "K. Moss: #101-105",
+   "T. Ray: #106",
+   "P. Shah: #107-116",
+   "L. Fox: #117-119",
+   "M. Diaz: #120-139",
+   "J. Cho: #140",
+   "R. Ames: #141-142"
+  ]
+ },
+ {
+  "name": "mask phone for public list",
+  "category": "event volunteer",
+  "rows": [
+   [
+    "Grace Hall",
+    "07700 900111"
+   ],
+   [
+    "Ian Poole",
+    "07700 900922"
+   ],
+   [
+    "Mo Karim",
+    "07811123456"
+   ],
+   [
+    "Vera Lund",
+    "07922-654-321"
+   ],
+   [
+    "Nick Sosa",
+    "07555 010203"
+   ],
+   [
+    "Ruth Kaye",
+    "07400 000987"
+   ],
+   [
+    "Eli Brand",
+    "07123456780"
+   ]
+  ],
+  "out": [
+   "Grace H. (ends 111)",
+   "Ian P. (ends 922)",
+   "Mo K. (ends 456)",
+   "Vera L. (ends 321)",
+   "Nick S. (ends 203)",
+   "Ruth K. (ends 987)",
+   "Eli B. (ends 780)"
+  ]
+ },
+ {
+  "name": "donation thank-you",
+  "category": "event volunteer",
+  "rows": [
+   [
+    "Mrs Allen",
+    "25"
+   ],
+   [
+    "Mr Baptiste",
+    "5.50"
+   ],
+   [
+    "The Corner Cafe",
+    "150"
+   ],
+   [
+    "Ms Dunn",
+    "10"
+   ],
+   [
+    "Dr Evans",
+    "100"
+   ],
+   [
+    "Anonymous",
+    "2"
+   ],
+   [
+    "Hill Garage",
+    "500"
+   ],
+   [
+    "Mr Imani",
+    "99.99"
+   ]
+  ],
+  "out": [
+   "Mrs Allen - £25.00",
+   "Mr Baptiste - £5.50",
+   "The Corner Cafe - £150.00 (sponsor board)",
+   "Ms Dunn - £10.00",
+   "Dr Evans - £100.00 (sponsor board)",
+   "Anonymous - £2.00",
+   "Hill Garage - £500.00 (sponsor board)",
+   "Mr Imani - £99.99"
+  ]
+ },
+ {
+  "name": "table allocation",
+  "category": "event volunteer",
+  "rows": [
+   "Guest 1: Amara",
+   "Guest 8: Boris",
+   "Guest 9: Celine",
+   "Guest 16: Dov",
+   "Guest 17: Esme",
+   "Guest 30: Farid",
+   "Guest 41: Gwen",
+   "Guest 64: Hiro"
+  ],
+  "out": [
+   "Amara - Table 1 Seat 1",
+   "Boris - Table 1 Seat 8",
+   "Celine - Table 2 Seat 1",
+   "Dov - Table 2 Seat 8",
+   "Esme - Table 3 Seat 1",
+   "Farid - Table 4 Seat 6",
+   "Gwen - Table 6 Seat 1",
+   "Hiro - Table 8 Seat 8"
+  ]
+ },
+ {
+  "name": "kit list sentence",
+  "category": "event volunteer",
+  "rows": [
+   "tables:4, chairs:20, gazebo:1",
+   "chairs:2, urn:1",
+   "gazebo:2, tables:1, bins:6",
+   "cups:100, urn:2, tables:3",
+   "bunting:5",
+   "chairs:30, tables:6, extension leads:2, bins:4",
+   "signs:8, cones:12"
+  ],
+  "out": [
+   "4 x tables, 20 x chairs and 1 x gazebo",
+   "2 x chairs and 1 x urn",
+   "2 x gazebo, 1 x tables and 6 x bins",
+   "100 x cups, 2 x urn and 3 x tables",
+   "5 x bunting",
+   "30 x chairs, 6 x tables, 2 x extension leads and 4 x bins",
+   "8 x signs and 12 x cones"
+  ]
+ }
+]

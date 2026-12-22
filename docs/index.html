@@ -1,0 +1,2078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Type what one row should become and followsuit works out the rule, does the rest, and asks about the rows it is unsure of. Runs entirely in your browser.">
+<title>followsuit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a6847'/><path d='M16 5c4 5 9 8 9 13a4.600 4.600 0 0 1-7.600 3.500L19 27h-6l1.600-5.500A4.600 4.600 0 0 1 7 18c0-5 5-8 9-13z' fill='white'/></svg>">
+<style>
+:root { color-scheme: light dark; --bg: #edf2ee; --card: #fff; --ink: #15231c; --muted: #56675d; --line: #d0dbd4; --edge: #788a80; --felt: #0a6847; --on-felt: #fff; --tint: #e3f0e8; --red: #b3261e; --red-tint: #fcebe8; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1511; --card: #142019; --ink: #e4eee8; --muted: #9bafa4; --line: #2b3b33; --edge: #6d8478; --felt: #52c790; --on-felt: #06140d; --tint: #1a3327; --red: #ff9486; --red-tint: #3a1d1a; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+button, input, textarea, select { font: inherit; color: inherit; }
+::placeholder { color: var(--muted); opacity: 1; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 13px; min-height: 38px; }
+button:hover { border-color: var(--felt); }
+button.main { background: var(--felt); color: var(--on-felt); border-color: var(--felt); font-weight: 600; }
+button.link { border: 0; background: none; color: var(--felt); padding: 4px 0; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--felt); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; padding: 16px clamp(16px, 4vw, 40px); }
+header h1 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; }
+header h1 span { color: var(--felt); }
+header p { margin: 0; color: var(--muted); font-size: .9rem; }
+header p:last-child { margin-left: auto; }
+main { padding: 0 clamp(16px, 4vw, 40px) 40px; }
+
+#start { max-width: 1080px; margin: clamp(8px, 5vh, 56px) auto 0; display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px clamp(28px, 5vw, 64px); align-items: center; }
+#start h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 16px; text-wrap: balance; }
+#start > div > p { margin: 0 0 22px; color: var(--muted); max-width: 44ch; }
+.demo { list-style: none; margin: 0; padding: 0; font: .9rem/1.4 var(--mono); }
+.demo li { display: grid; grid-template-columns: 1.4em 1fr 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.demo b { font-weight: 600; }
+.demo i { font-style: normal; color: var(--muted); }
+#paste { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+#paste label { font-weight: 600; }
+textarea { width: 100%; min-height: 210px; resize: vertical; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); padding: 12px; font: .9rem/1.6 var(--mono); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#samples { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; }
+#start #samples p { margin: 0 6px 0 0; color: var(--muted); }
+body.drop #paste, body.drop #sheet { outline: 3px dashed var(--felt); outline-offset: 4px; }
+
+#work { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 20px; align-items: start; }
+#bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+#bar .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+#bar label { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; min-height: 30px; }
+#sheet { overflow: auto; max-height: calc(100vh - 150px); background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font: .88rem/1.45 var(--mono); }
+th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { position: sticky; top: 0; z-index: 2; background: var(--card); font: 600 .82rem/1.4 system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+td.n { color: var(--muted); font-size: .78rem; text-align: right; width: 1%; }
+td.src { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 9ch; }
+td.out, th.out { position: sticky; right: 0; background: var(--card); width: 46%; min-width: 190px; padding: 3px 8px 3px 0; border-left: 1px solid var(--line); }
+th.out { z-index: 3; padding-left: 38px; color: var(--ink); }
+.cell { display: flex; align-items: center; gap: 2px; }
+.mark { flex: 0 0 30px; text-align: center; font: 1rem/1 system-ui, sans-serif; color: transparent; }
+.cell input { flex: 1; width: 100%; min-width: 0; border: 1px solid transparent; border-bottom-color: var(--edge); border-radius: 5px 5px 0 0; background: none; padding: 5px 8px; font: inherit; color: inherit; }
+.cell input:hover { border-color: var(--edge); }
+.cell input:focus { background: var(--bg); border-color: var(--felt); outline: none; box-shadow: 0 0 0 2px var(--felt); }
+.cell button { visibility: hidden; border: 0; background: none; min-height: 30px; padding: 0 8px; color: var(--muted); }
+tr.given td.out { background: var(--tint); }
+tr.given .mark { color: var(--felt); }
+tr.given .cell input { font-weight: 600; }
+tr.given .cell button { visibility: visible; }
+tr.check td.out { background: var(--red-tint); }
+tr.check .mark { color: var(--red); }
+tr.check .cell input::placeholder { color: var(--red); opacity: 1; }
+#more { padding: 12px; text-align: center; }
+
+aside { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; padding: 2px; }
+aside section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; }
+aside h2 { font-size: .98rem; margin: 0 0 8px; }
+aside p { margin: 0 0 8px; }
+#ask { border: 2px solid var(--red); }
+#ask .what { font: .88rem/1.5 var(--mono); background: var(--bg); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9em; overflow: auto; }
+#choices { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+#choices button { text-align: left; font: .88rem/1.4 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+#other { display: flex; gap: 8px; }
+#other input { flex: 1; min-width: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); padding: 6px 10px; font: .88rem/1.4 var(--mono); }
+.quiet { color: var(--muted); font-size: .9rem; }
+#rule ol { margin: 0 0 6px; padding-left: 1.4em; overflow-wrap: anywhere; }
+#rule li { padding: 2px 0; white-space: pre-wrap; }
+#rule h3 { font-size: .9rem; margin: 10px 0 3px; overflow-wrap: anywhere; }
+#rule ul { list-style: none; margin: 0; padding: 0; }
+pre { margin: 10px 0; max-height: 240px; overflow: auto; background: var(--bg); border-radius: 8px; padding: 10px; font: .76rem/1.5 var(--mono); }
+#status { min-height: 1.5em; font-size: .92rem; color: var(--muted); }
+#status.bad { color: var(--red); }
+@media (max-width: 900px) {
+  #start, #work { grid-template-columns: minmax(0, 1fr); }
+  aside { display: contents; }
+  #sheet { max-height: 55vh; }
+  #bar .end { margin-left: 0; }
+  header p:last-child { margin-left: 0; }
+}
+@media (max-width: 560px) { td.n, th.n { display: none; } td.out, th.out { min-width: 48vw; } td.src { min-width: 16ch; } .cell input { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span aria-hidden="true">♠&#xFE0E;</span> followsuit</h1>
+  <p id="tag" hidden>Show it one. It does the rest.</p>
+  <p>Your data stays on this page. Nothing is uploaded.</p>
+</header>
+<main>
+  <div id="start">
+    <div>
+      <h2>Show it one.<br>It does the rest.</h2>
+      <p>Paste a messy list and type what one row should become. It works out the rule, fills in the others, and asks when a row could go two ways.</p>
+      <ul class="demo" aria-label="Example">
+        <li><span style="color:var(--felt)" title="You type this one">♠&#xFE0E;</span><span>Ann Smith</span><b>Smith, A.</b></li>
+        <li><span></span><span>Bob Jones</span><i>Jones, B.</i></li>
+        <li><span style="color:var(--red)" title="It asks about this one">♦&#xFE0E;</span><span>Cy B. Lee</span><i>Lee, C. or B, C.?</i></li>
+      </ul>
+    </div>
+    <form id="paste">
+      <label for="text">Your list, one item per line</label>
+      <textarea id="text" spellcheck="false" autocomplete="off" placeholder="Names, dates, prices, log lines, file names, or cells copied from a spreadsheet"></textarea>
+      <div class="row"><button class="main">Use this list</button><button type="button" id="open">Open a file</button><input type="file" id="file" hidden accept=".txt,.csv,.tsv,.log,.md,.json,text/*"><span class="quiet">or drop one here</span></div>
+      <div id="problem" role="alert" style="color:var(--red)"></div>
+    </form>
+    <div id="samples" class="row"><p>Try one:</p></div>
+  </div>
+
+  <div id="work" hidden>
+    <div id="bar">
+      <button id="back">New list</button>
+      <label id="splitBox"><input type="checkbox" id="split"> Split into columns</label>
+      <label id="headBox"><input type="checkbox" id="heads"> First row is headings</label>
+      <label id="onlyBox"><input type="checkbox" id="only"> Only rows to check</label>
+      <span id="status" role="status"></span>
+      <span class="end"><button id="copy">Copy results</button><button class="main" id="save">Download</button></span>
+    </div>
+    <div id="sheet"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="more"><button id="moreBtn">Show more rows</button></div></div>
+    <aside>
+      <section id="ask" hidden aria-labelledby="askTitle">
+        <h2 id="askTitle">Which is right?</h2>
+        <div class="what" id="what"></div>
+        <div id="choices"></div>
+        <form id="other"><input id="answer" aria-label="Type a different answer" placeholder="Something else" autocomplete="off" spellcheck="false"><button>Use</button></form>
+      </section>
+      <section id="rule"><h2>The rule</h2><div id="steps"></div></section>
+      <section id="take" hidden>
+        <h2>Use the rule elsewhere</h2>
+        <div class="row"><select id="lang" aria-label="Format"><option value="py">Python</option><option value="js">JavaScript</option><option value="rule">Saved rule, for use in a terminal</option></select><button id="copyCode">Copy</button><button id="saveCode">Download</button></div>
+        <pre id="code" tabindex="0"></pre>
+        <button class="link" id="again">Keep these results and add another column</button>
+      </section>
+    </aside>
+  </div>
+</main>
+<script type="text/plain" id="engine">const m2 = (() => {
+// The operations a learned program is made of. Exported JavaScript copies these functions verbatim,
+// and py.js holds the Python twin of each, so keep every function self-contained.
+
+const WS = ' \\t\\r\\n\\f\\v\\u0085\\u00a0\\u1680\\u2000-\\u200b\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff';
+// Everything that is not a letter or digit. Spelled out because Python's re has no \p{L}.
+const SEP = WS + '!-/:-@\\[-`{-~\\u00a1-\\u00a9\\u00ab-\\u00b1\\u00b4\\u00b6-\\u00b8\\u00bb\\u00bf\\u00d7\\u00f7' +
+  '\\u2010-\\u2027\\u2030-\\u205e\\u2060-\\u2bff\\u3001-\\u303f\\ufe30-\\ufe4f\\uff01-\\uff0f\\u{1f000}-\\u{1faff}';
+// shortcut: upper/lower ranges cover English, Western European, Greek and Cyrillic; add Latin Extended-A if Polish or Czech camelCase matters.
+const UP = 'A-Z\\u00c0-\\u00d6\\u00d8-\\u00de\\u0391-\\u03a9\\u0400-\\u042f';
+const LO = 'a-z\\u00df-\\u00f6\\u00f8-\\u00ff\\u03ac-\\u03ce\\u0430-\\u045f';
+
+// Kinds of thing that can be picked out of text: [pattern, singular, plural, search cost].
+// Repeats that could start anywhere have an upper limit, so a very long line cannot make matching crawl.
+const KINDS = {
+  word: [`[^${SEP}]+`, 'word', 'words', 0],
+  digits: ['[0-9]+', 'run of digits', 'runs of digits', 0.1],
+  letters: [`[^${SEP}0-9]+`, 'run of letters', 'runs of letters', 0.2],
+  chunk: [`[^${WS}]+`, 'chunk between spaces', 'chunks between spaces', 0.25],
+  dotted: [`[^${SEP}]+(?:[-'._\\u2019][^${SEP}]+)*`, 'word (keeping inner - . _ \')', 'words (keeping inner - . _ \')', 0.25],
+  number: ["(?:(?<![0-9A-Za-z)])-)?[0-9]+(?:,[0-9]{3})*(?:\\.[0-9]+)?", 'number', 'numbers', 0.3],
+  capital: [`[${UP}][${LO}]+`, 'capitalised word', 'capitalised words', 0.6],
+  caps: [`[${UP}]+(?![${LO}])`, 'run of capitals', 'runs of capitals', 0.6],
+  part: [`[${UP}]+(?![${LO}])|[${UP}]?[${LO}]+|[0-9]+|[^${SEP}0-9${UP}${LO}]+`, 'inner word', 'inner words', 0.5],
+  code: ['[A-Z]{1,20}[-_]?[0-9]+', 'code like AB-123', 'codes like AB-123', 0.3],
+  money: [`[$\\u20ac\\u00a3\\u20b9\\u00a5] ?[0-9]+(?:,[0-9]{2,3})*(?:\\.[0-9]+)?`, 'amount of money', 'amounts of money', 0],
+  email: [`[^${WS}<>(),;:"'@]{1,64}@[^${WS}<>(),;:"'@]{1,250}[^${SEP}]`, 'email address', 'email addresses', -0.3],
+  url: [`https?://[^${WS}"<>)]+`, 'web address', 'web addresses', -0.3],
+  ip: ['[0-9]{1,3}(?:\\.[0-9]{1,3}){3}', 'IP address', 'IP addresses', -0.2],
+  mixed: [`(?<![^${SEP}])(?=[^${SEP}]*[0-9])(?=[^${SEP}]*[A-Za-z])[^${SEP}]{2,}`, 'word mixing letters and digits', 'words mixing letters and digits', 0.3],
+  sentence: [`[^${WS}][^\\n]{0,500}?(?<![.!?])[.!?]+(?=[${WS}]|$)`, 'sentence', 'sentences', 0.2],
+  inside: ['(?<=\\()[^()]*(?=\\))', 'text inside brackets', 'texts inside brackets', 0],
+  boxed: ['(?<=\\[)[^\\[\\]]*(?=\\])', 'text inside square brackets', 'texts inside square brackets', 0],
+  untagged: ['(?<=>)[^<>]+(?=<)', 'text between tags', 'texts between tags', 0.1],
+  // The last three are only ever removed, never picked out, so they have no search cost.
+  tag: ['<[^<>]*>', 'tag', 'tags'],
+  aside: ['\\([^()]*\\)', 'part in brackets', 'parts in brackets'],
+  mark: [`(?![${WS}])[${SEP}]`, 'punctuation mark', 'punctuation marks'],
+  day: ['[0-9]{4}-[0-9]{2}-[0-9]{2}', 'date like 2024-01-31', 'dates like 2024-01-31', -0.1],
+  time: ['[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?', 'time', 'times', 0],
+};
+const RE = Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, new RegExp(v[0], 'gu')]));
+
+const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+const NTH = '(?:st|nd|rd|th)?';
+// How a date is written: [pattern, which group is year, month, day, description].
+const DATES = {
+  ymd: ['(?<![0-9])([0-9]{4})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})(?![0-9])', 1, 2, 3, 'year-month-day'],
+  mdy: ['(?<![0-9])([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4}|[0-9]{2})(?![0-9])', 3, 1, 2, 'month/day/year'],
+  dmy: ['(?<![0-9])([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4}|[0-9]{2})(?![0-9])', 3, 2, 1, 'day/month/year'],
+  ym: ['(?<![-/0-9])([0-9]{4})[-/]([0-9]{2})(?![-/0-9])', 1, 2, 0, 'year-month'],
+  compact: ['(?<![0-9])([0-9]{4})([0-9]{2})([0-9]{2})(?![0-9])', 1, 2, 3, 'yyyymmdd'],
+  dMy: [`(?<![0-9])([0-9]{1,2})${NTH}[-/ ,.]*${MON}[-/ ,.]*([0-9]{4}|[0-9]{2})(?![0-9])`, 3, 2, 1, 'day month-name year'],
+  Mdy: [`(?<![a-z])${MON}[-/ ,.]*([0-9]{1,2})${NTH}[-/ ,.]+([0-9]{4})(?![0-9])`, 3, 1, 2, 'month-name day year'],
+  unix: ['(?<![0-9])([0-9]{10}|[0-9]{13})(?![0-9])', 0, 0, 0, 'Unix time, in UTC'],
+  time: ['(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2}))?(?![0-9:])(?:[.][0-9]+)? ?([ap]\\.?m\\b)?', 0, 0, 0, 'time of day'],
+};
+const DATE_RE = Object.fromEntries(Object.entries(DATES).map(([k, v]) => [k, new RegExp(v[0], 'gi')]));
+const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+
+/** Item k of a list; negative k counts from the end. */
+function at(list, k) {
+  return list[k < 0 ? list.length + k : k] ?? null;
+}
+function trim(s) {
+  return s.replace(/^[\s\u0085\u200b]+|(?<![\s\u0085\u200b])[\s\u0085\u200b]+$/g, '');
+}
+/** The k-th thing of a kind. */
+function nth(kind, k, s) {
+  if (s === null) return null;
+  return at(s.match(RE[kind]) || [], k);
+}
+/** Pieces i to j after splitting on a separator, or null if the separator is missing. */
+function pieces(sep, i, j, s) {
+  if (s === null) return null;
+  const p = s.split(sep), n = p.length;
+  if (i < 0) i += n;
+  if (j < 0) j += n;
+  if (n < 2 || i < 0 || j >= n || i > j) return null;
+  return trim(p.slice(i, j + 1).join(sep)) || null;
+}
+/** Characters i up to j; null j means to the end. */
+function chars(i, j, s) {
+  if (s === null) return null;
+  return Array.from(s).slice(i, j ?? undefined).join('') || null;
+}
+function recase(mode, s) {
+  if (s === null) return null;
+  const cap = (w) => { const [a = '', ...b] = w; return a.toUpperCase() + b.join(''); };
+  if (mode === 'lower') return s.toLowerCase();
+  if (mode === 'upper') return s.toUpperCase();
+  if (mode === 'first') return cap(s);
+  if (mode === 'sentence') return cap(s.toLowerCase());
+  // Three letters after an apostrophe tells O'Brien from don't and we're.
+  return s.toLowerCase().replace(RE.letters, (w, at, all) =>
+    /['\u2019]$/.test(all.slice(0, at)) && at > 1 && Array.from(w).length < 3 ? w : cap(w));
+}
+/** Take every thing of a kind, change each one, and join them. */
+function each(kind, take, mode, order, glue, s) {
+  if (s === null) return null;
+  let list = s.match(RE[kind]);
+  if (!list) return null;
+  if (take) list = list.map((w) => chars(0, take, w));
+  if (mode) list = list.map((w) => recase(mode, w));
+  if (mode === 'lower' && order === 'camel') list = list.map((w, i) => (i ? recase('sentence', w) : w));
+  if (order === 'reversed') list.reverse();
+  if (order === 'sorted') list.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  if (order === 'unique') list = [...new Set(list)];
+  return list.join(glue);
+}
+function swap(from, to, s) {
+  if (s === null) return null;
+  return s.split(from).join(to) || null;
+}
+/** Change one whole word wherever it appears. */
+function reword(from, to, s) {
+  if (s === null) return null;
+  return trim(s.replace(RE.word, (w) => (w === from ? to : w))) || null;
+}
+/** Remove every thing of a kind and close the gaps. */
+function strip(kind, s) {
+  if (s === null) return null;
+  return trim(s.replace(RE[kind], '').replace(/ {2,}/g, ' ')) || null;
+}
+/** Whole number with leading zeros removed, then added back up to a width. */
+function pad(width, s) {
+  if (s === null) return null;
+  return /^[0-9]+$/.test(s) ? s.replace(/^0+(?=[0-9])/, '').padStart(width, '0') : null;
+}
+/** Read text as a number: handles 1,234.50, $12, 45% and (12) for negatives. */
+function num(s) {
+  if (s === null) return null;
+  const m = /^(\()?([-+])?[$\u20ac\u00a3\u20b9\u00a5]? ?([-+])?([0-9]+(?:,[0-9]{2,3})*(?:\.[0-9]+)?|\.[0-9]+)%?(\))?$/.exec(trim(s));
+  if (!m || !m[1] !== !m[5]) return null;
+  const x = Number(m[4].replace(/,/g, ''));
+  if (x >= 1e15) return null; // too long to hold exactly: a card number or an ID, not a quantity
+  return m[1] || m[2] === '-' || m[3] === '-' ? -x : x;
+}
+function calc(op, a, b) {
+  if (a === null || b === null) return null;
+  const x = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : b === 0 ? null : a / b;
+  return x === null || !Number.isFinite(x) ? null : x;
+}
+/** Total, average and so on over every number in the text. */
+function agg(how, s) {
+  if (s === null) return null;
+  const list = (s.match(RE.number) || []).map((w) => Number(w.replace(/,/g, '')));
+  if (!list.length || !list.every(Number.isFinite)) return null;
+  if (how === 'count') return list.length;
+  if (how === 'min') return list.reduce((a, b) => (b < a ? b : a));
+  if (how === 'max') return list.reduce((a, b) => (b > a ? b : a));
+  const sum = list.reduce((a, b) => a + b, 0);
+  if (!Number.isFinite(sum)) return null;
+  return how === 'sum' ? sum : sum / list.length;
+}
+/** Write a number with fixed decimals, rounding half away from zero. Decimals -1 writes only what is needed; commas '+' always shows the sign. */
+function fmt(decimals, commas, x) {
+  if (x === null) return null;
+  // 15 significant digits drops floating-point noise such as 0.30000000000000004.
+  const [m, e] = Math.abs(x).toExponential(14).split('e');
+  if (Number(e) + Math.max(decimals, 0) > 14) return null; // more digits than a number can hold exactly
+  const d = decimals < 0 ? 10 : decimals, shift = 14 - Number(e) - d;
+  let n = BigInt(m.replace('.', ''));
+  if (shift > 0) { const p = 10n ** BigInt(shift); n = (n * 2n + p) / (2n * p); } else n *= 10n ** BigInt(-shift);
+  const s = n.toString().padStart(d + 1, '0');
+  let int = s.slice(0, s.length - d), frac = s.slice(s.length - d);
+  if (decimals < 0) frac = frac.replace(/0+$/, '');
+  if (commas === true) int = int.replace(/\B(?=([0-9]{3})+$)/g, ',');
+  return (x < 0 && n > 0n ? '-' : commas === '+' ? '+' : '') + int + (frac && '.' + frac);
+}
+/** Read the k-th date written a given way. */
+function readDate(style, k, s) {
+  const m = s === null ? null : at([...s.matchAll(DATE_RE[style])], k);
+  if (!m) return null;
+  if (style === 'time') {
+    let h = Number(m[1]);
+    const min = Number(m[2]), sec = Number(m[3] || 0);
+    if (m[4]) { if (h < 1 || h > 12) return null; h = (h % 12) + (/^p/i.test(m[4]) ? 12 : 0); }
+    return h > 23 || min > 59 || sec > 59 ? null : { h, min, sec };
+  }
+  if (style === 'unix') {
+    const t = new Date(Number(m[1]) * (m[1].length === 10 ? 1000 : 1));
+    return { Y: t.getUTCFullYear(), M: t.getUTCMonth() + 1, D: t.getUTCDate(), h: t.getUTCHours(), min: t.getUTCMinutes(), sec: t.getUTCSeconds() };
+  }
+  const [, y, mo, d] = DATES[style], D = d ? Number(m[d]) : 1;
+  let Y = Number(m[y]);
+  if (m[y].length === 2) Y += Y < 69 ? 2000 : 1900;
+  const M = Number(m[mo]) || MONTHS.findIndex((n) => n.slice(0, 3).toLowerCase() === m[mo].toLowerCase()) + 1;
+  if (Y < 1 || M < 1 || M > 12 || D < 1 || D > [31, Y % 4 || (Y % 100 === 0 && Y % 400) ? 28 : 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][M - 1]) return null;
+  return { Y, M, D };
+}
+/** Write one part of a date or time. */
+function datePart(part, t) {
+  if (t === null) return null;
+  const { Y, M, D, h, min, sec } = t, two = (n) => String(n).padStart(2, '0');
+  if (Y !== undefined) {
+    if (part === 'yyyy') return String(Y).padStart(4, '0');
+    if (part === 'yy') return two(Y % 100);
+    if (part === 'MMMM') return MONTHS[M - 1];
+    if (part === 'MMM') return MONTHS[M - 1].slice(0, 3);
+    if (part === 'MM') return two(M);
+    if (part === 'M') return String(M);
+    if (part === 'dd') return two(D);
+    if (part === 'd') return String(D);
+    if (part === 'do') return D + (D > 10 && D < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][D % 10] || 'th');
+    if (part === 'Q') return String(Math.ceil(M / 3));
+    if (part === 'EEEE' || part === 'EEE') {
+      const name = DAYS[new Date(new Date(0).setUTCFullYear(Y, M - 1, D)).getUTCDay()];
+      return part === 'EEEE' ? name : name.slice(0, 3);
+    }
+  }
+  if (h !== undefined) {
+    if (part === 'HH') return two(h);
+    if (part === 'H') return String(h);
+    if (part === 'hh') return two(h % 12 || 12);
+    if (part === 'h') return String(h % 12 || 12);
+    if (part === 'mm') return two(min);
+    if (part === 'ss') return two(sec);
+    if (part === 'AM') return h < 12 ? 'AM' : 'PM';
+  }
+  return null;
+}
+function date(style, k, part, s) {
+  return datePart(part, readDate(style, k, s));
+}
+/** A date as a day number, or a time as minutes since midnight, for arithmetic. */
+function when(style, k, s) {
+  const t = readDate(style, k, s);
+  if (t === null) return null;
+  return style === 'time' ? t.h * 60 + t.min + t.sec / 60 : new Date(0).setUTCFullYear(t.Y, t.M - 1, t.D) / 864e5;
+}
+/** One part of a day number, the reverse of when(). */
+function day(part, x) {
+  if (x === null || !Number.isInteger(x) || x < -719162 || x > 2932896) return null;
+  const t = new Date(x * 864e5);
+  return datePart(part, { Y: t.getUTCFullYear(), M: t.getUTCMonth() + 1, D: t.getUTCDate() });
+}
+/** Write a number of minutes (or seconds, for styles with S) as a clock would. */
+function clock(style, x) {
+  if (x === null || x < 0 || x > 1e12) return null;
+  const n = Math.floor(x + 1e-6), a = Math.floor(n / 60), b = n % 60, two = (v) => String(v).padStart(2, '0');
+  if (style === 'HH:MM') return two(a % 24) + ':' + two(b);
+  if (style === 'HH') return two(a % 24);
+  if (style === 'MM') return two(b);
+  if (style === 'H:MM') return a + ':' + two(b);
+  if (style === 'H') return String(a);
+  if (style === 'M') return String(b);
+  if (style === 'M:SS') return a + ':' + two(b);
+  if (style === 'MM:SS') return two(a) + ':' + two(b);
+  return (style === 'HH:MM:SS' ? two(Math.floor(a / 60)) : Math.floor(a / 60)) + ':' + two(a % 60) + ':' + two(b);
+}
+const CLOCKS = ['HH:MM', 'HH', 'MM', 'H:MM', 'H', 'M', 'M:SS', 'MM:SS', 'HH:MM:SS', 'H:MM:SS'];
+const DATE_PARTS = ['yyyy', 'yy', 'MMMM', 'MMM', 'MM', 'M', 'dd', 'd', 'do', 'Q', 'EEEE', 'EEE'];
+const TIME_PARTS = ['HH', 'H', 'hh', 'h', 'mm', 'ss', 'AM'];
+
+/** Yes/no questions about one cell, used to choose between branches. */
+function test(kind, a, b, s) {
+  if (kind === 'is') return s === a;
+  if (kind === 'has') return s.includes(a);
+  if (kind === 'starts') return s.startsWith(a);
+  if (kind === 'ends') return s.endsWith(a);
+  if (kind === 'count') return (s.match(RE[a]) || []).length === b;
+  if (kind === 'split') return s.split(a).length === b;
+  if (kind === 'blank') return trim(s) === '';
+  const x = num(s) ?? num(nth('number', 0, s));
+  if (kind === 'above') { const y = num(a) ?? num(nth('number', 0, a)); return x !== null && y !== null && x > y; }
+  return x !== null && (kind === 'under' ? x < a : x >= a);
+}
+
+/** Does a condition hold for a row? 'above' compares two columns, so its first setting is a column number. */
+function check([kind, a, b, col], row) {
+  return test(kind, kind === 'above' ? row[a] ?? '' : a, b, row[col] ?? '');
+}
+/** The cells of a row that are numbers. */
+function numbers(...cells) {
+  return cells.filter((c) => num(c) !== null).join('\t') || null;
+}
+function cell(s) {
+  return s || null;
+}
+/** Glue parts together; null if any part is missing. */
+function join(...parts) {
+  return parts.includes(null) ? null : parts.join('');
+}
+
+const FN = { nth, pieces, chars, recase, each, swap, reword, strip, pad, num, agg, fmt, date, when, day, clock };
+
+/** Run a program on one row: its cells, then the row number. Returns null when it does not apply. */
+function run(ast, row) {
+  const [op, ...a] = ast;
+  if (op === 'const') return a[0];
+  if (op === 'col') return cell(row[a[0]]);
+  if (op === 'row') return numbers(...row.slice(0, -1));
+  if (op === 'join') return join(...a.map((p) => run(p, row)));
+  if (op === 'if') {
+    for (const [[kind, x, y, col], then] of a[0]) if (check([kind, x, y, col], row)) return run(then, row);
+    return a[1] ? run(a[1], row) : null;
+  }
+  if (op === 'calc') return calc(a[0], run(a[1], row), typeof a[2] === 'number' ? a[2] : run(a[2], row));
+  return FN[op](...a.slice(0, -1), run(a[a.length - 1], row));
+}
+
+return { KINDS, RE, DATES, DATE_RE, MONTHS, DAYS, at, trim, nth, pieces, chars, recase, each, swap, reword, strip, pad, num, calc, agg, fmt, readDate, datePart, date, when, day, clock, CLOCKS, DATE_PARTS, TIME_PARTS, test, check, numbers, cell, join, run };
+})();
+const m3 = (() => {
+// Finds the programs that turn every example's input into its output, cheapest (most plausible) first.
+//
+// 1. Collect candidate parts: every way we know to get a snippet from the row that also shows up in the output.
+// 2. Lay parts and fixed text end to end so they spell every example's output at once (dynamic programming).
+// 3. Rank by cost. Cost also looks at the rows without examples: a part that fails there is a worse guess.
+const { KINDS, RE, DATES, DATE_RE, DATE_PARTS, TIME_PARTS, CLOCKS, at, nth, pieces, chars, recase, each, swap, reword, strip, pad, num, calc, agg, fmt, date, when, day, clock, numbers } = m2;
+
+const KEEP = 24;        // programs kept per position
+const MAX_BASES = 260;  // snippets that get taken apart a second time
+const MAX_REACH = 12;   // furthest item counted from either end
+
+// Unit conversions people use without writing the factor down: inches, miles, pounds, feet, ounces, gallons, and 16 px to a rem.
+const FACTORS = [2.54, 0.3937008, 1.609344, 0.6213712, 0.4535924, 2.204623, 0.3048, 3.28084, 28.34952, 0.03527396, 3.785412, 0.2641721];
+
+const isLetter = (c) => /[\p{L}\p{M}]/u.test(c ?? ''), isDigit = (c) => /[0-9]/.test(c ?? '');
+const splitsRun = (a, b) => (isLetter(a) && isLetter(b)) || (isDigit(a) && isDigit(b));
+const shapeOf = (s) => (typeof s === 'number' ? '0' : s).replace(/[\p{Lu}]+/gu, 'A').replace(/[\p{Ll}]+/gu, 'a').replace(/[0-9]+/g, '0');
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** A candidate: how to compute it (ast), its value on each example (ex) and, on demand, on the sample rows (sm). */
+class Cand {
+  constructor(ast, cost, ex, base, f) { Object.assign(this, { ast, cost, ex, base, f }); }
+  get sm() {
+    const v = this.base.sm.map((x) => (x === null ? null : this.f(x)));
+    Object.defineProperty(this, 'sm', { value: v });
+    return v;
+  }
+  /** Apply f to this candidate's values; undefined if it fails on any example. */
+  then(ast, cost, f) {
+    const ex = [];
+    for (const x of this.ex) { const v = f(x); if (v === null || v === '') return undefined; ex.push(v); }
+    return new Cand(ast, cost, ex, this, f);
+  }
+}
+
+/** Separators worth splitting on: punctuation, and label-like text such as "ip=" that most rows share. */
+function separators(col, sample) {
+  const [first, ...rest] = col.ex, found = new Map();
+  const add = (s, cost) => {
+    if (rest.every((x) => x.includes(s)) && !(found.get(s) <= cost)) found.set(s, cost);
+  };
+  for (const m of first.matchAll(/[^\p{L}\p{M}0-9]+/gu)) {
+    for (const c of m[0]) add(c, 0.1);
+    if (m[0].length > 1 && m[0].length < 5) add(m[0], 0.15);
+  }
+  const common = (s) => !sample.length || sample.filter((x) => x?.includes(s)).length >= sample.length * 0.6;
+  let labels = 0;
+  for (const m of first.matchAll(/ ?[\p{L}_]{2,}(?:[=:] ?["']?|["']: ?["']?| )/gu)) {
+    if (labels < 30 && common(m[0])) { add(m[0], 0.35); labels++; }
+  }
+  return [...found];
+}
+
+/** Every item and every split of a candidate. */
+function takeApart(c, seps, step, out) {
+  const push = (x) => x && out.push(x);
+  const wrap = (op) => [...op, c.ast];
+  for (const kind in KINDS) {
+    if (KINDS[kind][3] === undefined) continue;
+    const n = Math.min(...c.ex.map((s) => s.match(RE[kind])?.length ?? 0));
+    if (!n) continue;
+    const price = c.cost + 1 + step + KINDS[kind][3];
+    for (let k = 0; k < Math.min(n, MAX_REACH); k++) {
+      push(c.then(wrap(['nth', kind, k]), price + 0.15 * k, (s) => nth(kind, k, s)));
+      push(c.then(wrap(['nth', kind, -1 - k]), price + 0.05 + 0.2 * k, (s) => nth(kind, -1 - k, s)));
+    }
+  }
+  for (const [sep, price] of seps) {
+    const n = Math.min(...c.ex.map((s) => s.split(sep).length));
+    if (n < 2) continue;
+    const cut = (i, j, cost) => push(c.then(wrap(['pieces', sep, i, j]), c.cost + 1 + step + price + cost, (s) => pieces(sep, i, j, s)));
+    for (let k = 0; k < Math.min(n, MAX_REACH); k++) {
+      cut(k, k, 0.15 * k);
+      cut(-1 - k, -1 - k, 0.05 + 0.2 * k);
+      if (k) {
+        cut(0, k, 0.15 + 0.15 * k); cut(-1 - k, -1, 0.15 + 0.2 * k);
+        cut(k, -1, 0.1 + 0.15 * k); cut(0, -1 - k, (sep === '.' ? -0.2 : 0.1) + 0.15 * k); // file names: drop only the last .ext
+      }
+    }
+  }
+}
+
+/** Keep the cheapest of the candidates that agree on the examples and on every sample row. */
+function distinct(cands, cap = Infinity) {
+  const best = new Map();
+  for (const c of cands.sort((a, b) => a.cost - b.cost)) {
+    if (best.size >= cap) break;
+    const key = c.ex.join('\u0001') + '\u0002' + c.sm.join('\u0001');
+    if (!best.has(key)) best.set(key, c);
+  }
+  return [...best.values()];
+}
+
+/** The plainest number inside [lo, hi], so 2.54 is preferred to 2.5400371. */
+function plainest(lo, hi) {
+  for (let d = 0; d <= 8; d++) {
+    const x = Number(((lo + hi) / 2).toFixed(d));
+    if (x >= lo && x <= hi) return x;
+  }
+  return null;
+}
+
+function numberParts(texts, whole, rowCand, outs, out) {
+  const times = timeNumbers(whole);
+  shiftParts(times, texts, outs, out);
+  const spots = outs.map((o) => [...o.matchAll(RE.number)].map((m) => m[0]));
+  if (spots.some((s) => !s.length)) return;
+  const formats = new Set();
+  for (const s of spots[0]) {
+    const [int, frac] = s.replace('-', '').split('.');
+    if (int.length > 1 && int[0] === '0') continue;
+    const commas = int.includes(',');
+    formats.add(JSON.stringify([frac ? frac.length : 0, commas]));
+    if (int.length < 4) formats.add(JSON.stringify([frac ? frac.length : 0, true])); // no way to tell yet
+    if (spots.flat().some((x) => (x.split('.')[1] ?? '').length !== (frac ?? '').length)) formats.add(JSON.stringify([-1, commas]));
+  }
+  const styles = [...formats].map((f) => JSON.parse(f));
+  if (outs.every((o) => /(?<![0-9])[-+][0-9]/.test(o)) && outs.some((o) => /\+[0-9]/.test(o))) for (const [d] of [...styles]) styles.push([d, '+']);
+  const signed = outs.map((o) => [...o.matchAll(/[-+][0-9]+(?:\.[0-9]+)?/g)].map((m) => m[0]));
+  const show = (c, price, unit) => {
+    if (!c || c.ex.some((x) => x === null)) return;
+    for (const [d, commas] of styles) {
+      const f = c.then(['fmt', d, commas, c.ast], price + (d < 0 ? 0.15 : 0.1) + (commas ? 0.35 : 0), (x) => fmt(d, commas, x));
+      if (!f || !f.ex.every((v, i) => (commas === '+' ? signed : spots)[i].includes(v))) continue;
+      // Rounded to a digit or two, an answer fits almost any change of unit, so it proves little.
+      if (unit && f.ex.some((v, i) => Math.abs(Number(v.replace(/,/g, '')) - c.ex[i]) > 1e-9)) f.cost += Math.max(0, 3 - f.ex.join('').replace(/[^0-9]|(?<![1-9].*)0/g, '').length);
+      out.push(f);
+    }
+  };
+  const seen = new Set(), nums = [];
+  for (const c of texts) {
+    const n = c.then(['num', c.ast], c.cost, num);
+    if (!n) continue;
+    const key = n.ex.join() + '|' + n.sm.join();
+    if (!seen.has(key)) { seen.add(key); nums.push(n); }
+  }
+  for (const n of nums) {
+    show(n, n.cost + 0.7);
+    const by = (op, k, price) => show(n.then(['calc', op, n.ast, k], n.cost, (x) => calc(op, x, k)) ?? { ex: [null] }, n.cost + price, op !== '+' && op !== '-');
+    for (const k of [100, 1000, 1e6, 1e9, 60, 3600, 1024, 1048576]) { by('*', k, k === 60 || k === 1024 ? 2.6 : 2.2); by('/', k, 2.2); }
+    if (n.ex.some((x) => x < 0)) by('*', -1, 1.5);
+    by('/', 16, 2.6);
+    for (const k of FACTORS) by('*', k, 2.3);
+    for (const [one, x, two, y] of [['-', 32, '/', 1.8], ['*', 1.8, '+', 32]]) { // Fahrenheit and Celsius
+      const a = n.then(['calc', one, n.ast, x], n.cost, (v) => calc(one, v, x)), b = a?.then(['calc', two, a.ast, y], n.cost, (v) => calc(two, v, y));
+      if (b) show(b, n.cost + 2.6);
+    }
+    // Work out an unknown factor or offset, allowing for the rounding in the example.
+    if (new Set(n.ex).size > 1) {
+      for (let s = 0; s < Math.min(spots[0].length, 4); s++) {
+        let f = [-Infinity, Infinity], o = [-Infinity, Infinity];
+        n.ex.forEach((x, i) => {
+          const y = spots[i][s] === undefined ? NaN : Number(spots[i][s].replace(/,/g, ''));
+          const slack = 0.5 * 10 ** -(spots[i][s]?.split('.')[1]?.length ?? 0);
+          const r = [(y - slack) / x, (y + slack) / x].sort((a, b) => a - b);
+          f = [Math.max(f[0], r[0]), Math.min(f[1], r[1])];
+          o = [Math.max(o[0], y - slack - x), Math.min(o[1], y + slack - x)];
+        });
+        const times = f[0] <= f[1] ? plainest(...f) : null, plus = o[0] <= o[1] ? plainest(...o) : null;
+        const digits = (x) => 0.35 * String(Math.abs(x)).replace(/[.]|0+$/g, '').length;
+        if (times && times !== 1) {
+          by('*', times, 2.2 + digits(times));
+          // Rounded examples leave the factor uncertain; let the extremes vote so affected rows get flagged.
+          if (f[1] - f[0] > 1e-9) for (const edge of f) by('*', Number(edge.toPrecision(7)), 3 + digits(times));
+        }
+        if (plus) by(plus < 0 ? '-' : '+', Math.abs(plus), 2.2 + digits(plus));
+      }
+    }
+  }
+  // Digits such as 007 are more likely a code than a quantity.
+  for (const n of nums) if (n.base?.ex.some((s) => /^0[0-9]/.test(s))) n.cost += 1;
+  const few = [...nums].sort((a, b) => a.cost - b.cost).slice(0, 14);
+  const pair = (a, op, b) => {
+    const ex = a.ex.map((x, i) => calc(op, x, b.ex[i]));
+    if (ex.some((x) => x === null)) return null;
+    const c = new Cand(['calc', op, a.ast, b.ast], a.cost + b.cost, ex);
+    Object.defineProperty(c, 'sm', { get: () => a.sm.map((x, i) => calc(op, x, b.sm[i])) });
+    return c;
+  };
+  const clocks = (c, price) => {
+    if (c && c.ex.every((x) => x >= 0 && x < 1e6)) for (const style of CLOCKS) {
+      if (style === 'HH:MM' && !c.ex.every((x) => x < 1440)) continue;
+      const v = c.then(['clock', style, c.ast], price + (style.length < 3 ? 0.4 : 0), (x) => clock(style, x));
+      if (v) out.push(v);
+    }
+  };
+  for (const n of few) clocks(n, n.cost + 1.6);
+  const percent = outs.every((o) => /[0-9]%/.test(o));
+  for (const a of times) for (const b of times) {
+    const d = a !== b && a.kind === b.kind && pair(a, '-', b);
+    if (d) { show(d, d.cost + 1); show(d.then(['calc', '+', d.ast, 1], d.cost, (x) => x + 1), d.cost + 1.4); /* counting both ends */ if (a.kind === 'time') clocks(d, d.cost + 1); }
+  }
+  if (percent) for (const a of few) for (const b of few) {
+    const r = a !== b && pair(a, '/', b), p = r && r.then(['calc', '*', r.ast, 100], r.cost, (x) => calc('*', x, 100));
+    if (!p) continue;
+    show(p, r.cost + 1.7);
+    const g = p.then(['calc', '-', p.ast, 100], r.cost, (x) => calc('-', x, 100)); // growth from b to a
+    if (g) show(g, r.cost + 2);
+  }
+  for (const a of few) for (const b of few) {
+    if (a === b) continue;
+    for (const op of ['*', '-', '+', '/']) {
+      if ((op === '*' || op === '+') && few.indexOf(a) > few.indexOf(b)) continue;
+      const c = pair(a, op, b);
+      if (!c) continue;
+      show(c, c.cost + 1.6);
+      if (op === '+') show(c.then(['calc', '-', c.ast, 1], c.cost, (x) => x - 1), c.cost + 2); // last of a run
+      if (op === '-') show(c.then(['calc', '+', c.ast, 1], c.cost, (x) => x + 1), c.cost + 2);
+      if (op === '*') for (const k of [100, 1000, 1e6, 60]) {
+        const part = c.then(['calc', '/', c.ast, k], c.cost, (x) => calc('/', x, k));
+        show(part, c.cost + 2.2);
+        if (k === 100) for (const [base, sign] of [[a, '-'], [b, '-'], [a, '+'], [b, '+']]) show(pair(base, sign, part), c.cost + 2.2); // discount or tax
+      }
+    }
+  }
+  for (const c of rowCand ? [...whole, rowCand] : whole) {
+    if (!c.ex.some((s) => (s.match(RE.number) || []).length > 1)) continue;
+    for (const how of ['sum', 'avg', 'max', 'min', 'count']) {
+      const v = c.then(['agg', how, c.ast], c.cost, (s) => agg(how, s));
+      if (v) show(v, c.cost + (how === 'sum' ? 2.2 : 2.4));
+    }
+  }
+}
+
+/** Dates as day numbers and times as minutes, so they can be added and subtracted. */
+function timeNumbers(cols) {
+  const found = [];
+  for (const c of cols) for (const style in DATES) for (const k of [0, 1]) {
+    const t = c.then(['when', style, k, c.ast], c.cost + 0.4 + 0.2 * k, (s) => when(style, k, s));
+    if (t) found.push(Object.assign(t, { kind: style === 'time' ? 'time' : 'day', cost: t.cost + Math.min(1, doubt(t, 1)) }));
+  }
+  return found;
+}
+
+/** A date or time moved by a fixed amount, or by a number found in the row. */
+function shiftParts(times, texts, outs, out) {
+  const steps = texts.filter((c) => c.cost < 1.6).map((c) => c.then(['num', c.ast], c.cost, num)).filter(Boolean).slice(0, 12);
+  for (const t of times) for (const style in DATES) {
+    if ((style === 'time') !== (t.kind === 'time')) continue;
+    const goal = outs.map((o) => when(style, 0, o));
+    if (goal.some((g) => g === null)) continue;
+    const by = goal.map((g, i) => g - t.ex[i]);
+    if (by.every((b) => b === 0)) continue;
+    const moves = [];
+    const add = (op, n, price, f) => moves.push(t.then(['calc', op, t.ast, n], t.cost + price, f));
+    const dayLong = (a, b) => (t.kind === 'time' ? ((a - b) % 1440 + 1440) % 1440 === 0 : a === b);
+    if (by.every((b) => dayLong(b, by[0])) && Math.abs(by[0]) < 4000) {
+      const n = t.kind === 'time' ? ((by[0] % 1440) + 1440) % 1440 : by[0];
+      add(n < 0 ? '-' : '+', Math.abs(n), 0.8, (x) => x + n);
+    }
+    for (const s of steps) if (s.ex.every((x, i) => dayLong(by[i], x))) {
+      const m = new Cand(['calc', '+', t.ast, s.ast], t.cost + s.cost + 0.3, t.ex.map((x, i) => x + s.ex[i]));
+      Object.defineProperty(m, 'sm', { get: () => t.sm.map((x, i) => calc('+', x, s.sm[i])) });
+      moves.push(m);
+    }
+    for (const m of moves) {
+      if (!m) continue;
+      if (t.kind === 'time') { for (const style of ['HH:MM', 'HH', 'MM']) { const v = m.then(['clock', style, m.ast], m.cost + 1, (x) => clock(style, x)); if (v) out.push(v); } } else for (const part of DATE_PARTS) {
+        const v = m.then(['day', part, m.ast], m.cost + 0.9, (x) => day(part, x));
+        if (v) out.push(v);
+      }
+    }
+  }
+}
+
+function gather(exs, sample, opts) {
+  const outs = exs.map((e) => e.out), low = outs.map((o) => o.toLowerCase());
+  const shows = (c) => c.ex.every((v, i) => low[i].includes(v.toLowerCase()));
+  const width = Math.max(...exs.map((e) => e.row.length));
+  const cols = [];
+  for (let i = 0; i < width; i++) {
+    const ex = exs.map((e) => e.row[i] ?? '');
+    if (ex.some((s) => s === '')) continue;
+    const c = new Cand(['col', i], i === opts.indexCol ? 1.8 : 0, ex);
+    Object.defineProperty(c, 'sm', { value: sample.map((r) => r[i] || null) });
+    cols.push(c);
+  }
+  const text = cols.filter((c) => c.ast[1] !== opts.indexCol);
+  const one = [], two = [], parts = [];
+  for (const c of text) {
+    takeApart(c, separators(c, c.sm), 0, one);
+    const digits = c.then(['each', 'digits', 0, '', '', '', c.ast], 1.35, (s) => each('digits', 0, '', '', '', s));
+    if (digits) one.push(digits);
+  }
+  for (const c of text) for (const mark of ["'", '\u2019']) one.push(...[c.then(['swap', mark, '', c.ast], 0.4, (s) => swap(mark, '', s))].filter((x) => x && x.ex.some((v, i) => v !== c.ex[i])));
+  const first = distinct(one, 900);
+  for (const c of first.filter((c) => c.ex.some((s) => s.length > 1)).slice(0, MAX_BASES)) {
+    const inner = [];
+    takeApart(c, separators(c, []), 0.3, inner);
+    for (const x of inner) if (shows(x) || x.ex.every((v, i) => low[i].includes(v[0].toLowerCase()))) two.push(x);
+  }
+  const second = distinct(two.sort((a, b) => a.cost - b.cost).slice(0, 2500), 900);
+  const bases = [...cols, ...first, ...second].sort((a, b) => a.cost - b.cost);
+  const push = (x) => x && parts.push(x);
+  for (const c of bases) push(c);
+
+  // First or last few characters, and fixed positions inside short values.
+  for (const c of bases) {
+    const lens = c.ex.map((s) => Array.from(s).length), n = Math.min(...lens);
+    for (let k = 1; k <= Math.min(n, 8); k++) {
+      if (lens.every((l) => l === k)) break;
+      const p = c.then(['chars', 0, k, c.ast], c.cost + 1 + 0.08 * k, (s) => chars(0, k, s));
+      if (p && shows(p)) push(p);
+      const q = c.then(['chars', -k, null, c.ast], c.cost + 1.3 + 0.08 * k, (s) => chars(-k, null, s));
+      if (q && k < 3) q.cost += 0.6; // the last letter or two of a word is rarely what is meant
+      if (q && shows(q)) push(q);
+    }
+    if (c.cost < 1.6 && n > 2 && n <= 40) {
+      for (let i = 0; i < n; i++) for (let j = i + 1; j <= n; j++) {
+        if (i === 0 && j <= 8) continue;
+        const p = c.then(['chars', i, j, c.ast], c.cost + 2 + 0.05 * i, (s) => chars(i, j, s));
+        if (!p || !shows(p)) break;
+        push(p);
+      }
+      for (let i = 1; i < Math.min(n, 12); i++) {
+        for (const [a, b] of [[i, null], [0, -i], ...lens.every((l) => l === n) ? [] : [1, 2, 3, 4].map((w) => [-i - w, -i])]) {
+          if (b !== null && a < -n) continue;
+          const p = c.then(['chars', a, b, c.ast], c.cost + 1.4 + 0.08 * i, (s) => chars(a, b, s));
+          if (p && shows(p)) push(p);
+        }
+      }
+    }
+  }
+  // Text cut off after a number of characters.
+  for (const c of text) {
+    const s = c.ex[0], from = outs[0].indexOf(s.slice(0, 9));
+    if (from < 0 || s.length < 10) continue;
+    let k = 9;
+    while (k < s.length && s[k] === outs[0][from + k]) k++;
+    k = Array.from(s.slice(0, k)).length;
+    const p = c.then(['chars', 0, k, c.ast], c.cost + 1.6, (x) => chars(0, k, x));
+    if (p && k < s.length && shows(p)) push(p);
+  }
+  // Changes that apply to every item, such as initials or snake_case. The joining text is read off the output.
+  for (const c of [...text, ...first.slice(0, 80)]) {
+    for (const kind of ['word', 'part', 'letters', 'digits', 'dotted', 'chunk', 'capital', 'caps', 'number', 'email', 'url', 'code', 'ip']) {
+      const lists = c.ex.map((s) => s.match(RE[kind]) ?? []);
+      const most = lists.reduce((a, b, i) => (b.length > lists[a].length ? i : a), 0);
+      if (lists.some((l) => !l.length) || lists[most].length < 2) continue;
+      for (const take of [0, 1, 3]) for (const mode of ['', 'lower', 'upper', 'sentence']) for (const order of ['', 'camel', 'reversed', 'sorted', 'unique']) {
+        if (order === 'camel' && mode !== 'lower') continue;
+        const mark = '\u0001', probe = each(kind, take, mode, order, mark, c.ex[most]).split(mark);
+        if (probe.length < 2 || !probe.every((w) => outs[most].includes(w))) continue;
+        const m = new RegExp(escape(probe[0]) + '([^]{0,6}?)' + probe.slice(1, 50).map(escape).join('\\1')).exec(outs[most]);
+        if (!m || /^[\p{L}0-9]|[\p{L}0-9]$/u.test(m[1])) continue;
+        const glue = m[1], price = c.cost + 1.3 + KINDS[kind][3] + (take ? 0.5 : 0) + (mode ? 0.2 : 0) + ({ '': 0, camel: 0.3, reversed: 0.9 }[order] ?? 0.4) + (/^(|[ ._+/|;,:-]|, | - | \| |; | \/ )$/.test(glue) ? 0 : 1.2) + (/[\p{L}0-9]/u.test(glue) ? textCost(glue, opts.inputs) : 0);
+        push(c.then(['each', kind, take, mode, order, glue, c.ast], price, (s) => each(kind, take, mode, order, glue, s)));
+      }
+    }
+    for (const [sep] of separators(c, [])) {
+      if (sep.length > 3) continue;
+      for (const to of new Set(['', ...outs[0].match(/[^\p{L}\p{M}0-9]+/gu) ?? []])) {
+        if (to !== sep && to.length < 4) push(c.then(['swap', sep, to, c.ast], c.cost + 1.5 + (to ? 0 : 0.1), (s) => swap(sep, to, s)));
+      }
+    }
+  }
+  // One word replaced or removed, found by lining up the text on either side of it.
+  for (const c of [...text, ...first.filter((c) => c.cost < 1.4)]) {
+    const s = c.ex[0];
+    if (s.length < 2000) for (const m of s.matchAll(RE.word)) {
+      const before = s.slice(0, m.index), after = s.slice(m.index + m[0].length), p = outs[0].indexOf(before);
+      const q = p < 0 ? -1 : after ? outs[0].indexOf(after, p + before.length) : outs[0].length;
+      if (q < 0 || before.length + after.length < 3) continue;
+      const to = outs[0].slice(p + before.length, q);
+      if (to === m[0] || to.length > 30) continue;
+      const rare = c.sm.length ? c.sm.filter((t) => !t?.includes(m[0])).length / c.sm.length : 0; // a word few rows have is a poor rule
+      push(c.then(['reword', m[0], to, c.ast], c.cost + 1.2 + 3 * rare + (to ? textCost(to, opts.inputs) / 2 : 0.3), (s) => reword(m[0], to, s)));
+    }
+  }
+  for (const c of [...text, ...first.slice(0, 40)]) for (const kind of ['tag', 'aside', 'mark', 'digits', 'url']) {
+    if (c.ex.some((s) => RE[kind].test(s) || (RE[kind].lastIndex = 0))) push(c.then(['strip', kind, c.ast], c.cost + 1.4, (s) => strip(kind, s)));
+    RE[kind].lastIndex = 0;
+  }
+  // Letter case. Runs after the steps above so it can sit on top of any of them.
+  for (const c of [...parts]) {
+    if (!shows(c)) continue;
+    for (const mode of ['lower', 'upper', 'title', 'sentence', 'first']) {
+      const p = c.then(['case', mode, c.ast], c.cost + (mode === 'first' ? 0.45 : 0.3), (s) => recase(mode, s));
+      if (p && p.ex.some((v, i) => v !== c.ex[i])) { p.ast = ['recase', mode, c.ast]; push(p); }
+    }
+  }
+  // Leading zeros.
+  const widths = new Set(outs[0].match(/[0-9]+/g)?.map((d) => d.length));
+  for (const c of bases) {
+    if (!c.ex.every((s) => /^[0-9]+$/.test(s))) continue;
+    for (const w of new Set([1, ...widths])) {
+      if (w > 1 && !outs.some((o) => /(?<![0-9])0[0-9]/.test(o))) continue;
+      push(c.then(['pad', w, c.ast], c.cost + 0.5, (s) => pad(w, s)));
+    }
+  }
+  numberParts(bases.filter((c) => c.ast[1] !== opts.indexCol && c.ex.every((s) => /[0-9]/.test(s) && s.length < 30)), text,
+    text.length > 1 && text.length < 30 ? rowCandidate(exs, sample) : null, outs, parts);
+  // Dates and times.
+  for (const c of text) for (const style in DATES) for (const k of [0, 1]) {
+    if (!c.ex.every((s) => at(s.match(DATE_RE[style]) ?? [], k))) continue;
+    for (const part of [...(style === 'time' ? [] : DATE_PARTS), ...(style === 'time' || style === 'unix' ? TIME_PARTS : [])]) {
+      const price = c.cost + 1.2 + k * 0.4 + ({ Q: 0.8, yy: 0.3, EEEE: 0.2, EEE: 0.3, do: 0.3 }[part] ?? 0) + (style === 'dMy' || style === 'Mdy' ? 0 : 0.1);
+      const p = c.then(['date', style, k, part, c.ast], price, (s) => date(style, k, part, s));
+      push(p);
+      if (p && /M|E/.test(part)) for (const mode of ['upper', 'lower']) push(p.then(['recase', mode, p.ast], price + 0.3, (s) => recase(mode, s)));
+    }
+  }
+  return parts.filter((c) => c.ex.every((v, i) => outs[i].includes(v)));
+}
+
+function rowCandidate(exs, sample) {
+  const c = new Cand(['row'], 0.3, exs.map((e) => numbers(...e.row.slice(0, -1)) ?? ''));
+  Object.defineProperty(c, 'sm', { value: sample.map((r) => numbers(...r.slice(0, -1))) });
+  return c;
+}
+
+/** Penalty for a part that fails, or looks different, on rows without examples. */
+function doubt(c, weight) {
+  if (!c.sm.length) return 0;
+  const shapes = new Set(c.ex.map(shapeOf));
+  let missing = 0, odd = 0;
+  for (const v of c.sm) if (v === null || v === '') missing++; else if (!shapes.has(shapeOf(v))) odd++;
+  // Whole cells are allowed to look different from one another; picked-out parts usually look alike.
+  const whole = c.ast[0] === 'col' || c.base?.ast[0] === 'col' && c.ast[0] === 'recase';
+  return weight * (2.5 * missing + (whole ? 0.3 : 1.1) * odd) / c.sm.length;
+}
+
+function textCost(s, inputs, computed) {
+  const names = s.match(/[\p{L}\p{M}0-9]+/gu) ?? [];
+  let cost = 0.5 + 0.06 * s.length;
+  for (const w of names) {
+    cost += 0.9 + Math.min(w.length, 8) * 0.7 + (/[0-9]/.test(w) && inputs.every((t) => t.digits) ? 0.8 : 0);
+    // Text that is in the input, or that a part can compute, was probably not typed.
+    const l = w.toLowerCase(), copied = inputs.every((t) => (w.length > 1 || /[0-9]/.test(w) ? t.text.includes(l) : t.initials.has(l)));
+    if (copied || computed?.has(w)) cost += 2.2;
+  }
+  return cost;
+}
+
+/**
+ * exs: [{ row: string[], out: string }], sample: rows without examples.
+ * Returns [{ ast, cost }], cheapest first; empty when no single program fits.
+ */
+function synth(exs, sample, opts = {}) {
+  const outs = exs.map((e) => e.out), weight = opts.weight ?? 1, inputs = exs.map((e) => {
+    const text = e.row.join('\t').toLowerCase();
+    return { text, digits: /[0-9]/.test(text), initials: new Set((text.match(/[\p{L}\p{M}0-9]+/gu) ?? []).map((w) => w[0])) };
+  });
+  if (outs.every((o) => o === outs[0]) && outs[0] === '') return [{ ast: ['const', ''], cost: 1 }];
+  if (outs.some((o) => o === '')) return [];
+  const byText = new Map(), huge = outs[0].length > 400, keep = huge ? 4 : KEEP;
+  for (const c of gather(exs, sample, { ...opts, inputs })) {
+    c.total = c.cost + doubt(c, weight);
+    const key = c.ex.join('\u0001');
+    if (!byText.has(key)) byText.set(key, []);
+    byText.get(key).push(c);
+  }
+  // Index parts by where they could start in the first output.
+  const starts = Array.from({ length: outs[0].length }, () => []);
+  for (const list of byText.values()) {
+    const ranked = [];
+    const seen = new Set();
+    for (const c of list.sort((a, b) => a.total - b.total)) {
+      const key = c.sm.join('\u0001') + (c.ast[0] === 'date' ? c.ast[1] : '');
+      if (!seen.has(key)) { seen.add(key); ranked.push(c); }
+      if (ranked.length === 6) break;
+    }
+    const v = list[0].ex[0];
+    if (huge && v.length < 3) continue; // single letters match everywhere in a long text and mean nothing
+    for (let p = outs[0].indexOf(v); p >= 0; p = outs[0].indexOf(v, p + 1)) starts[p].push(ranked);
+  }
+  const n = exs.length;
+  const priceOf = new Map(), computed = new Set([...byText.values()].filter((l) => l[0].cost < 2.2 && l[0].ex.every((v) => v === l[0].ex[0])).map((l) => l[0].ex[0]));
+  const fixed = (s) => { if (!priceOf.has(s)) priceOf.set(s, textCost(s, inputs, computed)); return priceOf.get(s); };
+  const seam = (pos) => (pos.some((p, i) => p > 0 && p < outs[i].length && splitsRun(outs[i][p - 1], outs[i][p])) ? 0.9 : 0);
+
+  // A state is a position in every output, plus whether fixed text was just laid down. Parts are never empty, so
+  // walking the first output left to right finds every reachable state, and walking back finds the cheapest ways on.
+  const states = new Map(), byStart = Array.from({ length: outs[0].length + 1 }, () => []);
+  const reach = (pos, afterText) => {
+    const key = pos.join() + afterText;
+    let state = states.get(key);
+    if (!state) { states.set(key, state = { pos, afterText, moves: [], best: [] }); byStart[pos[0]].push(state); }
+    return state;
+  };
+  const origin = reach(outs.map(() => 0), false);
+  for (const here of byStart) for (const { pos, afterText, moves } of here) {
+    const left = pos.map((p, i) => outs[i].length - p);
+    if (left.some((l) => l === 0)) continue;
+    for (const ranked of starts[pos[0]]) {
+      const ex = ranked[0].ex;
+      let ok = true;
+      for (let i = 1; i < n && ok; i++) ok = outs[i].startsWith(ex[i], pos[i]);
+      if (ok) moves.push([reach(pos.map((p, i) => p + ex[i].length), false), ranked]);
+    }
+    if (afterText) continue;
+    for (let l = 1; l <= Math.min(...left); l++) {
+      if (!outs.every((o, i) => o[pos[i] + l - 1] === outs[0][pos[0] + l - 1])) break;
+      // Fixed text can only be followed by a part, so it ends where a part could begin or where the output does.
+      if (pos[0] + l < outs[0].length && (l > 200 || !starts[pos[0] + l].length)) continue;
+      moves.push([reach(pos.map((p) => p + l), true), outs[0].slice(pos[0], pos[0] + l)]);
+    }
+  }
+  for (const here of byStart.reverse()) for (const state of here) {
+    const { pos, moves } = state, found = [], join = seam(pos) + (pos[0] ? 0.4 : 0);
+    if (pos.every((p, i) => p === outs[i].length)) { state.best = [{ cost: 0, part: null, rest: null }]; continue; }
+    for (const [next, what] of moves) for (const rest of next.best) {
+      if (typeof what === 'string') found.push({ cost: join + fixed(what) + rest.cost, part: what, rest });
+      else for (const c of what) found.push({ cost: join + c.total + rest.cost, part: c, rest });
+    }
+    state.best = found.sort((a, b) => a.cost - b.cost).slice(0, keep);
+    state.moves = null;
+  }
+  return origin.best.map(({ cost, part, rest }) => {
+    const parts = [];
+    for (let p = part, r = rest; p !== null; { part: p, rest: r } = r) parts.push(typeof p === 'string' ? ['const', p] : p.ast);
+    const ast = parts.length === 1 ? parts[0] : ['join', ...parts], text = JSON.stringify(ast);
+    return { ast, cost: cost + (text.includes('"dmy"') && text.includes('"mdy"') ? 2 : 0) };
+  }).sort((a, b) => a.cost - b.cost);
+}
+
+return { synth };
+})();
+const m5 = (() => {
+// Python twins of the functions in ops.js. test/export.test.mjs checks that both give the same answers.
+const PY = {
+  at: `def at(items, k):
+    return items[k] if -len(items) <= k < len(items) else None`,
+  trim: `def trim(s):
+    return s.strip(" \\t\\r\\n\\f\\v\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u200b\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff")`,
+  nth: `def nth(kind, k, s):
+    """The k-th thing of a kind."""
+    return None if s is None else at(RE[kind].findall(s), k)`,
+  pieces: `def pieces(sep, i, j, s):
+    """Pieces i to j after splitting on a separator, or None if the separator is missing."""
+    if s is None:
+        return None
+    p = s.split(sep)
+    n = len(p)
+    i, j = i + n if i < 0 else i, j + n if j < 0 else j
+    if n < 2 or i < 0 or j >= n or i > j:
+        return None
+    return trim(sep.join(p[i:j + 1])) or None`,
+  chars: `def chars(i, j, s):
+    return None if s is None else s[i:j] or None`,
+  recase: `def recase(mode, s):
+    if s is None:
+        return None
+    if mode == "lower":
+        return s.lower()
+    if mode == "upper":
+        return s.upper()
+    if mode == "first":
+        return s[:1].upper() + s[1:]
+    if mode == "sentence":
+        s = s.lower()
+        return s[:1].upper() + s[1:]
+
+    def cap(m):
+        # Three letters after an apostrophe tells O'Brien from don't and we're.
+        w, start = m.group(), m.start()
+        if start > 1 and m.string[start - 1] in "'\\u2019" and len(w) < 3:
+            return w
+        return w[:1].upper() + w[1:]
+    return RE["letters"].sub(cap, s.lower())`,
+  each: `def each(kind, take, mode, order, glue, s):
+    """Take every thing of a kind, change each one, and join them."""
+    items = [] if s is None else RE[kind].findall(s)
+    if not items:
+        return None
+    if take:
+        items = [w[:take] for w in items]
+    if mode:
+        items = [recase(mode, w) for w in items]
+    if order == "camel":
+        items = items[:1] + [recase("sentence", w) for w in items[1:]]
+    if order == "reversed":
+        items = items[::-1]
+    if order == "sorted":
+        items = sorted(items)
+    if order == "unique":
+        items = list(dict.fromkeys(items))
+    return glue.join(items)`,
+  swap: `def swap(old, new, s):
+    return None if s is None else s.replace(old, new) or None`,
+  pad: `def pad(width, s):
+    return (s.lstrip("0") or "0").rjust(width, "0") if s and re.fullmatch("[0-9]+", s) else None`,
+  num: `def num(s):
+    """Read text as a number: handles 1,234.50, $12, 45% and (12) for negatives."""
+    m = None if s is None else re.fullmatch(r"(\\()?([-+])?[$\\u20ac\\u00a3\\u20b9\\u00a5]? ?([-+])?([0-9]+(?:,[0-9]{2,3})*(?:\\.[0-9]+)?|\\.[0-9]+)%?(\\))?", trim(s))
+    if not m or bool(m[1]) != bool(m[5]):
+        return None
+    x = float(m[4].replace(",", ""))
+    if x >= 1e15:  # too long to hold exactly: a card number or an ID, not a quantity
+        return None
+    return -x if m[1] or m[2] == "-" or m[3] == "-" else x`,
+  calc: `def calc(op, a, b):
+    if a is None or b is None or (op == "/" and b == 0):
+        return None
+    x = a + b if op == "+" else a - b if op == "-" else a * b if op == "*" else a / b
+    return x if math.isfinite(x) else None`,
+  agg: `def agg(how, s):
+    """Total, average and so on over every number in the text."""
+    items = [] if s is None else [float(w.replace(",", "")) for w in RE["number"].findall(s)]
+    if not items or not all(map(math.isfinite, items)):
+        return None
+    if how == "count":
+        return float(len(items))
+    if how in ("min", "max"):
+        return min(items) if how == "min" else max(items)
+    total = 0.0
+    for x in items:  # not sum(): newer Pythons round it differently
+        total += x
+    if not math.isfinite(total):
+        return None
+    return total if how == "sum" else total / len(items)`,
+  fmt: `def fmt(decimals, commas, x):
+    """Write a number with fixed decimals, rounding half away from zero. -1 writes only what is needed."""
+    if x is None:
+        return None
+    with localcontext() as ctx:
+        ctx.prec, ctx.rounding = 15, ROUND_HALF_UP
+        d = +Decimal(abs(x))
+        if d.adjusted() + max(decimals, 0) > 14:  # more digits than a number can hold exactly
+            return None
+        ctx.prec = 700
+        q = d.quantize(Decimal(1).scaleb(-(10 if decimals < 0 else decimals)), ROUND_HALF_UP)
+    s = format(q, ",f" if commas is True else "f")
+    if decimals < 0 and "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return ("-" if x < 0 and q else "+" if commas == "+" else "") + s`,
+  reword: `def reword(old, new, s):
+    """Change one whole word wherever it appears."""
+    return None if s is None else trim(RE["word"].sub(lambda m: new if m[0] == old else m[0], s)) or None`,
+  strip: `def strip(kind, s):
+    """Remove every thing of a kind and close the gaps."""
+    return None if s is None else trim(re.sub(" {2,}", " ", RE[kind].sub("", s))) or None`,
+  readDate: `def read_date(style, k, s):
+    """Read the k-th date written a given way, as (year, month, day, hour, minute, second)."""
+    m = None if s is None else at(list(DATE_RE[style][0].finditer(s)), k)
+    if not m:
+        return None
+    if style == "time":
+        h, mi, sec = int(m[1]), int(m[2]), int(m[3] or 0)
+        if m[4]:
+            if not 1 <= h <= 12:
+                return None
+            h = h % 12 + (12 if m[4][0] in "pP" else 0)
+        return None if h > 23 or mi > 59 or sec > 59 else (None, None, None, h, mi, sec)
+    if style == "unix":
+        t = datetime(1970, 1, 1) + timedelta(seconds=int(m[1]) // (1 if len(m[1]) == 10 else 1000))
+        return t.year, t.month, t.day, t.hour, t.minute, t.second
+    y, mo, d = (m[g] if g else 1 for g in DATE_RE[style][1:])
+    Y, D = int(y), int(d)
+    if len(y) == 2:
+        Y += 2000 if Y < 69 else 1900
+    M = int(mo) if mo.isdigit() else [n[:3].lower() for n in MONTHS].index(mo.lower()) + 1
+    return (Y, M, D, None, None, None) if Y and 1 <= M <= 12 and 1 <= D <= monthrange(Y, M)[1] else None`,
+  datePart: `def date_part(part, t):
+    """Write one part of a date or time."""
+    if t is None:
+        return None
+    Y, M, D, h, mi, sec = t
+    if Y is not None:
+        name, weekday = MONTHS[M - 1], DAYS[datetime(Y, M, D).weekday()]
+        out = {"yyyy": "%04d" % Y, "yy": "%02d" % (Y % 100), "MMMM": name, "MMM": name[:3], "MM": "%02d" % M, "M": str(M),
+               "dd": "%02d" % D, "d": str(D), "Q": str((M + 2) // 3), "EEEE": weekday, "EEE": weekday[:3],
+               "do": str(D) + ("th" if 10 < D < 14 else {1: "st", 2: "nd", 3: "rd"}.get(D % 10, "th"))}
+        if part in out:
+            return out[part]
+    if h is not None:
+        return {"HH": "%02d" % h, "H": str(h), "hh": "%02d" % (h % 12 or 12), "h": str(h % 12 or 12),
+                "mm": "%02d" % mi, "ss": "%02d" % sec, "AM": "AM" if h < 12 else "PM"}.get(part)
+    return None`,
+  date: `def date(style, k, part, s):
+    return date_part(part, read_date(style, k, s))`,
+  when: `def when(style, k, s):
+    """A date as a day number, or a time as minutes since midnight, for arithmetic."""
+    t = read_date(style, k, s)
+    if t is None:
+        return None
+    return t[3] * 60 + t[4] + t[5] / 60 if style == "time" else float(datetime(*t[:3]).toordinal() - 719163)`,
+  day: `def day(part, x):
+    """One part of a day number, the reverse of when()."""
+    if x is None or x != int(x) or not -719162 <= x <= 2932896:
+        return None
+    t = datetime.fromordinal(int(x) + 719163)
+    return date_part(part, (t.year, t.month, t.day, None, None, None))`,
+  clock: `def clock(style, x):
+    """Write a number of minutes (or seconds, for styles with S) as a clock would."""
+    if x is None or x < 0 or x > 1e12:
+        return None
+    a, b = divmod(math.floor(x + 1e-6), 60)
+    return {"HH:MM": "%02d:%02d" % (a % 24, b), "HH": "%02d" % (a % 24), "MM": "%02d" % b, "H:MM": "%d:%02d" % (a, b), "H": str(a), "M": str(b), "M:SS": "%d:%02d" % (a, b), "MM:SS": "%02d:%02d" % (a, b),
+            "HH:MM:SS": "%02d:%02d:%02d" % (a // 60, a % 60, b), "H:MM:SS": "%d:%02d:%02d" % (a // 60, a % 60, b)}[style]`,
+  test: `def test(kind, a, b, s):
+    if kind == "is":
+        return s == a
+    if kind == "has":
+        return a in s
+    if kind == "starts":
+        return s.startswith(a)
+    if kind == "ends":
+        return s.endswith(a)
+    if kind == "count":
+        return len(RE[a].findall(s)) == b
+    if kind == "split":
+        return len(s.split(a)) == b
+    if kind == "blank":
+        return trim(s) == ""
+    x = num(s)
+    if x is None:
+        x = num(nth("number", 0, s))
+    if kind == "above":
+        y = num(a)
+        if y is None:
+            y = num(nth("number", 0, a))
+        return x is not None and y is not None and x > y
+    return x is not None and (x < a if kind == "under" else x >= a)`,
+  numbers: `def numbers(*cells):
+    """The cells of a row that are numbers."""
+    return "\\t".join(c for c in cells if num(c) is not None) or None`,
+  cell: `def cell(s):
+    return s or None`,
+  join: `def join(*parts):
+    return None if None in parts else "".join(parts)`,
+};
+const PY_IMPORTS = {
+  calc: ['import math'], agg: ['import math'],
+  fmt: ['from decimal import ROUND_HALF_UP, Decimal, localcontext'],
+  readDate: ['from calendar import monthrange', 'from datetime import datetime, timedelta'], datePart: ['from datetime import datetime'],
+  when: ['from datetime import datetime'], day: ['from datetime import datetime'], clock: ['import math'],
+};
+
+return { PY, PY_IMPORTS };
+})();
+const m4 = (() => {
+// Turns a learned program into Python, JavaScript or plain English, and checks programs loaded from a file.
+const ops = m2;
+const { KINDS, DATES, DATE_PARTS, TIME_PARTS, CLOCKS } = m2;
+const { PY, PY_IMPORTS } = m5;
+
+const NEEDS = {
+  nth: ['at'], pieces: ['trim'], each: ['recase'], num: ['trim'], reword: ['trim'], strip: ['trim'],
+  readDate: ['at'], datePart: [], date: ['datePart', 'readDate'], when: ['readDate'], day: ['datePart'], clock: [], cell: [], numbers: ['num'], test: ['trim', 'num', 'nth'],
+  at: [], trim: [], chars: [], recase: [], swap: [], pad: [], calc: [], agg: [], fmt: [], join: [],
+};
+const isExpr = (x) => Array.isArray(x);
+
+function walk(ast, visit) {
+  visit(ast);
+  if (ast[0] === 'if') { for (const [cond, then] of ast[1]) { visit(['test', ...cond]); walk(then, visit); } if (ast[2]) walk(ast[2], visit); } else ast.slice(1).filter(isExpr).forEach((x) => walk(x, visit));
+}
+
+/** Everything an export needs: helper functions in dependency order, patterns and columns. */
+function needs(ast) {
+  const helpers = new Set(), kinds = new Set(), styles = new Set(), cols = new Set();
+  const add = (name) => { if (!helpers.has(name) && name in NEEDS) { NEEDS[name].forEach(add); helpers.add(name); } };
+  walk(ast, (n) => {
+    add(n[0]);
+    if (n[0] === 'nth' || n[0] === 'each') kinds.add(n[1]);
+    if (n[0] === 'each') add('chars');
+    if (n[0] === 'recase' || n[0] === 'each') kinds.add('letters');
+    if (n[0] === 'row') add('numbers');
+    if (n[0] === 'agg') kinds.add('number');
+    if (n[0] === 'reword') kinds.add('word');
+    if (n[0] === 'strip') kinds.add(n[1]);
+    if (n[0] === 'date' || n[0] === 'when') styles.add(n[1]);
+    if (n[0] === 'day') styles.add('');
+    if (n[0] === 'col') { cols.add(n[1]); add('cell'); }
+    if (n[0] === 'test') { if (n[1] === 'count') kinds.add(n[2]); kinds.add('number'); cols.add(n[4]); if (n[1] === 'above') cols.add(n[2]); }
+  });
+  return { helpers: [...helpers], kinds: [...kinds], styles: [...styles], cols: [...cols] };
+}
+
+const RESERVED = new Set(('and as assert async await break case class const continue debugger def default del delete do elif else enum except export extends false False finally for from function global ' +
+  'if implements import in instanceof interface is lambda let match new None nonlocal not null or package pass private protected public raise return self static super switch this throw true True try typeof ' +
+  'var void while with yield re math args list str int float len transform Decimal datetime RE DATE_RE DATES MONTHS DAYS arguments eval').split(' ').concat(Object.keys(NEEDS)));
+/** Function parameter names, taken from column headings where they make valid names. */
+function params(opts) {
+  const { columns = ['text'] } = opts, used = new Set(['row_number']);
+  return columns.map((name, i) => {
+    let p = String(name).normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
+    if (!/^[a-z]/.test(p) || RESERVED.has(p)) p = 'col' + (i + 1);
+    while (used.has(p)) p += '_';
+    used.add(p);
+    return p;
+  }).concat('row_number');
+}
+
+function write(ast, names, lit, row, call = (f) => f) {
+  const go = (n) => {
+    if (n[0] === 'const') return lit(n[1]);
+    if (n[0] === 'col') return `cell(${names[n[1]]})`;
+    if (n[0] === 'row') return row;
+    return `${call(n[0])}(${n.slice(1).map((x) => (isExpr(x) ? go(x) : lit(x))).join(', ')})`;
+  };
+  return go(ast);
+}
+
+const banner = (n) => `Written by followsuit from ${n === 1 ? '1 example' : `${n ?? 'your'} examples`}.`;
+
+function toPython(ast, opts = {}) {
+  const need = needs(ast), names = params(opts), width = names.length - 1;
+  const lit = (x) => (x === null ? 'None' : x === true ? 'True' : x === false ? 'False' : JSON.stringify(x).replace(/\x7f/g, '\\x7f'));
+  const pattern = (s) => JSON.stringify(s.replace(/\\u\{([0-9a-f]+)\}/g, (_, h) => '\\U' + h.padStart(8, '0')));
+  const imports = ['import re', ...new Set(need.helpers.flatMap((h) => PY_IMPORTS[h] ?? []))];
+  imports.sort((a, b) => a.startsWith('from') - b.startsWith('from') || (a < b ? -1 : 1));
+  const usesIndex = need.cols.includes(width);
+  const args = names.slice(0, usesIndex ? width + 1 : width);
+  const go = (n) => write(n, names, lit, `numbers(${names.slice(0, -1).join(', ')})`);
+  const body = [];
+  if (ast[0] === 'if') {
+    for (const [[kind, a, b, col], then] of ast[1]) body.push(`    if test(${lit(kind)}, ${kind === 'above' ? names[a] : lit(a)}, ${lit(b)}, ${names[col]}):`, `        return ${go(then)}`);
+    body.push(`    return ${ast[2] ? go(ast[2]) : 'None'}`);
+  } else body.push(`    return ${go(ast)}`);
+  const out = [`"""${banner(opts.examples)} transform() returns None for text it does not fit."""`, ...(width === 1 ? ['import sys'] : []), ...imports, ''];
+  if (need.kinds.length) out.push('RE = {', ...need.kinds.map((k) => `    ${lit(k)}: re.compile(${pattern(KINDS[k][0])}),`), '}');
+  if (need.styles.length) {
+    out.push('# pattern, then which group holds the year, month and day');
+    out.push('DATE_RE = {', ...need.styles.filter(Boolean).map((k) => `    ${lit(k)}: (re.compile(${pattern(DATES[k][0])}, re.I | re.A), ${DATES[k].slice(1, 4).join(', ')}),`), '}');
+    out.push(`MONTHS = ${JSON.stringify(ops.MONTHS.join(' '))}.split()`, 'DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()');
+  }
+  for (const h of need.helpers) out.push('', '', PY[h]);
+  out.push('', '', `def transform(${args.join(', ')}):`, ...body);
+  if (width === 1) {
+    out.push('', '', 'if __name__ == "__main__":', `    for ${usesIndex ? 'number, line in enumerate(sys.stdin, 1)' : 'line in sys.stdin'}:`,
+      `        result = transform(line.rstrip("\\r\\n")${usesIndex ? ', str(number)' : ''})`, '        print("" if result is None else result)');
+  }
+  return out.join('\n') + '\n';
+}
+
+function toJS(ast, opts = {}) {
+  const need = needs(ast), names = params(opts), width = names.length - 1, lit = (x) => JSON.stringify(x);
+  const args = names.slice(0, need.cols.includes(width) ? width + 1 : width);
+  const go = (n) => write(n, names, lit, `numbers(${names.slice(0, -1).join(', ')})`);
+  const out = [`// ${banner(opts.examples)} transform() returns null for text it does not fit.`, ''];
+  if (need.kinds.length) out.push('const RE = {', ...need.kinds.map((k) => `  ${k}: new RegExp(${lit(KINDS[k][0])}, 'gu'),`), '};');
+  if (need.styles.length) {
+    out.push('// pattern, then which group holds the year, month and day');
+    out.push('const DATES = {', ...need.styles.filter(Boolean).map((k) => `  ${k}: ${lit(DATES[k].slice(0, 4))},`), '};');
+    out.push('const DATE_RE = Object.fromEntries(Object.entries(DATES).map(([k, v]) => [k, new RegExp(v[0], \'gi\')]));');
+    out.push(`const MONTHS = ${lit(ops.MONTHS)};`, `const DAYS = ${lit(ops.DAYS)};`);
+  }
+  for (const h of need.helpers) out.push('', ops[h].toString());
+  out.push('', `export function transform(${args.join(', ')}) {`);
+  if (ast[0] === 'if') {
+    for (const [[kind, a, b, col], then] of ast[1]) out.push(`  if (test(${lit(kind)}, ${kind === 'above' ? names[a] : lit(a)}, ${lit(b)}, ${names[col]})) return ${go(then)};`);
+    out.push(`  return ${ast[2] ? go(ast[2]) : 'null'};`);
+  } else out.push(`  return ${go(ast)};`);
+  return out.concat('}').join('\n') + '\n';
+}
+
+// ---- Plain English ----
+const NAMED = { ' ': 'space', ',': 'comma', '.': 'dot', '-': 'dash', '_': 'underscore', '/': 'slash', '\\': 'backslash', ':': 'colon', ';': 'semicolon', '\t': 'tab', '"': 'double quote', "'": 'apostrophe', '|': 'bar', '@': '@ sign', '#': '# sign' };
+const quote = (s) => `“${s}”`;
+const mark = (s) => NAMED[s] ?? quote(s);
+const ORD = ['first', 'second', 'third'];
+const ordinal = (n) => ORD[n - 1] ?? n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+const place = (k) => (k >= 0 ? ordinal(k + 1) : k === -1 ? 'last' : `${ordinal(-k)}-to-last`);
+const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const amount = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 10 });
+const CASES = { lower: 'in lower case', upper: 'in UPPER CASE', title: 'in Title Case', sentence: 'with only the first letter capital', first: 'with its first letter capital' };
+const PART = { yyyy: 'year', yy: 'two-digit year', MMMM: 'month name', MMM: 'short month name', MM: 'two-digit month', M: 'month number', dd: 'two-digit day', d: 'day', do: 'day with st/nd/rd/th', Q: 'quarter', EEEE: 'weekday', EEE: 'short weekday',
+  HH: 'two-digit hour (24-hour)', H: 'hour (24-hour)', hh: 'two-digit hour (12-hour)', h: 'hour (12-hour)', mm: 'minutes', ss: 'seconds', AM: 'AM or PM' };
+
+/** Plain-English steps: [{ when: string | null, parts: [string] }]. */
+function explain(ast, opts = {}) {
+  const { columns = ['text'] } = opts;
+  const colName = (i) => (i >= columns.length ? 'the row number' : columns.length === 1 ? 'the text' : quote(columns[i]));
+  const say = (n) => {
+    const x = n.at(-1), whole = isExpr(x) && x[0] === 'col', inner = isExpr(x) ? say(x) : '';
+    const of = whole && columns.length === 1 ? '' : ` of ${inner}`;
+    switch (n[0]) {
+      case 'const': return n[1] === '' ? 'nothing' : `the fixed text ${quote(n[1])}`;
+      case 'col': return colName(n[1]);
+      case 'row': return 'the row';
+      case 'nth': return `the ${place(n[2])} ${KINDS[n[1]][1]}${of}`;
+      case 'pieces': {
+        const [, sep, i, j] = n, m = mark(sep), from = whole && columns.length === 1 ? '' : ` in ${inner}`;
+        if (i === 0 && j === 0) return `what comes before the first ${m}${from}`;
+        if (i === -1 && j === -1) return `what comes after the last ${m}${from}`;
+        if (i > 0 && j === -1) return `everything after the ${ordinal(i)} ${m}${from}`;
+        if (i === 0 && j < -1) return `everything before the ${place(j + 1)} ${m}${from}`;
+        if (i === j) return `the ${place(i)} piece${of}, split at each ${m}`;
+        return i === 0 ? `the first ${j + 1} pieces${of}, split at each ${m}` : `the last ${-i} pieces${of}, split at each ${m}`;
+      }
+      case 'chars': {
+        const [, i, j] = n;
+        if (i === 0 && j > 0) return `the first ${j === 1 ? 'character' : plural(j, 'character')} of ${inner}`;
+        if (i === 0) return `${inner} without its last ${j === -1 ? 'character' : plural(-j, 'character')}`;
+        if (j === null) return i < 0 ? `the last ${i === -1 ? 'character' : plural(-i, 'character')} of ${inner}` : `${inner} without its first ${i === 1 ? 'character' : plural(i, 'character')}`;
+        if (i < 0) return j === i + 1 ? `character ${-i} from the end of ${inner}` : `characters ${-i} to ${-j + 1} from the end of ${inner}`;
+        return j === i + 1 ? `character ${i + 1} of ${inner}` : `characters ${i + 1} to ${j} of ${inner}`;
+      }
+      case 'recase': return `${inner}, ${CASES[n[1]]}`;
+      case 'each': {
+        const [, kind, take, mode, order, glue] = n;
+        const bits = [`every ${KINDS[kind][1]}${of}`];
+        if (take) bits.push(take === 1 ? 'first letter only' : `first ${take} letters only`);
+        if (order === 'camel') bits.push('in camelCase'); else if (mode) bits.push(CASES[mode]);
+        if (order === 'reversed') bits.push('in reverse order');
+        if (order === 'sorted') bits.push('sorted');
+        if (order === 'unique') bits.push('without repeats');
+        return `${bits.join(', ')}, ${glue ? `joined by ${mark(glue)}` : 'run together'}`;
+      }
+      case 'reword': return n[2] ? `${inner} with the word ${quote(n[1])} changed to ${quote(n[2])}` : `${inner} without the word ${quote(n[1])}`;
+      case 'strip': return `${inner} with every ${KINDS[n[1]][1]} removed`;
+      case 'when': return `the ${n[2] ? `${place(n[2])} ` : ''}${n[1] === 'time' ? 'time' : 'date'} in ${inner}${/^(mdy|dmy)$/.test(n[1]) ? ` (${DATES[n[1]][4]})` : ''}`;
+      case 'day': return `the ${PART[n[1]]} of (${inner}${JSON.stringify(x).split('"when"').length === 2 ? ' days' : ''})`;
+      case 'clock': return `${inner}, ${{ H: 'as whole hours', M: 'as the minutes left over' }[n[1]] ?? `written as ${n[1].toLowerCase()}`}`;
+      case 'swap': return n[2] ? `${inner} with every ${mark(n[1])} changed to ${mark(n[2])}` : `${inner} with every ${mark(n[1])} removed`;
+      case 'pad': return n[1] === 1 ? `${inner} without leading zeros` : `${inner}, padded with zeros to ${n[1]} digits`;
+      case 'num': return inner;
+      case 'fmt': return `${inner}${n[1] < 0 ? '' : n[1] ? `, to ${plural(n[1], 'decimal')}` : ', as a whole number'}${n[2] === '+' ? ', with a plus or minus sign' : n[2] ? ', with thousands commas' : ''}`;
+      case 'calc': {
+        if (n[2][0] === 'when' && n[2][1] === 'time' && n[3] > 720) return `${say(n[2])} minus ${plural(1440 - n[3], 'minute')}`; // times wrap at midnight
+        const side = (y) => (y[0] === 'calc' ? `(${say(y)})` : say(y));
+        return `${side(n[2])} ${{ '+': 'plus', '-': 'minus', '*': 'times', '/': 'divided by' }[n[1]]} ${isExpr(n[3]) ? side(n[3]) : amount(n[3])}`;
+      }
+      case 'agg': return `the ${{ sum: 'total', avg: 'average', min: 'smallest', max: 'largest', count: 'count' }[n[1]]} of the numbers in ${inner}`;
+      case 'date': {
+        const what = n[1] === 'time' ? 'time' : 'date', from = whole && columns.length === 1 ? '' : ` in ${inner}`;
+        return `the ${PART[n[3]]} of the ${n[2] ? 'second ' : ''}${what}${from}${n[1] === 'time' ? '' : ` (${DATES[n[1]][4]})`}`;
+      }
+    }
+    return n[0];
+  };
+  const parts = (n) => (n[0] === 'join' ? n.slice(1).map(say) : [say(n)]);
+  if (ast[0] !== 'if') return [{ when: null, parts: parts(ast) }];
+  const cond = ([kind, a, b, c]) => {
+    const s = colName(c);
+    switch (kind) {
+      case 'is': return `${s} is ${quote(a)}`;
+      case 'has': return `${s} contains ${quote(a)}`;
+      case 'starts': return `${s} starts with ${quote(a)}`;
+      case 'ends': return `${s} ends with ${quote(a)}`;
+      case 'blank': return `${s} is blank`;
+      case 'count': return b ? `${s} has exactly ${b} ${KINDS[a][b === 1 ? 1 : 2]}` : `${s} has no ${KINDS[a][2]}`;
+      case 'split': return b === 1 ? `${s} has no ${mark(a)}` : `${s} has exactly ${plural(b - 1, mark(a))}`;
+      case 'above': return `the number in ${s} is more than the number in ${colName(a)}`;
+      case 'under': return `the number in ${s} is under ${amount(a)}`;
+      default: return `the number in ${s} is ${amount(a)} or more`;
+    }
+  };
+  const out = ast[1].map(([c, then]) => ({ when: `When ${cond(c)}`, parts: parts(then) }));
+  return ast[2] ? [...out, { when: 'Otherwise', parts: parts(ast[2]) }] : out;
+}
+
+// ---- Programs loaded from a file ----
+const int = (x) => Number.isInteger(x) && Math.abs(x) < 1e6, str = (x) => typeof x === 'string', oneOf = (...l) => (x) => l.includes(x);
+const kind = (x) => Object.hasOwn(KINDS, x), finite = (x) => typeof x === 'number' && Number.isFinite(x);
+const modes = ['lower', 'upper', 'title', 'sentence', 'first'];
+const text = 'text', number = 'number';
+const RULES = {
+  const: [text, str], col: [text, (x) => int(x) && x >= 0], row: [text], nth: [text, kind, int, text], pieces: [text, (x) => str(x) && x !== '', int, int, text],
+  chars: [text, int, (x) => x === null || int(x), text], recase: [text, oneOf(...modes), text],
+  each: [text, kind, (x) => int(x) && x >= 0, oneOf('', ...modes), oneOf('', 'camel', 'reversed', 'sorted', 'unique'), str, text],
+  swap: [text, (x) => str(x) && x !== '', str, text], pad: [text, (x) => int(x) && x > 0 && x < 1000, text], num: [number, text],
+  calc: [number, oneOf('+', '-', '*', '/'), number, (x) => finite(x) || fits(x, number)], agg: [number, oneOf('sum', 'avg', 'min', 'max', 'count'), text],
+  reword: [text, (x) => str(x) && x !== '', str, text], strip: [text, kind, text], when: [number, (x) => Object.hasOwn(DATES, x), int, text],
+  day: [text, oneOf(...DATE_PARTS), number], clock: [text, oneOf(...CLOCKS), number],
+  fmt: [text, (x) => int(x) && x >= -1 && x <= 20, oneOf(true, false, '+'), number], date: [text, (x) => Object.hasOwn(DATES, x), int, oneOf(...DATE_PARTS, ...TIME_PARTS), text],
+};
+function fits(n, want) {
+  if (!isExpr(n)) return false;
+  if (n[0] === 'join') return want === text && n.length > 1 && n.slice(1).every((x) => fits(x, text));
+  if (!Object.hasOwn(RULES, n[0])) return false;
+  const [gives, ...args] = RULES[n[0]];
+  return gives === want && n.length === args.length + 1 && args.every((a, i) => (typeof a === 'string' ? fits(n[i + 1], a) : a(n[i + 1])));
+}
+const isCond = (c) => isExpr(c) && c.length === 4 && int(c[3]) && c[3] >= 0 && (
+  c[0] === 'blank' || (['is', 'has', 'starts', 'ends'].includes(c[0]) && str(c[1])) || (c[0] === 'count' && kind(c[1]) && int(c[2])) ||
+  (c[0] === 'split' && str(c[1]) && c[1] !== '' && int(c[2])) || (['under', 'over'].includes(c[0]) && finite(c[1])) || (c[0] === 'above' && int(c[1]) && c[1] >= 0));
+
+/** True if a value read from a file is a well-formed program, so it is safe to run and to export. */
+function checkProgram(ast) {
+  if (isExpr(ast) && ast[0] === 'if') {
+    return ast.length === 3 && isExpr(ast[1]) && ast[1].every((b) => isExpr(b) && b.length === 2 && isCond(b[0]) && fits(b[1], text)) && (ast[2] === null || fits(ast[2], text));
+  }
+  return fits(ast, text);
+}
+
+return { toPython, toJS, explain, checkProgram };
+})();
+const m1 = (() => {
+// learn(): from a few worked examples to a program, its results on every row, and the rows it is unsure about.
+const { RE, check, run, test, trim, num, nth } = m2;
+const { synth } = m3;
+
+
+
+
+const SAMPLE = 150;     // rows without examples that inform the ranking
+const HEAT = 1;          // how fast a program loses its vote as its cost rises
+const SURE = 0.8;        // share of the vote a result needs to count as sure
+const LONGEST = 4000;   // characters in a row to learn from; longer rows still get results
+const NEW_BRANCH = 2;   // extra cost of adding a condition
+
+const shape = (row) => row.map((s) => s.replace(/\p{Lu}+/gu, 'A').replace(/\p{Ll}+/gu, 'a').replace(/[0-9]+/g, '0')).join('\t');
+const exactShape = (row) => row.map((s) => s.replace(/\p{Lu}/gu, 'A').replace(/\p{Ll}/gu, 'a').replace(/[0-9]/g, '0')).join('\t');
+
+function pickSample(rows, taken) {
+  const free = rows.map((_, i) => i).filter((i) => !taken.has(i) && rows[i].some((c) => trim(c)) && rows[i].reduce((n, c) => n + c.length, 0) <= LONGEST);
+  if (free.length <= SAMPLE) return free.map((i) => rows[i]);
+  const picked = new Set();
+  // One of each layout first, then one of each length, so that rare rows have a say in which rules differ.
+  for (const [look, most] of [[shape, SAMPLE / 2], [exactShape, (SAMPLE * 3) / 4]]) {
+    const seen = new Set();
+    for (const i of free) {
+      if (picked.size >= most) break;
+      const s = look(rows[i]);
+      if (!seen.has(s)) { seen.add(s); picked.add(i); }
+    }
+  }
+  for (let k = 0; picked.size < SAMPLE && k < free.length; k++) picked.add(free[Math.floor((k * 0.6180339887) % 1 * free.length)]);
+  return [...picked].map((i) => rows[i]);
+}
+
+/** Conditions that hold for every row in `yes` and none in `no`, cheapest first. */
+function conditions(yes, no, sample, labels) {
+  const found = [], width = yes[0].length - 1; // the last cell is the row number
+  const cell = (r, c) => r[c] ?? '';
+  for (let c = 0; c < width; c++) {
+    const a = yes.map((r) => cell(r, c)), b = no.map((r) => cell(r, c)), s = a[0];
+    const figures = [...a, ...b].every((v) => num(v) !== null);
+    const add = (cost, kind, x, y = null) => {
+      if (figures && !['is', 'under', 'over'].includes(kind)) cost += 1.5; // numbers are compared, not spelled
+      if (a.every((v) => test(kind, x, y, v)) && !b.some((v) => test(kind, x, y, v))) found.push({ cond: [kind, x, y, c], cost: cost + c * 0.05 });
+    };
+    const kinds = sample.length ? new Set(sample.map((r) => cell(r, c))).size / sample.length : 1;
+    add(0.6, 'blank', null);
+    if (s) add(kinds < 0.35 ? 0.7 : labels && s.length < 25 && num(s) === null ? 1.1 : 2.6, 'is', s);
+    if (labels && kinds >= 0.35 && num(s) !== null) labels = false;
+    const words = [...new Set(s.match(/[\p{L}\p{M}0-9]+/gu) ?? [])], marks = [...new Set(s.match(/[^\p{L}\p{M}0-9\s]/gu) ?? [])];
+    const usual = (w) => (sample.length ? sample.filter((r) => cell(r, c).includes(w)).length / sample.length : 1);
+    for (const w of words) if (w.length > 1) add(1.3 + (usual(w) > 0.04 ? 0 : 0.6) + (/^[0-9]+$/.test(w) ? 0.6 : 0), 'has', w);
+    for (const m of marks) add(1, 'has', m);
+    if (words[0] && s.startsWith(words[0])) add(1.5 + (usual(words[0]) > 0.04 ? 0 : 0.6), 'starts', words[0]);
+    if (words.length && s.endsWith(words.at(-1))) add(1.5 + (usual(words.at(-1)) > 0.04 ? 0 : 0.6), 'ends', words.at(-1));
+    if (/^[^\p{L}\p{M}0-9\s]/u.test(s)) add(1.2, 'starts', s[0]);
+    if (/[^\p{L}\p{M}0-9\s]$/u.test(s)) add(1.2, 'ends', s.at(-1));
+    for (const kind of ['word', 'digits', 'letters', 'capital', 'number', 'email', 'url', 'ip', 'money', 'code', 'day']) {
+      const n = (s.match(RE[kind]) || []).length;
+      add((n ? 1.2 : 1.35) + (kind === 'word' ? 0 : 0.15) + 0.03 * n, 'count', kind, n);
+    }
+    for (const m of new Set(s.match(/[^\p{L}\p{M}0-9]/gu) ?? [])) add(1.3, 'split', m, s.split(m).length);
+    const size = (t) => num(t) ?? num(nth('number', 0, t) ?? '');
+    const x = a.map(size), y = b.map(size);
+    if (y.length && [...x, ...y].every((v) => v !== null)) {
+      const vague = a.some((t) => num(t) === null) ? 1.2 : 0;
+      const [lo, hi, LO, HI] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)];
+      // Where the line falls between two examples is a guess, so try both ends and the roundest value between.
+      const between = (p, q) => {
+        const step = 10 ** Math.floor(Math.log10(q - p) + 1e-9), mid = Math.round((p + q) / 2 / step) * step;
+        return [...new Set([mid > p && mid <= q ? mid : q, q, Number.isInteger(p) && Number.isInteger(q) ? p + 1 : Number((p + step / 10).toPrecision(6))])].filter((t) => t > p && t <= q);
+      };
+      if (hi < LO) between(hi, LO).forEach((t, i) => add(1.5 + vague + i * 0.15, 'under', t));
+      if (lo > HI) between(HI, lo).forEach((t, i) => add(1.5 + vague + i * 0.15, 'over', t));
+    }
+  }
+  const value = (r, c) => num(cell(r, c));
+  for (let c = 0; c < width; c++) for (let d = 0; d < width; d++) {
+    const cond = ['above', d, null, c];
+    if (c !== d && [...yes, ...no].every((r) => value(r, c) !== null && value(r, d) !== null) && yes.every((r) => check(cond, r)) && !no.some((r) => check(cond, r))) found.push({ cond, cost: 1.4 });
+  }
+  return found.sort((p, q) => p.cost - q.cost).slice(0, 60);
+}
+
+const isText = (ast) => ast[0] === 'const';
+
+/** Branches of one rule tend to share parts, so prefer programs built from parts the other branches use too. */
+function agree(groups) {
+  const partsOf = (p) => (p.ast[0] === 'join' ? p.ast.slice(1) : [p.ast]).filter((x) => !isText(x)).map((x) => JSON.stringify(x));
+  const used = groups.map((g) => new Set(g.list.slice(0, 8).flatMap(partsOf)));
+  return groups.map((g, i) => ({ ids: g.ids, list: g.list.map((p) => {
+    const parts = partsOf(p), shared = parts.filter((x) => used.some((u, k) => k !== i && u.has(x))).length;
+    return { ast: p.ast, cost: p.cost - 0.5 * shared };
+  }).sort((a, b) => a.cost - b.cost) }));
+}
+
+/** Put groups of examples in order and find a condition for each. Returns programs with costs, best first. */
+function branches(groups, exs, sample) {
+  groups = agree(groups);
+  let best = null;
+  const tries = groups.length <= 4 ? groups.map((_, i) => i) : [groups.reduce((m, g, i) => (g.ids.length > groups[m].ids.length ? i : m), 0)];
+  for (const last of tries) {
+    const order = [...groups.filter((_, i) => i !== last), groups[last]];
+    // When every branch is fixed text (M -> Male, F -> Female) a new value must not fall into the last one.
+    let closed = groups.every((g) => isText(g.list[0].ast) && g.list[0].ast[1] !== '');
+    const steps = [];
+    let cost = 0, ok = true;
+    for (let i = 0; i < order.length && ok; i++) {
+      if (i === order.length - 1) {
+        closed &&= steps.every((s) => ['is', 'has', 'starts', 'ends'].includes(s[0].cond[0]));
+        if (!closed) break;
+      }
+      const g = order[i], later = order.slice(i + 1), prog = g.list[0].ast;
+      const conds = conditions(g.ids.map((k) => exs[k].row), order.filter((h) => (closed ? h !== g : later.includes(h))).flatMap((h) => h.ids.map((k) => exs[k].row)), sample, closed);
+      // A condition is suspect if it sends rows to a branch that cannot handle them.
+      for (const c of conds) {
+        let bad = 0;
+        for (const row of sample) {
+          const yes = check(c.cond, row);
+          if (yes ? run(prog, row) === null : later.length && run(prog, row) !== null && later.every((h) => run(h.list[0].ast, row) === null)) bad++;
+        }
+        c.cost += sample.length ? (3 * bad) / sample.length : 0;
+      }
+      conds.sort((a, b) => a.cost - b.cost);
+      if (!conds.length) ok = false;
+      else { steps.push(conds); cost += conds[0].cost; }
+    }
+    if (ok && (!best || cost < best.cost)) best = { order, steps, cost, closed };
+  }
+  if (!best) return [];
+  const { order, steps, closed } = best;
+  const build = (conds, progs) => ['if', steps.map((_, i) => [conds[i], progs[i]]), closed ? null : progs.at(-1)];
+  const conds = steps.map((s) => s[0].cond), progs = order.map((g) => g.list[0].ast);
+  const base = best.cost + order.reduce((s, g) => s + g.list[0].cost, 0) + NEW_BRANCH * (order.length - 1);
+  const out = [{ ast: build(conds, progs), cost: base }];
+  steps.forEach((s, i) => s.slice(1, 7).forEach((c) => out.push({ ast: build(conds.with(i, c.cond), progs), cost: base + c.cost - s[0].cost })));
+  order.forEach((g, i) => g.list.slice(1, 12).forEach((p) => out.push({ ast: build(conds, progs.with(i, p.ast)), cost: base + p.cost - g.list[0].cost })));
+  return out.sort((a, b) => a.cost - b.cost);
+}
+
+function search(exs, sample, opts) {
+  const memo = new Map();
+  const solve = (ids) => {
+    const key = ids.join();
+    if (!memo.has(key)) memo.set(key, synth(ids.map((i) => exs[i]), sample, { ...opts, weight: ids.length === exs.length ? 1 : 0.3 }));
+    return memo.get(key);
+  };
+  const ids = exs.map((_, i) => i), whole = solve(ids);
+  if (exs.length === 1 || whole[0]?.cost <= NEW_BRANCH + 1) return whole; // branches cannot be cheaper than that
+  const alone = ids.map((i) => solve([i])[0]?.cost ?? Infinity);
+  const [a, b] = [...alone].sort((x, y) => x - y);
+  if (whole.length && whole[0].cost <= a + b + NEW_BRANCH + 1) return whole;
+
+  const group = (order) => {
+    const groups = [];
+    for (const i of order) {
+      let pick = null, least = alone[i] + (groups.length ? NEW_BRANCH + 1 : 0);
+      for (const g of groups) {
+        const list = solve([...g.ids, i].sort((x, y) => x - y));
+        if (list.length && list[0].cost - g.list[0].cost <= least) { least = list[0].cost - g.list[0].cost; pick = { g, list }; }
+      }
+      if (pick) { pick.g.ids = [...pick.g.ids, i].sort((x, y) => x - y); pick.g.list = pick.list; } else if (solve([i]).length) groups.push({ ids: [i], list: solve([i]) }); else return null;
+    }
+    return groups;
+  };
+  let found = whole;
+  for (const order of exs.length > 2 ? [ids, [...ids].reverse()] : [ids]) {
+    const groups = group(order);
+    if (!groups || groups.length < 2 || groups.length > 40) continue;
+    let list = branches(groups, exs, sample);
+    if (!list.length) list = branches(ids.map((i) => ({ ids: [i], list: solve([i]) })), exs, sample);
+    if (list.length && (!found.length || list[0].cost < found[0].cost)) found = list;
+  }
+  return found;
+}
+
+/** Which values of an unused column to ask about: all in a short list, the smallest and largest in a long one, and none if it numbers the rows. */
+function risky(c, sample) {
+  const values = sample.map((r) => num(r[c])).filter((v) => v !== null);
+  if (values.length >= 10 && values.every(Number.isInteger) && new Set(values).size === values.length) return () => false;
+  const [lo, hi] = [Math.min(...values), Math.max(...values)];
+  return values.length <= 20 ? () => true : (v) => v !== null && (v <= lo || v >= hi);
+}
+
+/** Which rows rest on too little evidence to call sure, whatever the vote says. */
+function thin(ast, exs, sample) {
+  exs = [...new Map(exs.map((e) => [e.row.slice(0, -1).join('\u0001'), e])).values()]; // the same row twice is one piece of evidence
+  if (ast[0] !== 'if') {
+    // One example whose answer is mostly fixed text says little about the other rows.
+    const fixed = (ast[0] === 'join' ? ast.slice(1) : [ast]).filter(isText).map((p) => p[1]).join(' ');
+    const guess = exs.length === 1 && (isText(ast) || (/[0-9]/.test(fixed) && exs[0].row.slice(0, -1).some((c) => /[0-9]/.test(c))));
+    // Scaling such as 1500 -> 1.5K tends to change unit for much larger or smaller numbers.
+    const size = (row) => row.slice(0, -1).map((c) => Math.floor(num(c) ?? num(nth('number', 0, c) ?? '') ?? 0).toString().length);
+    const scaled = /\["calc","\/",\["num",.*,1[0-9]{3,}\]/.test(JSON.stringify(ast)), sizes = exs.map((e) => size(e.row));
+    // Typed words such as "OK" may depend on a column the rule does not look at, most of all one with numbers.
+    const [first] = exs, uses = JSON.stringify(ast), spare = exs.length === 1 && /\p{L}{2}/u.test(fixed) ? first.row.slice(0, -1).map((_, c) => c).filter((c) => !uses.includes(`["col",${c}]`) && num(first.row[c]) !== null).map((c) => [c, risky(c, sample)]) : [];
+    return (row) => guess || spare.some(([c, risk]) => row[c] !== first.row[c] && risk(num(row[c]))) || (scaled && sizes.every((s) => s.some((n, i) => Math.abs(n - size(row)[i]) > 1)));
+  }
+  // With three or more branches, one that only a single example supports may have the wrong condition.
+  const branch = (row) => ast[1].findIndex(([cond]) => check(cond, row));
+  const support = new Map();
+  for (const e of exs) support.set(branch(e.row), (support.get(branch(e.row)) ?? 0) + 1);
+  const total = ast[1].length + (ast[2] ? 1 : 0);
+  // A limit such as "under 10" lies somewhere between two examples, so numbers between those two could go either way.
+  const gaps = ast[1].map(([cond], i) => {
+    if (cond[0] !== 'under' && cond[0] !== 'over') return null;
+    const value = (row) => num(row[cond[3]]), here = exs.filter((e) => { const b = branch(e.row); return b < 0 || b >= i; });
+    const [yes, no] = [true, false].map((want) => here.filter((e) => check(cond, e.row) === want).map((e) => value(e.row)).filter((v) => v !== null));
+    return cond[0] === 'under' ? (v) => v > Math.max(...yes) && v < Math.min(...no) : (v) => v < Math.min(...yes) && v > Math.max(...no);
+  });
+  // "Otherwise" was learned from some examples. A row without the telling word they share may be a new case, such as "maybe" after yes and no.
+  const words = (row) => new Set(row.slice(0, -1).flatMap((c) => c.match(RE.word) ?? [])), seen = new Map();
+  for (const r of sample) for (const w of words(r)) seen.set(w, (seen.get(w) ?? 0) + 1);
+  const rest = exs.filter((e) => branch(e.row) < 0).map((e) => words(e.row));
+  const telling = rest.length ? [...rest[0]].filter((w) => seen.get(w) > sample.length * 0.04 && rest.every((s) => s.has(w))) : [];
+  if (rest.length === 1 && telling.length > 1) telling.length = 0; // no way to tell which of them matters
+  return (row) => {
+    const b = branch(row);
+    if (b < 0 && telling.length) { const has = words(row); if (telling.some((w) => !has.has(w))) return true; }
+    if (total > 2 && support.get(b) === 1 && ast[1][b]?.[0][0] !== 'is') return true;
+    return gaps.some((inGap, i) => { const v = inGap && (b < 0 || b >= i) ? num(row[ast[1][i][0][3]]) : null; return v !== null && inGap(v); });
+  };
+}
+
+/**
+ * rows: strings, or lists of cells. examples: { rowNumber: wantedOutput } counting from 0.
+ * Returns { program, programs, results, ask, unsure, error }:
+ *   results[i] = { out, sure, options, given }   out is null when the program does not apply
+ *   ask        = the row whose answer would teach the most, or null
+ */
+function learn(rows, examples, opts = {}) {
+  const table = rows.map((r) => (Array.isArray(r) ? r.map((c) => String(c ?? '')) : [String(r)]));
+  const width = table.reduce((m, r) => Math.max(m, r.length), 1);
+  opts = { ...opts, indexCol: width };
+  table.forEach((r, i) => { while (r.length < width) r.push(''); r.push(String(i + 1)); });
+  const given = new Map(Object.entries(examples).map(([k, v]) => [Number(k), String(v)]).filter(([k]) => table[k]));
+  const blank = (row) => row.slice(0, width).every((c) => !trim(c));
+  const fail = (error, more) => ({ program: null, programs: [], error, ...more, ask: null, unsure: 0,
+    results: table.map((_, i) => ({ out: given.get(i) ?? null, sure: given.has(i), options: [], given: given.has(i) })) });
+  if (!given.size) return fail('none');
+
+  const exs = [], blanks = [], seen = new Map();
+  let clash = null;
+  for (const [i, out] of given) {
+    const key = table[i].slice(0, width).join('\u0001'), before = seen.get(key);
+    if (before && before.out !== out) clash = [before.i, i];
+    seen.set(key, { i, out });
+    (blank(table[i]) && !out ? blanks : exs).push({ row: table[i], out });
+  }
+  if (!exs.length) return fail('none');
+  const long = [...given.keys()].find((i) => table[i].reduce((n, c) => n + c.length, 0) > LONGEST || given.get(i).length > LONGEST);
+  if (long !== undefined) return fail('long', { rows: [long] });
+  const sample = pickSample(table, given);
+  let found = search(exs, sample, opts);
+  // Blank rows usually come out blank by themselves. Only a rule that writes something there has to learn not to.
+  if (found.length && blanks.some((e) => run(found[0].ast, e.row))) { exs.push(...blanks); found = search(exs, sample, opts); }
+  if (!found.length) return clash ? fail('conflict', { rows: clash }) : fail('unsolved');
+  const doubtful = thin(found[0].ast, exs, sample);
+
+  // Every plausible program votes on every row. Rows where the vote is split are the ones to ask about.
+  const programs = [], byAst = new Set();
+  for (const p of found) {
+    const vote = Math.exp((found[0].cost - p.cost) / HEAT), key = JSON.stringify(p.ast);
+    if (vote < 0.03 || byAst.has(key)) continue;
+    byAst.add(key);
+    programs.push({ ast: p.ast, vote });
+  }
+  const groups = new Map();
+  const results = table.map((row, i) => {
+    if (given.has(i)) return { out: given.get(i), sure: true, options: [], given: true };
+    const out = run(programs[0].ast, row), votes = new Map();
+    if (blank(row)) {
+      if (!out || blanks.length || exs.some((e) => blank(e.row))) return { out: out ?? '', sure: true, options: [], given: false };
+      votes.set('', programs[0].vote); // nothing has shown what a blank row should become
+    }
+    for (const p of programs) { const v = p === programs[0] ? out : run(p.ast, row); if (v !== null) votes.set(v, (votes.get(v) ?? 0) + p.vote); }
+    let total = 0;
+    for (const v of votes.values()) total += v;
+    const share = out === null ? 0 : votes.get(out) / total;
+    if (share >= SURE && !doubtful(row)) return { out, sure: true, options: [], given: false };
+    const options = [...votes].filter(([v, n]) => v === out || n > 0.04 * total).sort((p, q) => (q[0] === out) - (p[0] === out) || q[1] - p[1]).slice(0, 5).map(([v]) => v);
+    const key = shape(row.slice(0, width)), g = groups.get(key) ?? { n: 0, i, least: 2 };
+    g.n++;
+    if (share < g.least) { g.least = share; g.i = i; }
+    groups.set(key, g);
+    return { out, sure: false, options, given: false };
+  });
+  let ask = null, top = 0, unsure = 0;
+  for (const g of groups.values()) {
+    unsure += g.n;
+    const worth = (1.1 - g.least) * Math.log(1.7 + g.n);
+    if (worth > top) { top = worth; ask = g.i; }
+  }
+  return { program: programs[0].ast, programs, results, ask, unsure, error: null };
+}
+
+return { run: m2.run, toJS: m4.toJS, toPython: m4.toPython, explain: m4.explain, checkProgram: m4.checkProgram, learn };
+})();
+const m0 = (() => {
+const { explain, learn, toJS, toPython } = m1;
+
+self.onmessage = ({ data: { rows, examples, heads } }) => {
+  const result = learn(rows, examples), single = heads.length === 1 && heads[0] === 'text';
+  let code = null;
+  if (result.program) {
+    const opts = { columns: single ? ['text'] : heads, examples: Object.keys(examples).length };
+    code = { steps: explain(result.program, opts), py: toPython(result.program, opts), js: toJS(result.program, opts), rule: JSON.stringify({ followsuit: 1, columns: opts.columns, program: result.program }) + '\n' };
+  }
+  delete result.programs;
+  self.postMessage({ result, code });
+};
+
+return {  };
+})();</script>
+<script type="module">
+const m1 = (() => {
+/** Split CSV or TSV text into rows. Quoted cells may hold separators, line breaks and "" for a quote. Blank lines are skipped, unless there is only one column. */
+function parseCSV(text, sep = sniff(text)) {
+  const rows = [];
+  let row = [], cell = '', quoted = false, i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
+  const endRow = () => { row.push(cell); cell = ''; if (row.length > 1 || row[0] !== '' || rows[0]?.length === 1) rows.push(row); row = []; };
+  for (; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+    } else if (c === '"' && cell === '') quoted = true;
+    else if (c === sep) { row.push(cell); cell = ''; } else if (c === '\n') endRow();
+    else if (c !== '\r' || text[i + 1] !== '\n') cell += c;
+  }
+  if (quoted) throw new Error(`Row ${rows.length} has a quote that is never closed.`);
+  if (cell !== '' || row.length) endRow();
+  return rows;
+}
+
+/** The separator the first line uses most, ignoring quoted text. */
+function sniff(text) {
+  const line = text.replace(/"(?:[^"]|"")*"/g, '').split('\n', 1)[0];
+  return [',', '\t', ';', '|'].map((s) => [s, line.split(s).length]).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function writeCSV(rows, sep = ',', eol = '\n') {
+  const cell = (s) => (s.includes(sep) || /["\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  return rows.map((r) => r.map(cell).join(sep) + eol).join('');
+}
+
+return { parseCSV, sniff, writeCSV };
+})();
+const m0 = (() => {
+const { parseCSV, sniff, writeCSV } = m1;
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const PAGE = 200;
+
+const SAMPLES = {
+  Names: ['Smith, A.', ['Ann Smith', 'Bob Jones', 'Cy B. Lee', 'Dee Ray', 'Eve Marie Fox', 'Raj Patel']],
+  Dates: ['Fri 14 Mar', ['2025-03-14', '2025-04-02', '2024-12-25', '2025-01-01', '2025-11-30']],
+  'Log lines': ['ann: 230 ms', ['2025-01-03 12:44:01 INFO user=ann path=/home took 230ms', '2025-01-03 12:44:07 WARN user=bob path=/cart took 1841ms', '2025-01-03 12:45:22 INFO user=cy path=/ took 12ms', '2025-01-03 12:46:10 ERROR user=dee path=/pay/4 took 30001ms']],
+  'Order lines': ['3 × Mug = $25.50', ['item\tqty\tprice', 'Mug\t3\t8.50', 'Notebook\t10\t4.25', 'Desk lamp\t2\t39.00', 'Pen\t144\t0.35']],
+  'Code names': ['user_first_name', ['userFirstName', 'createdAt', 'orderLineItems', 'httpStatusCode', 'isActive']],
+  'Phone numbers': ['415-555-0132', ['(415) 555-0132', '212.555.0187', '+1 646 555 0101', '7185550199', '1-303-555-0170']],
+};
+
+let raw = '', sep = ',', tableFile = '', name = 'results';
+let heads = [], rows = [], examples = {}, result = null, code = null, shown = PAGE, painted = new Map();
+
+// ---- The engine runs in a worker so typing never stutters ----
+const worker = new Worker(URL.createObjectURL(new Blob([$('engine').textContent], { type: 'text/javascript' })));
+let busy = false, queued = false, version = 0, slow = 0;
+const idle = []; // called once the engine has caught up
+function relearn() {
+  if (busy) { queued = true; return; }
+  if (!Object.keys(examples).length) { result = code = null; paint(); return; }
+  busy = true;
+  $('status').className = '';
+  slow = setTimeout(() => { $('status').textContent = 'Working…'; }, 250);
+  const sent = version;
+  worker.onmessage = ({ data }) => {
+    clearTimeout(slow);
+    busy = false;
+    if (queued) { queued = false; relearn(); } else {
+      if (sent === version) ({ result, code } = data);
+      paint();
+    }
+    if (!busy) idle.splice(0).forEach((f) => f());
+  };
+  worker.postMessage({ rows, examples, heads });
+}
+/** Finish what is being typed and any work in progress, so that nothing out of date is copied or saved. False if there is no result. */
+async function settled() {
+  commit();
+  if (busy) await new Promise((done) => idle.push(done));
+  return Boolean(result && !result.error);
+}
+worker.onerror = (e) => { clearTimeout(slow); busy = queued = false; result = code = null; paint(); idle.splice(0).forEach((f) => f()); $('status').className = 'bad'; $('status').textContent = `Something went wrong: ${e.message}`; };
+
+// ---- Loading data ----
+/** Show the text as a table. `table` is 'csv' or 'tsv' for such a file. Leaves everything as it was and returns nothing if it cannot. */
+function load(text, table, example) {
+  if (text.includes('\0')) return problem('That is not a text file. Save a spreadsheet as CSV first, then open it here.');
+  if (!text.trim()) return problem('Paste a list or open a file first.');
+  const clean = text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').replace(/\n+$/, ''), by = table === 'tsv' || (!table && clean.split('\n', 1)[0].includes('\t')) ? '\t' : sniff(clean); // copied cells are split by tabs, whatever else is in them
+  let cells = [];
+  try { cells = parseCSV(clean, by).slice(0, 50); } catch (e) { if (table) return problem(e.message); }
+  if (table && cells.length < 2) return problem('That file has no rows below its headings.');
+  problem('');
+  [raw, sep, tableFile] = [clean, by, table];
+  const even = cells.length > 1 && cells.every((r) => r.length > 1);
+  $('splitBox').hidden = !table && !even;
+  $('split').checked = Boolean(table) || (even && sep === '\t');
+  $('heads').checked = Boolean(table) || looksLikeHeads(cells);
+  $('start').hidden = true;
+  $('work').hidden = $('tag').hidden = false;
+  arrange();
+  if (example !== undefined) { examples[0] = example; relearn(); }
+  painted.get(0)?.input.focus();
+  return true;
+}
+const looksLikeHeads = ([first, second]) => {
+  return Boolean(second) && first.length > 1 && !first.some((c) => /[0-9]/.test(c)) && second.some((c) => /[0-9]/.test(c));
+};
+function problem(text) {
+  $('problem').textContent = text;
+  if (text && !$('work').hidden) { $('status').className = 'bad'; $('status').textContent = text; }
+}
+
+function arrange() {
+  const split = $('split').checked;
+  $('headBox').hidden = !split;
+  rows = split ? parseCSV(raw, sep) : raw.split('\n').map((l) => [l]);
+  const width = rows.reduce((m, r) => Math.max(m, r.length), 1);
+  heads = split && $('heads').checked ? rows.shift() : split ? [] : ['text'];
+  heads = Array.from({ length: width }, (_, i) => heads[i]?.trim() || `column ${i + 1}`);
+  rows = rows.map((r) => (r.length < width ? [...r, ...Array(width - r.length).fill('')] : r));
+  reset();
+}
+function reset() {
+  clearTimeout(typing);
+  typing = 0; touched = onlyRows = null;
+  examples = {}; result = code = null; shown = PAGE; version++;
+  $('only').checked = false;
+  $('thead').replaceChildren(el('tr', {}, el('th', { className: 'n', textContent: '#', scope: 'col' }), ...heads.map((h) => el('th', { textContent: h === 'text' && heads.length === 1 ? 'Your list' : h, scope: 'col' })), el('th', { className: 'out', textContent: 'Should become', scope: 'col' })));
+  paint();
+}
+
+// ---- The table ----
+let onlyRows = null; // the rows to check, chosen when the box is ticked, so that a row does not vanish while it is being answered
+function visible() {
+  const all = onlyRows ?? rows.map((_, i) => i);
+  return [all.slice(0, shown), all.length];
+}
+function buildRow(i) {
+  const input = el('input', { autocomplete: 'off', spellcheck: false });
+  input.dataset.row = i;
+  const mark = el('span', { className: 'mark' }), forget = el('button', { type: 'button', textContent: '×', title: 'Forget this example' });
+  forget.setAttribute('aria-label', `Forget the example in row ${i + 1}`);
+  forget.onclick = () => { delete examples[i]; changed(); input.focus(); };
+  const tr = el('tr', {}, el('td', { className: 'n', textContent: i + 1 }), ...rows[i].map((c) => el('td', { className: 'src', textContent: c })), el('td', { className: 'out' }, el('div', { className: 'cell' }, mark, input, forget)));
+  return { tr, input, mark };
+}
+function changed() { version++; relearn(); }
+
+// A text box cannot hold a line break, so it is shown as ↵, unless the list has that character itself.
+const toBox = (s) => s.replace(/\n/g, '↵'), fromBox = (s) => (raw.includes('↵') ? s : s.replace(/↵/g, '\n'));
+let typing = 0, touched = null; // touched: the box being typed in, which results must not overwrite
+/** Save what is being typed. An empty box means "not answered yet"; Enter on an empty box means "should be blank". */
+function commit() {
+  if (!typing) return;
+  clearTimeout(typing);
+  typing = 0;
+  const i = Number(touched.dataset.row), value = fromBox(touched.value);
+  if (value) examples[i] = value; else delete examples[i];
+  changed();
+}
+$('tbody').addEventListener('focusout', () => { commit(); touched = null; setTimeout(paint); });
+$('tbody').addEventListener('input', (e) => {
+  touched = e.target;
+  clearTimeout(typing);
+  typing = setTimeout(commit, 180);
+});
+$('tbody').addEventListener('keydown', (e) => {
+  if (e.target.tagName !== 'INPUT' || e.isComposing) return;
+  const i = Number(e.target.dataset.row), [list] = visible(), go = (k) => { const p = painted.get(k); if (p) { p.input.focus(); p.input.select(); } };
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    clearTimeout(typing);
+    typing = 0;
+    // A box nobody typed in holds a suggestion. While the engine is still working it may be out of date, so Enter only moves on.
+    const value = touched === e.target ? fromBox(e.target.value) : !result || result.error || busy ? examples[i] : examples[i] ?? result.results?.[i].out ?? '';
+    if (examples[i] !== value) { examples[i] = value; changed(); }
+    go(list[list.indexOf(i) + 1]);
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(list[list.indexOf(i) + (e.key === 'ArrowDown' ? 1 : -1)]); }
+});
+
+function paint() {
+  const [list, total] = visible(), body = $('tbody'), focused = document.activeElement?.dataset?.row;
+  const same = list.length === painted.size && list.every((i) => painted.has(i)) && painted.get(list[0])?.tr.childElementCount === heads.length + 2 && painted.source === rows;
+  if (!same) {
+    painted = new Map(list.map((i) => [i, buildRow(i)]));
+    painted.source = rows;
+    body.replaceChildren(...[...painted.values()].map((p) => p.tr));
+    if (focused !== undefined) painted.get(Number(focused))?.input.focus();
+  }
+  for (const [i, { tr, input, mark }] of painted) {
+    const r = result?.results[i], given = i in examples;
+    tr.className = given ? 'given' : r && !r.sure ? 'check' : '';
+    mark.textContent = given ? '♠\ufe0e' : r && !r.sure ? '♦\ufe0e' : '';
+    mark.title = given ? 'Your example' : r && !r.sure ? 'Worth checking' : '';
+    const value = toBox(given ? examples[i] : r?.out ?? '');
+    input.setAttribute('aria-label', `Row ${i + 1}, ${rows[i].join(', ').slice(0, 120)}, should become${given ? ' (your example)' : r && !r.sure ? ' (worth checking)' : ''}`);
+    if (input.value !== value && !(document.activeElement === input && touched === input)) {
+      input.value = value;
+      if (document.activeElement === input) input.select();
+    }
+    input.placeholder = given ? '(blank)' : !result ? (i === list[0] ? 'Type what this should become' : '') : r?.out === null ? 'can’t tell' : '';
+  }
+  $('more').hidden = total <= list.length;
+  $('moreBtn').textContent = `Show more rows (${(total - list.length).toLocaleString()} left)`;
+  paintSide();
+}
+
+const ERRORS = {
+  long: 'That row has over 4,000 characters, which is too long to learn from. Try a shorter row.',
+  unsolved: 'No rule fits all of your examples. Check them for typos, or remove the last one.',
+  conflict: (r) => `Rows ${r.rows.map((i) => i + 1).join(' and ')} are the same but have different answers, so no rule can fit both.`,
+};
+let asked = null, question = ''; // the row being asked about, and everything the question shows
+function paintSide() {
+  const status = $('status'), error = result?.error;
+  // Half an answer in the box belongs to the row it was typed for, so that question stays until it is sent.
+  const ask = !result || error ? null : $('answer').value && asked !== null && !(asked in examples) ? asked : result.ask;
+  status.className = error ? 'bad' : '';
+  status.textContent = !result ? '' : error ? (typeof ERRORS[error] === 'function' ? ERRORS[error](result) : ERRORS[error]) : result.unsure ? `${result.unsure.toLocaleString()} of ${rows.length.toLocaleString()} rows to check` : 'Every row looks certain';
+  $('onlyBox').hidden = !result?.unsure && !$('only').checked;
+  const options = ask === null ? [] : result.results[ask].options ?? [], now = JSON.stringify([ask, options, rows[ask]]);
+  // Only a new question replaces the buttons: swapping them at every repaint would lose a click halfway through.
+  if (now !== question) {
+    const inside = $('ask').contains(document.activeElement);
+    $('ask').hidden = ask === null;
+    if (ask !== asked) $('answer').value = '';
+    [asked, question] = [ask, now];
+    $('askTitle').textContent = options.length ? `Row ${ask + 1}: which is right?` : `Row ${ask + 1}: what should this become?`;
+    $('what').textContent = ask === null ? '' : rows[ask].join(' | ');
+    $('choices').replaceChildren(...options.map((o) => el('button', { type: 'button', textContent: o || '(blank)', onclick: () => answer(ask, o) })));
+    if (inside && (ask === null || document.activeElement !== $('answer'))) (ask === null ? $('copy') : $('choices').firstChild ?? $('answer')).focus();
+  }
+  const steps = result && !error ? code.steps : null;
+  $('steps').replaceChildren(...(steps ? steps.flatMap(({ when, parts }) => [...(when ? [el('h3', { textContent: when })] : []), parts.length > 1 ? el('ol', {}, ...parts.map((p) => el('li', { textContent: p }))) : el('p', { textContent: parts[0][0].toUpperCase() + parts[0].slice(1) })])
+    : [el('p', { className: 'quiet', textContent: error ? 'No rule yet.' : 'Type one answer in the table and the rule appears here.' })]));
+  $('take').hidden = !steps;
+  $('copy').disabled = $('save').disabled = !steps;
+  if (steps) $('code').textContent = code[$('lang').value];
+}
+function answer(row, value) { commit(); examples[row] = value; $('answer').value = ''; changed(); }
+
+// ---- Taking results away ----
+async function copy(text, button) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = el('textarea', { value: text });
+    document.body.append(t); t.select();
+    ok = document.execCommand('copy');
+    t.remove();
+  }
+  const was = button.dataset.label ??= button.textContent;
+  button.textContent = ok ? 'Copied' : 'Could not copy';
+  setTimeout(() => { button.textContent = was; }, 1500);
+}
+function download(text, file) {
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/plain' })), download: file });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const outputs = () => result.results.map((r) => r.out ?? '');
+
+$('copy').onclick = async () => { if (await settled() && result) copy(outputs().join('\n'), $('copy')); };
+$('save').onclick = async () => {
+  if (!await settled() || !result) return;
+  if (heads.length === 1 && !$('split').checked) return download(outputs().join('\n') + '\n', `${name}.txt`);
+  const out = outputs();
+  download(writeCSV([[...heads, 'result'], ...rows.map((r, i) => [...r, out[i]])]), `${name}.csv`);
+};
+$('copyCode').onclick = async () => { if (await settled()) copy($('code').textContent, $('copyCode')); };
+$('saveCode').onclick = async () => { if (await settled()) download($('code').textContent, { py: 'transform.py', js: 'transform.mjs', rule: 'rule.json' }[$('lang').value]); };
+$('lang').onchange = paintSide;
+$('again').onclick = async () => {
+  if (!await settled()) return;
+  const out = outputs();
+  if (heads.length === 1 && !$('split').checked) heads = ['original'];
+  rows = rows.map((r, i) => [...r, out[i]]);
+  heads = [...heads, `result ${heads.filter((h) => /^result [0-9]+$/.test(h)).length + 1}`];
+  $('split').checked = true;
+  $('splitBox').hidden = $('headBox').hidden = true; // the table is no longer just the pasted text
+  reset();
+  painted.get(0)?.input.focus();
+};
+$('answer').onblur = () => { if (!$('answer').value && result?.results?.[asked]?.sure) paintSide(); }; // the question was only held for what was typed
+$('other').onsubmit = (e) => { e.preventDefault(); if ($('answer').value) answer(asked, fromBox($('answer').value)); };
+$('split').onchange = arrange;
+$('heads').onchange = () => {
+  const by = $('heads').checked ? -1 : 1, kept = Object.entries(examples).map(([i, v]) => [Number(i) + by, v]).filter(([i]) => i >= 0);
+  arrange();
+  examples = Object.fromEntries(kept);
+  changed();
+};
+$('only').onchange = async () => {
+  const ready = settled();
+  touched = null;
+  // Someone who has started typing in the meantime keeps the full table.
+  if ($('only').checked && (!await ready || touched)) $('only').checked = false;
+  onlyRows = $('only').checked ? rows.map((_, i) => i).filter((i) => !result.results[i].sure) : null;
+  shown = PAGE;
+  paint();
+};
+$('moreBtn').onclick = () => { shown += PAGE * 5; paint(); };
+$('back').onclick = () => { version++; result = code = null; problem(''); $('text').value = raw; $('work').hidden = $('tag').hidden = true; $('start').hidden = false; $('text').focus(); };
+$('paste').onsubmit = (e) => { e.preventDefault(); const same = $('text').value === raw; if (load($('text').value, same ? tableFile : '') && !same) name = 'results'; };
+$('open').onclick = () => $('file').click();
+async function openFile(file) {
+  if (!file) return;
+  let bytes, text;
+  try { bytes = await file.arrayBuffer(); } catch { return problem('That file could not be read.'); }
+  // Excel on Windows still saves CSV in the old Windows encoding.
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { text = new TextDecoder('windows-1252').decode(bytes); }
+  if (load(text, /\.(csv|tsv)$/i.exec(file.name)?.[1].toLowerCase() ?? '')) name = file.name.replace(/\.[^.]*$/, '') + '-results';
+}
+$('file').onchange = () => { openFile($('file').files[0]); $('file').value = ''; };
+addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drop'); openFile(e.dataTransfer.files[0]); });
+for (const [label, [example, list]] of Object.entries(SAMPLES)) $('samples').append(el('button', { type: 'button', textContent: label, onclick: () => { name = 'results'; load(list.join('\n'), '', example); } }));
+
+return {  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Type what one row should become and followsuit works out the rule, does the rest, and asks about the rows it is unsure of. Runs entirely in your browser.">
+<title>followsuit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a6847'/><path d='M16 5c4 5 9 8 9 13a4.600 4.600 0 0 1-7.600 3.500L19 27h-6l1.600-5.500A4.600 4.600 0 0 1 7 18c0-5 5-8 9-13z' fill='white'/></svg>">
+<style>
+:root { color-scheme: light dark; --bg: #edf2ee; --card: #fff; --ink: #15231c; --muted: #56675d; --line: #d0dbd4; --edge: #788a80; --felt: #0a6847; --on-felt: #fff; --tint: #e3f0e8; --red: #b3261e; --red-tint: #fcebe8; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1511; --card: #142019; --ink: #e4eee8; --muted: #9bafa4; --line: #2b3b33; --edge: #6d8478; --felt: #52c790; --on-felt: #06140d; --tint: #1a3327; --red: #ff9486; --red-tint: #3a1d1a; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+button, input, textarea, select { font: inherit; color: inherit; }
+::placeholder { color: var(--muted); opacity: 1; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 13px; min-height: 38px; }
+button:hover { border-color: var(--felt); }
+button.main { background: var(--felt); color: var(--on-felt); border-color: var(--felt); font-weight: 600; }
+button.link { border: 0; background: none; color: var(--felt); padding: 4px 0; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--felt); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; padding: 16px clamp(16px, 4vw, 40px); }
+header h1 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; }
+header h1 span { color: var(--felt); }
+header p { margin: 0; color: var(--muted); font-size: .9rem; }
+header p:last-child { margin-left: auto; }
+main { padding: 0 clamp(16px, 4vw, 40px) 40px; }
+
+#start { max-width: 1080px; margin: clamp(8px, 5vh, 56px) auto 0; display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px clamp(28px, 5vw, 64px); align-items: center; }
+#start h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 16px; text-wrap: balance; }
+#start > div > p { margin: 0 0 22px; color: var(--muted); max-width: 44ch; }
+.demo { list-style: none; margin: 0; padding: 0; font: .9rem/1.4 var(--mono); }
+.demo li { display: grid; grid-template-columns: 1.4em 1fr 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.demo b { font-weight: 600; }
+.demo i { font-style: normal; color: var(--muted); }
+#paste { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+#paste label { font-weight: 600; }
+textarea { width: 100%; min-height: 210px; resize: vertical; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); padding: 12px; font: .9rem/1.6 var(--mono); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#samples { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; }
+#start #samples p { margin: 0 6px 0 0; color: var(--muted); }
+body.drop #paste, body.drop #sheet { outline: 3px dashed var(--felt); outline-offset: 4px; }
+
+#work { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 20px; align-items: start; }
+#bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+#bar .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+#bar label { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; min-height: 30px; }
+#sheet { overflow: auto; max-height: calc(100vh - 150px); background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font: .88rem/1.45 var(--mono); }
+th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { position: sticky; top: 0; z-index: 2; background: var(--card); font: 600 .82rem/1.4 system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+td.n { color: var(--muted); font-size: .78rem; text-align: right; width: 1%; }
+td.src { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 9ch; }
+td.out, th.out { position: sticky; right: 0; background: var(--card); width: 46%; min-width: 190px; padding: 3px 8px 3px 0; border-left: 1px solid var(--line); }
+th.out { z-index: 3; padding-left: 38px; color: var(--ink); }
+.cell { display: flex; align-items: center; gap: 2px; }
+.mark { flex: 0 0 30px; text-align: center; font: 1rem/1 system-ui, sans-serif; color: transparent; }
+.cell input { flex: 1; width: 100%; min-width: 0; border: 1px solid transparent; border-bottom-color: var(--edge); border-radius: 5px 5px 0 0; background: none; padding: 5px 8px; font: inherit; color: inherit; }
+.cell input:hover { border-color: var(--edge); }
+.cell input:focus { background: var(--bg); border-color: var(--felt); outline: none; box-shadow: 0 0 0 2px var(--felt); }
+.cell button { visibility: hidden; border: 0; background: none; min-height: 30px; padding: 0 8px; color: var(--muted); }
+tr.given td.out { background: var(--tint); }
+tr.given .mark { color: var(--felt); }
+tr.given .cell input { font-weight: 600; }
+tr.given .cell button { visibility: visible; }
+tr.check td.out { background: var(--red-tint); }
+tr.check .mark { color: var(--red); }
+tr.check .cell input::placeholder { color: var(--red); opacity: 1; }
+#more { padding: 12px; text-align: center; }
+
+aside { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; padding: 2px; }
+aside section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; }
+aside h2 { font-size: .98rem; margin: 0 0 8px; }
+aside p { margin: 0 0 8px; }
+#ask { border: 2px solid var(--red); }
+#ask .what { font: .88rem/1.5 var(--mono); background: var(--bg); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9em; overflow: auto; }
+#choices { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+#choices button { text-align: left; font: .88rem/1.4 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+#other { display: flex; gap: 8px; }
+#other input { flex: 1; min-width: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); padding: 6px 10px; font: .88rem/1.4 var(--mono); }
+.quiet { color: var(--muted); font-size: .9rem; }
+#rule ol { margin: 0 0 6px; padding-left: 1.4em; overflow-wrap: anywhere; }
+#rule li { padding: 2px 0; white-space: pre-wrap; }
+#rule h3 { font-size: .9rem; margin: 10px 0 3px; overflow-wrap: anywhere; }
+#rule ul { list-style: none; margin: 0; padding: 0; }
+pre { margin: 10px 0; max-height: 240px; overflow: auto; background: var(--bg); border-radius: 8px; padding: 10px; font: .76rem/1.5 var(--mono); }
+#status { min-height: 1.5em; font-size: .92rem; color: var(--muted); }
+#status.bad { color: var(--red); }
+@media (max-width: 900px) {
+  #start, #work { grid-template-columns: minmax(0, 1fr); }
+  aside { display: contents; }
+  #sheet { max-height: 55vh; }
+  #bar .end { margin-left: 0; }
+  header p:last-child { margin-left: 0; }
+}
+@media (max-width: 560px) { td.n, th.n { display: none; } td.out, th.out { min-width: 48vw; } td.src { min-width: 16ch; } .cell input { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span aria-hidden="true">♠&#xFE0E;</span> followsuit</h1>
+  <p id="tag" hidden>Show it one. It does the rest.</p>
+  <p>Your data stays on this page. Nothing is uploaded.</p>
+</header>
+<main>
+  <div id="start">
+    <div>
+      <h2>Show it one.<br>It does the rest.</h2>
+      <p>Paste a messy list and type what one row should become. It works out the rule, fills in the others, and asks when a row could go two ways.</p>
+      <ul class="demo" aria-label="Example">
+        <li><span style="color:var(--felt)" title="You type this one">♠&#xFE0E;</span><span>Ann Smith</span><b>Smith, A.</b></li>
+        <li><span></span><span>Bob Jones</span><i>Jones, B.</i></li>
+        <li><span style="color:var(--red)" title="It asks about this one">♦&#xFE0E;</span><span>Cy B. Lee</span><i>Lee, C. or B, C.?</i></li>
+      </ul>
+    </div>
+    <form id="paste">
+      <label for="text">Your list, one item per line</label>
+      <textarea id="text" spellcheck="false" autocomplete="off" placeholder="Names, dates, prices, log lines, file names, or cells copied from a spreadsheet"></textarea>
+      <div class="row"><button class="main">Use this list</button><button type="button" id="open">Open a file</button><input type="file" id="file" hidden accept=".txt,.csv,.tsv,.log,.md,.json,text/*"><span class="quiet">or drop one here</span></div>
+      <div id="problem" role="alert" style="color:var(--red)"></div>
+    </form>
+    <div id="samples" class="row"><p>Try one:</p></div>
+  </div>
+
+  <div id="work" hidden>
+    <div id="bar">
+      <button id="back">New list</button>
+      <label id="splitBox"><input type="checkbox" id="split"> Split into columns</label>
+      <label id="headBox"><input type="checkbox" id="heads"> First row is headings</label>
+      <label id="onlyBox"><input type="checkbox" id="only"> Only rows to check</label>
+      <span id="status" role="status"></span>
+      <span class="end"><button id="copy">Copy results</button><button class="main" id="save">Download</button></span>
+    </div>
+    <div id="sheet"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="more"><button id="moreBtn">Show more rows</button></div></div>
+    <aside>
+      <section id="ask" hidden aria-labelledby="askTitle">
+        <h2 id="askTitle">Which is right?</h2>
+        <div class="what" id="what"></div>
+        <div id="choices"></div>
+        <form id="other"><input id="answer" aria-label="Type a different answer" placeholder="Something else" autocomplete="off" spellcheck="false"><button>Use</button></form>
+      </section>
+      <section id="rule"><h2>The rule</h2><div id="steps"></div></section>
+      <section id="take" hidden>
+        <h2>Use the rule elsewhere</h2>
+        <div class="row"><select id="lang" aria-label="Format"><option value="py">Python</option><option value="js">JavaScript</option><option value="rule">Saved rule, for use in a terminal</option></select><button id="copyCode">Copy</button><button id="saveCode">Download</button></div>
+        <pre id="code" tabindex="0"></pre>
+        <button class="link" id="again">Keep these results and add another column</button>
+      </section>
+    </aside>
+  </div>
+</main>
+<script type="text/plain" id="engine">/*ENGINE*/</script>
+<script type="module">
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "followsuit",
+  "version": "1.0.0",
+  "description": "Show it one, it does the rest. Learns text and table transformations from an example, asks about rows it is unsure of, and exports the rule as Python or JavaScript.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": { "followsuit": "bin/followsuit.mjs" },
+  "files": ["bin", "src", "docs/index.html"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test",
+    "bench": "node bench/bench.mjs bench/tasks-holdout.json"
+  },
+  "keywords": ["programming by example", "flash fill", "text", "csv", "rename", "data cleaning", "cli"],
+  "license": "MIT",
+  "author": "Raghav Kandpal",
+  "repository": { "type": "git", "url": "git+https://github.com/square-diff/followsuit.git" }
+}
